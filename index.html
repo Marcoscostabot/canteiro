@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Canteiro protótipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  um caderno de campo para um produtor mais velho: frases curtas, palavras do dia a dia, nada de termo técnico
+   IDEA   uma pergunta por tela, respondida com um toque em botão grande; o resultado sempre dito em frase ("sobrou", "faltam")
+   COLOR  papel claro e tinta escura para ler no sol; três cores fixas = três ações (gasto terracota, colheita verde, venda azul)
+   TYPE   Atkinson Hyperlegible, feita para baixa visão; letra no tamanho padrão (16px)
+   RULES  alvo de toque >= 56px; nunca só cor para dizer lucro ou prejuízo, sempre a palavra junto */
+:root{--bg:#F5F3EC;--card:#FFFFFF;--ink:#17241B;--mut:#4B5A4F;--line:#CFCABB;--soft:#ECE8DC;--green:#1E6B38;--greenL:#E2F0E4;--red:#A8231B;--redL:#FBE6E3;--gasto:#A3411B;--gastoL:#F6E3DA;--colheita:#2C7A33;--colheitaL:#E0EFE1;--venda:#1F4E8C;--vendaL:#DFE8F4;--sun:#F4C430}
+*{box-sizing:border-box;min-width:0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #6FA77E;outline-offset:2px}
+.proto{background:#FFF3C4;color:#5A4500;font-size:.72rem;text-align:center;padding:6px 12px;border-bottom:1px solid #EAD68A}
+main{max-width:760px;margin:0 auto;padding:8px 16px 140px}
+body[data-pg=anotar] main,body[data-pg=feito] main,body[data-pg=editar] main{padding-bottom:48px}
+h1{font-size:1.65rem;line-height:1.15;margin:.35em 0 .5em}
+h2{font-size:1.2rem;line-height:1.2;margin:1.5em 0 .55em}
+p{margin:.3em 0}
+.kick{margin:.8em 0 0;color:var(--mut);font-size:1.05rem}
+.lg{font-size:1.12rem}
+.hint{color:var(--mut);font-size:.88rem}
+.mt{margin-top:16px}
+.pos{color:var(--green)}.neg{color:var(--red)}.gs{color:var(--gasto)}
+svg.i{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:10px 22px;border-radius:14px;border:2px solid var(--ink);background:var(--card);font-weight:700;font-size:1rem;text-decoration:none;text-align:center;line-height:1.2}
+.btn.pri{background:var(--green);border-color:var(--green);color:#fff}
+.btn.xl{min-height:72px;font-size:1.25rem}
+.btn.wide{width:100%}
+.btn.sm{min-height:48px;padding:6px 14px;font-size:.85rem;border-width:1.5px}
+.btn.danger{color:var(--red);border-color:var(--red)}
+.voltar{display:inline-flex;align-items:center;gap:6px;min-height:48px;margin-top:6px;font-weight:700;text-decoration:none;color:var(--green);font-size:1rem}
+.stack{display:grid;gap:12px}
+.bottom-act{margin-top:22px;display:grid;gap:12px}
+
+.bigs{display:grid;gap:14px}
+.big{display:flex;align-items:center;gap:18px;width:100%;min-height:84px;padding:16px 20px;border:0;border-radius:20px;color:#fff;text-align:left;font-size:1.3rem;font-weight:700;line-height:1.2;text-decoration:none}
+.big svg.i{width:48px;height:48px}
+.big small{display:block;font-size:.8rem;font-weight:400;margin-top:5px;opacity:.95}
+.big:active{filter:brightness(.92)}
+.b-gasto{background:var(--gasto)}.b-colheita{background:var(--colheita)}.b-venda{background:var(--venda)}
+.bigs.sm .big{min-height:70px;font-size:1.05rem;gap:14px;border-radius:16px}
+.bigs.sm .big svg.i{width:34px;height:34px}
+
+.card{display:block;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;text-decoration:none}
+a.card:active{background:#FAF8F2}
+.res .ln{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;font-size:1.08rem;border-bottom:1px solid var(--soft)}
+.res .ln.tot{border:0;font-size:1.4rem;font-weight:700;padding-top:12px}
+.res .more{display:block;margin-top:6px;font-weight:700;color:var(--green)}
+.bigres{font-size:1.45rem;font-weight:700;line-height:1.2;margin:0 0 6px;padding:12px 14px;border-radius:14px}
+.bigres.pos{background:var(--greenL)}.bigres.neg{background:var(--redL)}
+.facts{margin:12px 0 0;padding-left:1.1em}.facts li{margin:6px 0}
+.tag{display:inline-block;padding:6px 12px;border-radius:10px;font-weight:700;font-size:.88rem;line-height:1.3}
+.tag.pos{background:var(--greenL)}.tag.neg{background:var(--redL)}.tag.neu{background:var(--soft)}
+.aviso{display:flex;gap:14px;align-items:flex-start;background:#FFF3C4;border:1.5px solid #E2C65A;border-radius:16px;padding:14px 16px;margin-top:18px}
+.aviso a{font-weight:700}
+
+.list{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:2px 16px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--soft)}
+.row:last-child{border-bottom:0}
+.ri{width:44px;height:44px;border-radius:12px;display:grid;place-items:center}
+.ri svg.i{width:26px;height:26px}
+.t-gasto{background:var(--gastoL);color:var(--gasto)}.t-colheita{background:var(--colheitaL);color:var(--colheita)}.t-venda{background:var(--vendaL);color:var(--venda)}
+.rt b{display:block;font-size:.92rem;line-height:1.3}.rt small{color:var(--mut);font-size:.78rem}
+.rv{font-weight:700;font-size:.92rem;text-align:right;white-space:nowrap}
+.row .del{grid-column:2/-1;justify-self:start}
+
+.cgrid{display:grid;gap:12px}
+@media(min-width:620px){.cgrid{grid-template-columns:1fr 1fr}}
+.cc{position:relative;padding-left:26px;overflow:hidden}
+.cc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:var(--cc,#D9D4C5)}
+.cc.vazio{border-style:dashed;background:transparent}
+.ch2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.prog{height:12px;border-radius:6px;background:#E6E1D3;overflow:hidden;margin:10px 0 6px}
+.prog i{display:block;height:100%;background:var(--cc,var(--green))}
+.hb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:8px 0;font-size:.95rem}
+.hb .tr{grid-column:1/-1;height:12px;background:#E6E1D3;border-radius:6px;overflow:hidden}
+.hb .tr i{display:block;height:100%;background:var(--green)}
+.hb .tr i.g{background:var(--gasto)}
+
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:2px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.tabs div{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:14px;text-decoration:none;font-size:.72rem;font-weight:700;color:var(--mut);text-align:center;line-height:1.15}
+.tabs a svg.i{width:30px;height:30px}
+.tabs a.on{background:var(--greenL);color:var(--green)}
+body[data-pg=anotar] .tabs,body[data-pg=feito] .tabs,body[data-pg=editar] .tabs,body[data-pg=guia] .tabs,body[data-pg=inicio] .tabs{display:none}
+body[data-pg=inicio] main{padding-bottom:48px}
+body[data-pg=guia] main{padding-bottom:48px}
+
+.flowtop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 6px}
+.passo{font-weight:700;color:var(--mut);font-size:.85rem}
+.dots{display:flex;gap:6px;margin:4px 0 2px}.dots i{height:8px;flex:1;border-radius:4px;background:#DDD8C9}.dots i.on{background:var(--green)}
+.kind{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.85rem;padding:4px 12px;border-radius:999px;margin-top:10px}
+.kind svg.i{width:22px;height:22px}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;padding:12px 16px;background:var(--card);border:2px solid var(--line);border-radius:16px;text-align:left;text-decoration:none}
+.opt:active,.opt.sel{border-color:var(--green);background:var(--greenL)}
+.ot{flex:1}
+.opt b{display:block;font-size:1.05rem;line-height:1.25}
+.opt small{display:block;color:var(--mut);font-size:.8rem;margin-top:3px;line-height:1.3}
+.opt .chev{margin-left:auto;font-size:1.7rem;color:var(--mut);line-height:1}
+.opts.two .chev{display:none}
+.opts.two .opt{padding:12px 12px}
+.opt.full{grid-column:1/-1}
+.oi{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;flex:none}
+.oi svg.i{width:32px;height:32px}
+.num{width:40px;height:40px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700;flex:none}
+.sw{width:14px;align-self:stretch;border-radius:6px;flex:none}
+
+.f{display:block;margin:18px 0}
+.lab{display:block;font-weight:700;font-size:1.05rem;margin-bottom:8px}
+input{font:inherit;font-size:1.1rem;width:100%;min-height:60px;padding:0 16px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+input:focus{outline:3px solid #9CCBA8;border-color:var(--green)}
+input[type=date]{max-width:320px}
+.stp{display:grid;grid-template-columns:74px minmax(0,1fr) 74px;gap:10px}
+.sb{height:74px;border-radius:16px;border:2px solid var(--ink);background:var(--card);font-size:2.1rem;font-weight:700;line-height:1}
+.sb:active{background:var(--greenL)}
+.sv{height:74px;text-align:center;font-size:2rem;font-weight:700;display:grid;place-items:center;border:2px solid var(--line);border-radius:14px;background:#fff;padding:0 8px}
+.unit{display:block;margin-top:6px;color:var(--mut);text-align:center;font-size:.95rem}
+.chips,.seg{display:flex;flex-wrap:wrap;gap:8px}
+.chips{margin-top:10px}
+.chip{min-height:54px;padding:0 18px;border-radius:27px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:.95rem}
+.chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.chip.cor{width:54px;padding:0;border-color:#fff;box-shadow:0 0 0 2px var(--line)}
+.chip.cor.on{box-shadow:0 0 0 4px var(--ink)}
+.money,.nin{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px}
+.money>span,.nin>em{font-style:normal;font-weight:700;font-size:1.3rem}
+.money input{height:74px;font-size:2rem;font-weight:700}
+.live{margin-top:18px;padding:14px 16px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);font-size:1rem}
+.live:empty{display:none}
+.live b{font-size:1.6rem;display:block;line-height:1.2}
+.live small{display:block}
+.err{color:var(--red);font-weight:700;margin-top:10px;min-height:1.4em}
+.confere .ch{display:flex;gap:14px;align-items:center}
+.confere .val{font-size:2.3rem;font-weight:700;margin:10px 0 2px;line-height:1.1}
+.cant{display:grid;grid-template-columns:minmax(0,1fr) 6.5em;gap:8px;margin:8px 0}
+details{margin-top:6px}
+summary{min-height:48px;display:flex;align-items:center;font-weight:700;color:var(--green);cursor:pointer}
+.ok{width:104px;height:104px;border-radius:50%;background:var(--greenL);color:var(--green);display:grid;place-items:center;margin:30px auto 6px}
+.ok svg.i{width:60px;height:60px;stroke-width:2.6}
+.center{text-align:center}
+
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(104px + env(safe-area-inset-bottom,0px));z-index:50;background:var(--ink);color:#fff;border-radius:14px;padding:10px 12px 10px 18px;display:flex;gap:14px;align-items:center;font-size:1rem;width:max-content;max-width:calc(100% - 24px)}
+body[data-pg=anotar] #toast,body[data-pg=feito] #toast,body[data-pg=editar] #toast,body[data-pg=guia] #toast,body[data-pg=inicio] #toast{bottom:24px}
+#toast button{background:var(--sun);color:var(--ink);border:0;border-radius:10px;min-height:48px;padding:0 16px;font-weight:700}
+#toast[hidden],#modal[hidden]{display:none}
+#modal{position:fixed;inset:0;background:rgba(12,22,14,.55);display:grid;place-items:center;padding:16px;z-index:60}
+.mbox{background:var(--card);border-radius:20px;padding:22px;max-width:480px;width:100%;max-height:92dvh;overflow:auto}
+.mbox h2{margin-top:0}
+.brand{display:none}
+.split>div>h2:first-child{margin-top:1.5em}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fig{display:block;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;text-decoration:none}
+.fig span{display:block;color:var(--mut);font-size:.88rem;line-height:1.25}
+.fig b{display:block;font-size:1.35rem;line-height:1.2;margin-top:4px}
+.fig.pos{background:var(--greenL);border-color:#B5D6BC}.fig.neg{background:var(--redL);border-color:#E7B7B1}
+.more{display:inline-block;margin-top:10px;font-weight:700;color:var(--green);text-decoration:none;min-height:40px}
+.mapa{display:grid;gap:16px}
+.tal h3{font-size:1rem;margin:0 0 8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:92px;padding:8px 10px;border-radius:12px;border:2px solid var(--line);background:var(--card);text-decoration:none;overflow:hidden;line-height:1.2}
+.tile .grow{position:absolute;left:0;right:0;bottom:0;background:var(--cc);opacity:.3}
+.tile b,.tile small,.tile em{position:relative}
+.tile small{font-size:.78rem;color:var(--ink)}
+.tile em{align-self:flex-start;margin-bottom:auto;font-style:normal;font-size:.72rem;font-weight:700;background:#FFF3C4;border:1px solid #E2C65A;border-radius:8px;padding:1px 6px}
+.tile.vz{border-style:dashed;background:transparent}
+.tile.vz small{color:var(--mut)}
+.ex{background:#FFFBEA;border:1.5px solid #EAD68A;border-radius:16px;padding:12px 16px;margin:14px 0}
+.ex b.t{display:block;margin-bottom:4px}
+.ex ul,.ex ol{margin:6px 0 0;padding-left:1.2em}.ex li{margin:4px 0}
+.ckl{display:grid;gap:4px;margin:10px 0 4px}
+.ck{display:flex;gap:12px;align-items:center;min-height:44px;text-decoration:none}
+.ckb{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none;background:#fff}
+.ckb svg.i{width:18px;height:18px;stroke-width:3}
+.ckb.on{background:var(--green);border-color:var(--green);color:#fff}
+.ck small{color:var(--mut)}
+.num.on{background:var(--green);color:#fff}
+.how{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.how li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
+.how li>div>b{display:block;font-size:1.05rem}
+.how li p{margin:4px 0 0}
+.seg+.list,.seg+.stack{margin-top:14px}
+@media(min-width:1000px){
+  body{padding-left:260px}
+  body[data-pg=anotar],body[data-pg=feito],body[data-pg=editar]{padding-left:0}
+  .tabs{top:0;bottom:0;right:auto;width:260px;border-top:0;border-right:2px solid var(--line);padding:24px 16px}
+  .tabs div{display:flex;flex-direction:column;gap:6px;max-width:none}
+  .tabs a{flex-direction:row;justify-content:flex-start;gap:14px;padding:14px 16px;font-size:1.05rem;text-align:left}
+  .tabs a svg.i{width:28px;height:28px}
+  .brand{display:flex;align-items:center;gap:10px;font-size:1.25rem;font-weight:700;color:var(--green);padding:4px 16px 22px;line-height:1.2}
+  .brand svg.i{width:32px;height:32px}
+  main{max-width:1180px;padding:28px 48px 64px}
+  body[data-pg=cadastros] main{max-width:860px}
+  body[data-pg=anotar] main,body[data-pg=feito] main,body[data-pg=editar] main{max-width:760px;padding-top:24px}
+  .bigs.row3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bigs.row3 .big{flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;min-height:170px;padding:22px 24px}
+  .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+  .cgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .figs{grid-template-columns:repeat(4,minmax(0,1fr))}
+  body[data-pg=guia],body[data-pg=inicio]{padding-left:0}
+  body[data-pg=guia] main{max-width:860px;padding-top:24px}
+  body[data-pg=inicio] main{max-width:760px;padding-top:24px}
+  .how{grid-template-columns:1fr 1fr}
+  #toast,body[data-pg] #toast{bottom:28px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.card.extra{margin:14px 0}.card.extra .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.pur{color:var(--mut);font-size:1.05rem;margin:-.2em 0 1.1em}
+.fsec{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 18px 10px;margin-top:14px}
+.fsec h3{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:1rem;letter-spacing:.03em}
+.fsec h3 .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.9rem;flex:none}
+.fsec.c1 h3 .n{background:var(--gasto)}.fsec.c2 h3 .n{background:var(--colheita)}.fsec.c3 h3 .n{background:var(--venda)}.fsec.c4 h3 .n{background:var(--green)}
+.fsec.c4.neg h3 .n{background:var(--red)}.fsec.c4.neu h3 .n{background:var(--mut)}
+.fsec .res .ln:last-child{border-bottom:0}
+.ln small{display:block;color:var(--mut);font-weight:400;font-size:.8rem}
+.ln.z{color:var(--mut)}.ln.z b{font-weight:400}
+.ln .q{font-weight:400;color:var(--mut);font-size:.9rem}
+.lucro{font-size:1.5rem;font-weight:700;line-height:1.2;padding:12px 14px;border-radius:14px;margin:8px 0 6px}
+.lucro.pos{background:var(--greenL);color:var(--green)}.lucro.neg{background:var(--redL);color:var(--red)}.lucro.neu{background:var(--soft);font-size:1.12rem}
+.row .acts{grid-column:2/-1;display:flex;gap:8px;flex-wrap:wrap}
+.tile .pr{position:relative;align-self:flex-start;margin-top:5px;font-size:.72rem;font-weight:700;background:#FFF3C4;border:1px solid #E2C65A;border-radius:8px;padding:1px 6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px;font-size:.88rem;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tw{overflow-x:auto}
+.plan{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;font-size:.95rem}
+.plan th,.plan td{padding:10px 9px;text-align:right;border-bottom:1px solid var(--soft);white-space:nowrap}.plan th,.plan td:nth-child(5){white-space:normal}
+.plan th{font-size:.8rem;color:var(--mut);text-transform:uppercase;letter-spacing:.03em;background:#FAF8F2}
+.plan th:first-child,.plan td:first-child,.plan th:nth-child(2),.plan td:nth-child(2){text-align:left}
+.plan tfoot td{font-weight:700;font-size:1.02rem;background:var(--soft);border-bottom:0}
+.plan a{font-weight:700;color:var(--green)}
+.only-pc{display:none}
+@media(min-width:1000px){.only-pc{display:block}.only-mob{display:none}}
+.att{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.att .it{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
+.att .it.warn{background:#FFF8DC;border-color:#E2C65A}
+.att .it .rt b{display:block;line-height:1.3}.att .it .rt small{display:block;color:var(--mut);margin-top:3px;line-height:1.35}
+.att .it .acts{grid-column:2;display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.hoje{background:var(--soft);border-radius:14px;padding:12px 16px;margin-top:12px;line-height:1.45}
+.rep{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.rep .row{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:10px 14px}
+.prev{border-radius:14px;padding:12px 14px;margin:8px 0 4px;line-height:1.4}
+.prev.pos{background:var(--greenL)}.prev.neg{background:var(--redL)}.prev.neu{background:var(--soft)}
+.busca{width:100%;margin:12px 0 4px}
+.cli-rec{margin-bottom:12px}.cli-rec .ch2{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+@media print{.tabs,.proto,#toast,#modal,.tools,.bottom-act,.seg,.f,.btn,button{display:none!important}body{background:#fff}main{padding:0!important;margin:0!important;max-width:none!important}.only-pc{display:block!important}.only-mob{display:none!important}.card,.plan{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="proto">Protótipo para aprovação · os números são de exemplo</div>
+<main id="view"><p>Carregando…</p></main>
+<nav class="tabs" aria-label="Menu"><div>
+  <span class="brand"><span data-ic="sprout"></span><span id="brandName">Meu sítio</span></span>
+  <a href="#lancar" data-nav="lancar"><span data-ic="plus"></span>Lançar</a>
+  <a href="#canteiros" data-nav="canteiros"><span data-ic="map"></span>Canteiros</a>
+  <a href="#resultados" data-nav="resultados"><span data-ic="coin"></span>Resultados</a>
+  <a href="#cadastros" data-nav="cadastros"><span data-ic="gear"></span>Cadastros</a>
+</div></nav>
+<div id="toast" role="status" hidden></div>
+<div id="modal" hidden><div class="mbox" role="dialog" aria-modal="true"></div></div>
+<script>
+(()=>{
+const K='canteiro-prototipo-v6';
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const a=String(s).split('-').map(Number);return new Date(a[0],a[1]-1,a[2])};
+const today=()=>ymd(new Date());
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
+const diff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const fd=s=>{const d=pd(s);return pad(d.getDate())+'/'+pad(d.getMonth()+1)};
+const fdy=s=>{const d=pd(s);return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()};
+const dl=s=>{const d=diff(s,today());return d===0?'Hoje':d===1?'Ontem':fd(s)};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>(+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const nf=(v,d=1)=>(+v||0).toLocaleString('pt-BR',{maximumFractionDigits:d});
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):'';
+const uid=p=>p+Math.random().toString(36).slice(2,8);
+const toNum=v=>{if(v===''||v==null)return 0;if(typeof v==='number')return v;const s=String(v).trim();const n=s.includes(',')?parseFloat(s.replace(/\./g,'').replace(',','.')):parseFloat(s);return isFinite(n)?n:0};
+const inV=v=>(v===''||v==null)?'':String(v).replace('.',',');
+const fmtIn=n=>String(Math.round(n*100)/100).replace('.',',');
+const pl=(n,u)=>{u=String(u||'');if(n!==0&&Math.abs(n)<=1)return u;const w=u.split(' ');if(/[aeiouáéíóúâêô]$/i.test(w[0]))w[0]+='s';else if(/[rz]$/i.test(w[0]))w[0]+='es';return w.join(' ')};
+const IC={plus:'<path d="M12 5v14M5 12h14"/>',sprout:'<path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 14c0-3-2-5-7-5 0 4 2 5 7 5z"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M12 6.5v11"/><path d="M15 9.2c0-1.3-1.3-2-3-2s-3 .8-3 2 1.3 1.8 3 2.3 3 1 3 2.3-1.3 2-3 2-3-.7-3-2"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/>',person:'<circle cx="12" cy="7" r="3.5"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/>',sack:'<path d="M8 4h8l-2 4h-4z"/><path d="M10 8c-4 2-6 6-6 9 0 2 1.5 3 3 3h10c1.5 0 3-1 3-3 0-3-2-7-6-9"/>',tractor:'<circle cx="7" cy="17" r="3.5"/><circle cx="18" cy="18" r="2.5"/><path d="M4 13V7h6l2 6h7v3"/><path d="M10.5 17h5"/>',receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',basket:'<path d="M3 10h18l-2 10H5z"/><path d="M8 10l4-6 4 6"/>',cash:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',list:'<path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5v.01"/>',back:'<path d="M15 6l-6 6 6 6"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',again:'<path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',down:'<path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/>',print:'<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'};
+const ic=(n,c='i')=>'<svg class="'+c+'" viewBox="0 0 24 24" aria-hidden="true">'+(IC[n]||'')+'</svg>';
+const TI={trabalho:'person',insumo:'sack',maquina:'tractor',outro:'receipt',colheita:'basket',venda:'cash'};
+const KIND={trabalho:'gasto',insumo:'gasto',maquina:'gasto',outro:'gasto',colheita:'colheita',venda:'venda'};
+const COST={trabalho:1,insumo:1,maquina:1,outro:1};
+const UN={'m²':{ha:1e-4},'hectare':{ha:1},'alqueire paulista':{ha:2.42},'alqueire mineiro':{ha:4.84}};
+const PAL=['#6fbf4a','#2f9a4c','#a9cf3f','#1f7a56','#b0682c','#d9a400','#c2453a','#7b5ea7'];
+/* as linhas do CUSTO DE PRODUÇÃO, sempre nesta ordem, em toda ficha */
+const CATS=[['mo','Mão de obra'],['fam','Diária própria (trabalho da família)'],['maq','Máquinas'],['adubo','Adubo'],['def','Defensivo'],['sem','Semente e muda'],['out','Outros gastos'],['tal','Parte dos gastos do talhão todo'],['desp','Despesas das vendas'],['fix','Parte das contas fixas']];
+const INSCAT={Adubo:'adubo',Defensivo:'def',Semente:'sem',Muda:'sem'};
+let S=null,FL=null,ED=null,TT=null,TU=null,MCB=null,lastH='',FILT='tudo',BUSCA='',LASTMS=[],DLNS=null,RF={cu:'',t:'',a:''};
+
+/* ---------- contas ---------- */
+const valMO=m=>m.modo==='mensal'?(+m.valor||0)/((+m.diasMes)||22):(+m.valor||0);
+const unMO=m=>m.modo==='hora'?'hora':'dia';
+const baseMQ=m=>(m.posse==='alugada'||m.modo!=='calcular')?(+m.valor||0):(+m.consumo||0)*(+m.litro||0)+(+m.manut||0);
+const desgMQ=m=>{const v=+m.valorMaq||0,a=+m.anos||0,h=+m.horasAno||0;return m.posse!=='alugada'&&v>0&&a>0&&h>0?v/(a*h):0};
+const valMQ=m=>baseMQ(m)+desgMQ(m);
+const unMQ=m=>m.posse==='alugada'?({hora:'hora',dia:'dia',servico:'serviço'}[m.cobranca]||'hora'):'hora';
+const fixMes=f=>f.freq==='anual'?(+f.valor||0)/12:(+f.valor||0);
+const ativo=(p,d)=>p.inicio<=d&&(!p.fim||p.fim>=d);
+function findCant(cfg,id){for(const t of cfg.talhoes){const c=t.canteiros.find(x=>x.id===id);if(c)return{c,t}}return null}
+const areaTot=cfg=>cfg.talhoes.reduce((a,t)=>a+t.canteiros.reduce((b,c)=>b+(+c.area||0),0),0);
+const nCant=cfg=>cfg.talhoes.reduce((a,t)=>a+t.canteiros.length,0);
+const cult=id=>S.config.culturas.find(c=>c.id===id);
+const cli=id=>S.config.clientes.find(c=>c.id===id);
+const plant=id=>S.plantios.find(p=>p.id===id);
+const ativoDe=cid=>S.plantios.find(p=>p.cant===cid&&!p.fim);
+function pLabel(p){if(!p)return 'Canteiro removido';const fc=findCant(S.config,p.cant),cu=cult(p.cult);return (fc?fc.c.nome:'?')+' · '+(cu?cu.nome:'?')}
+function ondeLabel(l){if(l.ap)return pLabel(plant(l.ap));const t=S.config.talhoes.find(x=>x.id===l.at);return (t?t.nome:'Talhão')+' (talhão todo)'}
+
+function makeLanc(o,st){
+  st=st||S;const cfg=st.config,q=+o.qtd||0;
+  const l={id:uid('x'),tipo:o.tipo,data:o.data||today(),ap:o.ap||'',at:o.at||'',item:o.item||'',qtd:q,valor:0,nome:'',un:'',det:'',cat:'',rateio:[]};
+  if(!l.ap&&!l.at)return{ok:false,msg:'Falta escolher o canteiro.'};
+  const p=l.ap?st.plantios.find(x=>x.id===l.ap):null;
+  if(o.tipo==='colheita'||o.tipo==='venda'){
+    if(!p)return{ok:false,msg:'Falta escolher o canteiro.'};
+    const cu=cfg.culturas.find(c=>c.id===p.cult);l.un=cu?cu.un:'';
+    if(o.tipo==='venda'){const k=cfg.clientes.find(c=>c.id===o.cli);if(!k)return{ok:false,msg:'Falta escolher o cliente.'};
+      if(q<=0)return{ok:false,msg:'Falta a quantidade vendida.'};
+      const preco=(o.preco!==undefined&&o.preco!=='')?+o.preco:(+k.precos[p.cult]||0);
+      if(!(preco>0))return{ok:false,msg:'Falta o preço de cada '+(l.un||'unidade')+'.'};
+      Object.assign(l,{cli:k.id,nome:k.nome,preco,valor:preco*q,desp:+o.desp||0,recebido:o.recebido!==false,det:nf(q)+' '+pl(q,l.un)+' × '+brl(preco)});return{ok:true,l}}
+    if(q<=0)return{ok:false,msg:'Falta a quantidade colhida.'};
+    l.perda=+o.perda||0;l.nome='colhido';l.det=nf(q)+' '+pl(q,l.un);return{ok:true,l};
+  }
+  if(o.tipo==='trabalho'){const m=cfg.maoObra.find(x=>x.id===o.item);if(!m)return{ok:false,msg:'Falta escolher a mão de obra.'};const ps=Math.max(1,Math.round(+o.pessoas||1)),u=valMO(m);l.pessoas=ps;l.nome=m.nome;l.un=unMO(m);l.valor=u*q*ps;l.cat=m.familia==='sim'?'fam':'mo';l.det=(ps>1?ps+' pessoas × ':'')+nf(q)+' '+pl(q,l.un)+' × '+brl(u)+(m.modo==='mensal'?' (salário dividido por '+((+m.diasMes)||22)+' dias)':'')}
+  else if(o.tipo==='insumo'){const m=cfg.insumos.find(x=>x.id===o.item);if(!m)return{ok:false,msg:'Falta escolher o insumo.'};l.nome=m.nome;l.un=m.un;l.valor=(+m.preco||0)*q;l.cat=INSCAT[m.tipo]||'out';l.det=nf(q,2)+' '+pl(q,m.un)+' × '+brl(m.preco)}
+  else if(o.tipo==='maquina'){const m=cfg.maquinas.find(x=>x.id===o.item);if(!m)return{ok:false,msg:'Falta escolher a máquina.'};const u=valMQ(m);l.nome=m.nome;l.un=unMQ(m);l.valor=u*q;l.cat='maq';l.det=nf(q)+' '+pl(q,l.un)+' × '+brl(u)+(m.posse==='alugada'?' (alugada)':desgMQ(m)?' (com desgaste)':'')}
+  else{l.nome=String(o.desc||'').trim()||'Outro gasto';l.valor=+o.valor||0;l.cat='out';l.det='valor que você informou'}
+  if(o.tipo!=='outro'&&q<=0)return{ok:false,msg:'Falta a quantidade.'};
+  if(!(l.valor>0))return{ok:false,msg:'O valor ficou zerado. Confira a quantidade e o preço nos Cadastros.'};
+  if(p){l.rateio=[[p.id,l.valor]];return{ok:true,l}}
+  const t=cfg.talhoes.find(x=>x.id===l.at);if(!t)return{ok:false,msg:'Talhão não encontrado.'};
+  const ps=st.plantios.filter(x=>ativo(x,l.data)&&t.canteiros.some(c=>c.id===x.cant));
+  if(!ps.length)return{ok:false,msg:'Nessa data não havia nada plantado nesse talhão.'};
+  let w=ps.map(x=>cfg.rateio==='igual'?1:(+findCant(cfg,x.cant).c.area||0));let tw=w.reduce((a,b)=>a+b,0);if(!tw){w=ps.map(()=>1);tw=ps.length}
+  l.rateio=ps.map((x,i)=>[x.id,l.valor*w[i]/tw]);return{ok:true,l};
+}
+/* a ficha do canteiro: tudo sai daqui. Resultados = soma destas fichas. */
+function calcP(p){
+  const cfg=S.config,c={},porCli={},ls=[];CATS.forEach(([k])=>c[k]=0);let rec=0,col=0,vend=0,perdaCampo=0,aRec=0;
+  for(const l of S.lanc){
+    if(COST[l.tipo]){const r=l.rateio.find(x=>x[0]===p.id);if(r){c[l.at?'tal':(l.cat||'out')]+=r[1];ls.push(l)}}
+    else if(l.ap===p.id){ls.push(l);
+      if(l.tipo==='venda'){rec+=l.valor;vend+=l.qtd;c.desp+=+l.desp||0;if(l.recebido===false)aRec+=l.valor;const z=porCli[l.nome]||(porCli[l.nome]={q:0,v:0});z.q+=l.qtd;z.v+=l.valor}
+      else{col+=l.qtd;perdaCampo+=+l.perda||0}}
+  }
+  const fc=findCant(cfg,p.cant),at=areaTot(cfg)||1,dias=Math.max(1,diff(p.inicio,p.fim||today())+1),area=fc?(+fc.c.area||0):0;
+  for(const f of cfg.fixos)c.fix+=fixMes(f)/30*dias*area/at;
+  let perdeuDepois=0,cons=0;const sb=p.sobra;if(sb){if(sb.dest==='perdeu')perdeuDepois=sb.q;else if(sb.dest==='consumo')cons=sb.q}
+  const custo=CATS.reduce((a,[k])=>a+c[k],0),perda=perdaCampo+perdeuDepois;
+  return{c,custo,rec,col,vend,perda,perdaPct:col+perdaCampo?perda/(col+perdaCampo)*100:0,cons,semVenda:Math.max(0,col-vend-perdeuDepois-cons),lucro:rec-custo,dias,porCli,aRec,area,
+    ls:ls.slice().reverse().sort((a,b)=>b.data.localeCompare(a.data))};
+}
+
+/* ---------- exemplo ---------- */
+function baseCfg(){return{nome:'Sítio Boa Vista',unidade:'m²',rateio:'area',
+  talhoes:[{id:'t1',nome:'Horta',div:'Canteiro',canteiros:[1,2,3,4,5,6,7,8].map(i=>({id:'c'+i,nome:'Canteiro '+i,area:60}))},{id:'t2',nome:'Roça de feijão',div:'Lote',canteiros:[1,2,3,4].map(i=>({id:'l'+i,nome:'Lote '+i,area:2500}))}],
+  maoObra:[{id:'mo1',nome:'Diarista',modo:'diaria',valor:120,diasMes:22,familia:'nao'},{id:'mo2',nome:'Ajudante por hora',modo:'hora',valor:15,diasMes:22,familia:'nao'},{id:'mo3',nome:'Funcionário fixo',modo:'mensal',valor:1800,diasMes:22,familia:'nao'},{id:'mo4',nome:'Eu mesmo (diária própria)',modo:'diaria',valor:100,diasMes:22,familia:'sim'}],
+  maquinas:[{id:'mq1',nome:'Trator',posse:'propria',modo:'calcular',valor:'',consumo:6,litro:6.2,manut:25,cobranca:'hora',valorMaq:120000,anos:15,horasAno:500},{id:'mq2',nome:'Microtrator',posse:'propria',modo:'informar',valor:35,consumo:'',litro:'',manut:'',cobranca:'hora',valorMaq:'',anos:'',horasAno:''},{id:'mq3',nome:'Colhedora',posse:'alugada',modo:'informar',valor:350,consumo:'',litro:'',manut:'',cobranca:'servico',valorMaq:'',anos:'',horasAno:''}],
+  insumos:[['i1','Adubo NPK','Adubo','kg',4.2],['i2','Esterco','Adubo','saco',18],['i3','Calcário','Adubo','kg',0.6],['i4','Muda de alface','Muda','muda',0.12],['i5','Semente de rúcula','Semente','pacote',22],['i6','Muda de cebolinha','Muda','muda',0.3],['i7','Muda de couve','Muda','muda',0.25],['i8','Semente de feijão','Semente','kg',12],['i9','Fungicida','Defensivo','litro',85],['i10','Inseticida','Defensivo','litro',110]].map(([id,nome,tipo,u,preco])=>({id,nome,tipo,un:u,preco})),
+  culturas:[['cu1','Alface','pé',45,'#6fbf4a'],['cu2','Rúcula','maço',35,'#2f9a4c'],['cu3','Cebolinha','maço',80,'#a9cf3f'],['cu4','Couve','maço',70,'#1f7a56'],['cu5','Feijão','saca 60 kg',90,'#b0682c']].map(([id,nome,u,ciclo,cor])=>({id,nome,un:u,ciclo,cor})),
+  clientes:[{id:'k1',nome:'Restaurante Sabor da Terra',precos:{cu1:2.5,cu2:3,cu3:2.5,cu4:2.8}},{id:'k2',nome:'Cliente direto (feira)',precos:{cu1:3.5,cu2:3.5,cu3:3,cu4:3.5}},{id:'k3',nome:'Merenda escolar (PNAE)',precos:{cu1:2.2,cu2:2.8,cu3:2.2,cu4:2.5,cu5:300}},{id:'k4',nome:'Programa federal (PAA)',precos:{cu1:2,cu2:2.5,cu3:2,cu4:2.3,cu5:290}},{id:'k5',nome:'Atravessador',precos:{cu1:1.2,cu2:1.5,cu3:1.2,cu4:1.4,cu5:240}}],
+  fixos:[{id:'f1',nome:'Luz da irrigação',valor:380,freq:'mensal'},{id:'f2',nome:'Arrendamento',valor:6000,freq:'anual'},{id:'f3',nome:'Contador',valor:250,freq:'mensal'}]}}
+function seed(){
+  const t=today(),st={config:baseCfg(),plantios:[],lanc:[],ex:true};
+  st.plantios=[['p1','c1','cu1',-50,-4],['p2','c2','cu1',-36],['p3','c3','cu2',-33,-1],['p4','c4','cu3',-88],['p5','c5','cu4',-22],['p6','c6','cu1',-7],['p7','l1','cu5',-100,-8],['p8','l2','cu5',-96,-6],['p9','l3','cu5',-18]].map(([id,cant,c,a,b])=>({id,cant,cult:c,inicio:addD(t,a),fim:b==null?null:addD(t,b),sobra:null}));
+  const L=[[-88,'maquina','p4','mq2',1],[-88,'insumo','p4','i2',3],[-88,'insumo','p4','i6',600],[-88,'trabalho','p4','mo1',1,{pessoas:2}],[-60,'insumo','p4','i1',5],[-45,'trabalho','p4','mo2',6],[-30,'insumo','p4','i10',0.3],[-30,'trabalho','p4','mo4',1],
+  [-50,'maquina','p1','mq2',1],[-50,'insumo','p1','i2',3],[-50,'insumo','p1','i1',6],[-50,'insumo','p1','i4',800],[-50,'trabalho','p1','mo1',1],[-35,'trabalho','p1','mo2',8],[-25,'trabalho','p1','mo3',2],[-20,'trabalho','p1','mo4',1],
+  [-33,'maquina','p3','mq2',1],[-33,'insumo','p3','i2',2],[-33,'insumo','p3','i5',2],[-33,'trabalho','p3','mo2',6],[-20,'trabalho','p3','mo2',4],[-15,'insumo','p3','i9',0.2],
+  [-36,'maquina','p2','mq2',1],[-36,'insumo','p2','i2',3],[-36,'insumo','p2','i1',6],[-36,'insumo','p2','i4',800],[-36,'trabalho','p2','mo1',1],[-20,'trabalho','p2','mo3',2],
+  [-22,'maquina','p5','mq2',1],[-22,'insumo','p5','i2',3],[-22,'insumo','p5','i7',300],[-22,'trabalho','p5','mo1',1],[-9,'insumo','p5','i1',4],
+  [-7,'maquina','p6','mq2',1],[-7,'insumo','p6','i4',800],[-7,'insumo','p6','i2',3],[-7,'trabalho','p6','mo2',6],
+  [-12,'trabalho','t1','mo3',3],[-3,'outro','t1','',0,{desc:'Conserto da bomba de irrigação',valor:180}],
+  [-10,'colheita','p1','',380,{perda:25}],[-10,'venda','p1','',200,{cli:'k1'}],[-10,'venda','p1','',180,{cli:'k3',recebido:false}],[-4,'colheita','p1','',360],[-4,'venda','p1','',100,{cli:'k1'}],[-4,'venda','p1','',140,{cli:'k5',desp:25}],[-4,'venda','p1','',100,{cli:'k2'}],
+  [-8,'colheita','p4','',180],[-8,'venda','p4','',100,{cli:'k1'}],[-8,'venda','p4','',70,{cli:'k3',recebido:false}],[-1,'colheita','p4','',160],[-1,'venda','p4','',120,{cli:'k2'}],
+  [-5,'colheita','p3','',260,{perda:15}],[-5,'venda','p3','',150,{cli:'k1'}],[-5,'venda','p3','',110,{cli:'k5'}],[-1,'colheita','p3','',120],[-1,'venda','p3','',120,{cli:'k4',recebido:false}],
+  [-2,'colheita','p2','',250],[-2,'venda','p2','',250,{cli:'k3',recebido:false}],
+  [-100,'insumo','p7','i3',500],[-100,'maquina','p7','mq1',3],[-100,'insumo','p7','i8',15],[-100,'insumo','p7','i1',75],[-100,'trabalho','p7','mo1',1,{pessoas:2}],[-60,'insumo','p7','i9',1.5],[-60,'maquina','p7','mq1',1],[-10,'maquina','p7','mq3',1],[-10,'colheita','p7','',10],[-9,'venda','p7','',4,{cli:'k3',recebido:false}],[-8,'venda','p7','',3,{cli:'k4'}],[-8,'venda','p7','',3,{cli:'k5',desp:60}],
+  [-96,'insumo','p8','i3',500],[-96,'maquina','p8','mq1',3],[-96,'insumo','p8','i8',15],[-96,'insumo','p8','i1',75],[-96,'trabalho','p8','mo1',1,{pessoas:2}],[-62,'insumo','p8','i9',1.5],[-55,'insumo','p8','i10',1.5],[-8,'maquina','p8','mq3',1],[-8,'colheita','p8','',7,{perda:1}],[-7,'venda','p8','',4,{cli:'k4'}],[-6,'venda','p8','',3,{cli:'k5',desp:40}],
+  [-18,'insumo','p9','i3',500],[-18,'maquina','p9','mq1',3],[-18,'insumo','p9','i8',15],[-18,'insumo','p9','i1',75],[-18,'trabalho','p9','mo1',1,{pessoas:2}],
+  [-30,'outro','t2','',0,{desc:'Conserto da cerca',valor:240}]];
+  for(const [o,tipo,alvo,item,qtd,x] of L){const r=makeLanc(Object.assign({tipo,data:addD(t,o),ap:alvo[0]==='p'?alvo:'',at:alvo[0]==='t'?alvo:'',item,qtd},x||{}),st);if(r.ok)st.lanc.push(r.l)}
+  st.plantios.find(p=>p.id==='p1').sobra={dest:'consumo',q:20};
+  return st;
+}
+function blankCfg(){return{nome:'',unidade:'m²',rateio:'area',talhoes:[{id:uid('t'),nome:'Talhão 1',div:'Canteiro',canteiros:[]}],maoObra:[],maquinas:[],insumos:[],culturas:[],clientes:[],fixos:[]}}
+function load(){try{const x=JSON.parse(localStorage.getItem(K));if(x&&x.config&&x.plantios&&x.lanc)return x}catch(e){}return seed()}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+
+/* ---------- pedaços de tela ---------- */
+function lancText(l){const q=l.qtd;
+  switch(l.tipo){
+    case 'trabalho':return 'Mão de obra: '+l.nome+' · '+(l.pessoas>1?l.pessoas+' pessoas, ':'')+nf(q)+' '+pl(q,l.un||'dia');
+    case 'insumo':return 'Insumo: '+l.nome+' · '+nf(q,2)+' '+pl(q,l.un);
+    case 'maquina':return 'Máquina: '+l.nome+' · '+nf(q)+' '+pl(q,l.un||'hora');
+    case 'colheita':return 'Colheu '+nf(q)+' '+pl(q,l.un)+(l.perda?' (perdeu '+nf(l.perda)+' no campo)':'');
+    case 'venda':return 'Vendeu '+nf(q)+' '+pl(q,l.un)+' para '+l.nome+' a '+brl(l.preco);
+    default:return 'Outro gasto: '+l.nome}}
+/* só dá para corrigir ou apagar enquanto a ficha (ou as fichas, no gasto do talhão todo) estiver aberta */
+function podeMexer(l){const ids=l.ap?[l.ap]:(l.rateio||[]).map(x=>x[0]);return ids.every(id=>{const p=plant(id);return !p||!p.fim})}
+const diasDe=l=>Math.max(0,diff(l.data,today()));
+const aRecTxt=l=>{const d=diasDe(l);return d===0?'a receber (vendeu hoje)':'a receber há '+d+' '+pl(d,'dia')};
+function lancRow(l,o){o=o||{};let v=l.valor;
+  if(o.pid&&COST[l.tipo]){const r=l.rateio.find(x=>x[0]===o.pid);v=r?r[1]:0}
+  const k=KIND[l.tipo],val=l.tipo==='colheita'?'':(l.tipo==='venda'?'+ ':'− ')+brl(v);
+  let sub=dl(l.data)+(o.pid?(l.at?' · sua parte de um gasto do talhão todo':''):' · '+ondeLabel(l));
+  if(l.tipo==='venda'){if(l.desp)sub+=' · despesa '+brl(l.desp);if(l.recebido===false)sub+=' · '+aRecTxt(l)}
+  if(o.del&&!podeMexer(l))sub+=' · ficha fechada';
+  const btn=(o.rec&&l.tipo==='venda'&&l.recebido===false?'<button class="btn sm" data-act="receber" data-id="'+l.id+'">'+ic('check')+'Recebi</button>':'')+(o.del&&podeMexer(l)?'<button class="btn sm" data-act="corrigir" data-id="'+l.id+'">'+ic('edit')+'Corrigir</button><button class="btn sm" data-act="apagar" data-id="'+l.id+'">'+ic('trash')+'Apagar</button>':'');
+  return '<div class="row"><span class="ri t-'+k+'">'+ic(TI[l.tipo])+'</span><div class="rt"><b>'+esc(lancText(l))+'</b><small>'+esc(sub)+'</small></div><span class="rv '+(l.tipo==='venda'?'pos':'gs')+'">'+val+'</span>'+(btn?'<div class="acts">'+btn+'</div>':'')+'</div>'}
+const ln=(a,b,c)=>'<div class="ln'+(c&&c.indexOf('z')>=0?' z':'')+(c&&c.indexOf('tot')>=0?' tot':'')+'"><span>'+a+'</span><b class="'+(c||'').replace(/\b(z|tot)\b/g,'')+'">'+b+'</b></div>';
+function rende(col,area,un){if(!col||!area)return '';const u=S.config.unidade;
+  if(u==='m²'){const pm=col/area;if(pm>=0.5)return nf(pm,1)+' '+pl(pm,un)+' por m²';const ph=col/(area*1e-4);return nf(ph,1)+' '+pl(ph,un)+' por hectare'}
+  const x=col/area;return nf(x,1)+' '+pl(x,un)+' por '+u}
+/* lucro: sempre a palavra junto da cor */
+function lucroBox(lu,rec){const pos=lu>=0;
+  return '<p class="lucro '+(pos?'pos':'neg')+'">'+(pos?'Lucro: ':'Prejuízo: ')+brl(Math.abs(lu))+'</p><p class="hint">'+(rec>0?(pos?'De cada R$ 100 vendidos, sobraram <b>R$ '+nf(lu/rec*100,0)+'</b>.':'De cada R$ 100 vendidos, faltaram <b>R$ '+nf(-lu/rec*100,0)+'</b> para pagar o custo.'):'Não vendeu nada.')+'</p>'}
+/* ficha aberta: quanto falta para empatar e, se ainda tem colhido sem vender, uma previsão */
+function precoRef(p,m){if(m.vend>0)return[m.rec/m.vend,'o seu preço médio até agora'];
+  const ps=S.config.clientes.map(k=>+k.precos[p.cult]||0).filter(x=>x>0);return ps.length?[ps.reduce((a,b)=>a+b,0)/ps.length,'a média dos preços de costume']:[0,'']}
+function previsao(p,m,u){const falta=m.custo-m.rec;let o='';
+  o+=falta>0.005?'<p class="prev neg">Para pagar o que já gastou, ainda precisa vender <b>'+brl(falta)+'</b>.</p>'
+    :'<p class="prev pos">Já vendeu mais do que gastou. Por enquanto, sobram <b>'+brl(-falta)+'</b>.</p>';
+  const [pr,de]=precoRef(p,m);
+  if(m.semVenda>0.005&&pr>0){const est=m.rec+m.semVenda*pr-m.custo;
+    o+='<p class="hint">Previsão: se vender '+(m.semVenda===1?'o':'os')+' <b>'+nf(m.semVenda)+' '+esc(pl(m.semVenda,u))+'</b> que ainda tem, a '+brl(pr)+' ('+de+'), e não tiver mais gasto, fecha com <b class="'+(est<0?'neg':'pos')+'">'+(est<0?'prejuízo de uns ':'lucro de uns ')+brl(Math.abs(est))+'</b>.</p>'}
+  else if(pr>0&&falta>0.005){const q=falta/pr;o+='<p class="hint">Isso dá '+(m.vend?'mais ':'')+'uns <b>'+nf(Math.ceil(q),0)+' '+esc(pl(Math.ceil(q),u))+'</b> a '+brl(pr)+' ('+de+').</p>'}
+  return o}
+const SEC=(n,cls,tit,body)=>'<section class="fsec '+cls+'"><h3><span class="n">'+n+'</span>'+tit+'</h3><div class="res">'+body+'</div></section>';
+const stTag=p=>p.fim?'<span class="tag neu">'+ic('lock')+' Fechada em '+fdy(p.fim)+'</span>':'<span class="tag pos">Em andamento</span>';
+/* A FICHA: o mesmo desenho em andamento ou fechada */
+function ficha(p,m){m=m||calcP(p);const cu=cult(p.cult)||{un:'unidade',nome:'?'},u=cu.un,fim=!!p.fim;
+  let s1=CATS.map(([k,t])=>ln(t,brl(m.c[k]),m.c[k]>0.005?'':'z')).join('')+ln('CUSTO DE PRODUÇÃO',brl(m.custo),'gs tot');
+  let s2=ln('Colheu',m.col?nf(m.col)+' '+esc(pl(m.col,u)):'nada ainda',m.col?'':'z')+
+    ln('Perdeu',m.perda?nf(m.perda)+' '+esc(pl(m.perda,u))+' <span class="q">('+nf(m.perdaPct,0)+'%)</span>':'nada',m.perda?'neg':'z')+
+    ln('Produtividade',rende(m.col,m.area,u)||'—',m.col?'':'z')+
+    ln('Custo de cada '+esc(u),m.col?brl(m.custo/m.col):'—',m.col?'gs':'z')+
+    (m.cons?ln('Ficou para a casa ou doou',nf(m.cons)+' '+esc(pl(m.cons,u))):'')+
+    (m.semVenda>0.005?ln(fim?'Colhido e não vendido':'Colhido, ainda sem vender',nf(m.semVenda)+' '+esc(pl(m.semVenda,u))):'');
+  const cl=Object.entries(m.porCli).sort((a,b)=>b[1].v-a[1].v);
+  let s3=cl.length?cl.map(([n,z])=>ln(esc(n)+'<small>'+nf(z.q)+' '+esc(pl(z.q,u))+' × '+brl(z.v/z.q)+'</small>',brl(z.v),'pos')).join(''):ln('Nenhuma venda ainda','R$ 0,00','z');
+  s3+=ln('TOTAL VENDIDO',brl(m.rec),'pos tot')+(m.vend?ln('Preço médio por '+esc(u),brl(m.rec/m.vend)):'')+(m.aRec>0.005?ln('Ainda vai receber',brl(m.aRec),'gs'):'');
+  let s4,c4='c4';
+  if(fim){c4+=m.lucro<0?' neg':'';s4=ln('Vendas',brl(m.rec),'pos')+ln('− Custo de produção',brl(m.custo),'gs')+lucroBox(m.lucro,m.rec)+
+    (m.c.fam>0.005?'':'<p class="hint">O trabalho da família não entrou como custo. Então esse lucro é o que sobrou para pagar o seu próprio trabalho.</p>')}
+  else{c4+=' neu';s4=ln('Vendeu até agora',brl(m.rec),'pos')+ln('Gastou até agora',brl(m.custo),'gs')+'<p class="lucro neu">Ainda não fechou</p>'+previsao(p,m,u)+'<p class="hint">O lucro real aparece quando você <b>fechar o canteiro</b>, no fim da colheita. Até lá, esses números ainda vão mudar.</p>'}
+  return SEC(1,'c1','CUSTO DE PRODUÇÃO',s1)+SEC(2,'c2','PRODUTIVIDADE',s2)+SEC(3,'c3','VENDAS',s3)+SEC(4,c4,'LUCRO REAL',s4)}
+const back=(href,txt)=>'<a class="voltar" href="'+href+'">'+ic('back')+txt+'</a>';
+const BIGS={gasto:['Lançar GASTO','Mão de obra, máquina, adubo, defensivo…','sack'],colheita:['Lançar COLHEITA','Quanto colheu e quanto perdeu','basket'],venda:['Lançar VENDA','Cliente, quantidade e preço','cash']};
+const BIG=(t,ap,small)=>'<button class="big b-'+t+'" data-act="anotar" data-t="'+t+'"'+(ap?' data-ap="'+ap+'"':'')+'>'+ic(BIGS[t][2])+'<span>'+BIGS[t][0]+(small?'':'<small>'+BIGS[t][1]+'</small>')+'</span></button>';
+const pronto=p=>{const cu=cult(p.cult);return cu&&diff(p.inicio,today())>=(+cu.ciclo||9999)};
+
+/* ---------- o que falta cadastrar ---------- */
+const OPC={maquinas:1,fixos:1};
+function secOk(sec,c){c=c||S.config;if(sec==='sitio')return nCant(c)>0&&c.talhoes.every(t=>t.canteiros.every(x=>+x.area>0));return c[sec].length>0}
+const faltam=()=>SECS.filter(s=>!OPC[s[0]]&&!secOk(s[0]));
+function checklist(){return '<div class="ckl">'+SECS.map(([k,t],i)=>{const ok=secOk(k);return '<a class="ck" href="#guia-'+(i+1)+'"><span class="ckb'+(ok?' on':'')+'">'+(ok?ic('check'):'')+'</span><span>'+(i+1)+'. '+t+(OPC[k]&&!ok?' <small>(só se tiver)</small>':'')+'</span></a>'}).join('')+'</div>'}
+
+/* ---------- 1. LANÇAR ---------- */
+/* o que já foi lançado com a data de hoje */
+function hojeResumo(){const ls=S.lanc.filter(l=>l.data===today());if(!ls.length)return '';
+  const g=ls.filter(l=>COST[l.tipo]),c=ls.filter(l=>l.tipo==='colheita'),v=ls.filter(l=>l.tipo==='venda'),sum=a=>a.reduce((s,l)=>s+l.valor,0),pt=[];
+  if(g.length)pt.push(g.length+' '+pl(g.length,'gasto')+' (<b class="gs">'+brl(sum(g))+'</b>)');
+  if(c.length)pt.push(c.length+' '+pl(c.length,'colheita'));
+  if(v.length)pt.push(v.length+' '+pl(v.length,'venda')+' (<b class="pos">'+brl(sum(v))+'</b>)');
+  return '<div class="hoje">'+ic('check')+' <b>Hoje você já lançou:</b> '+pt.join(', ')+'. <a href="#lancamentos">Ver</a></div>'}
+/* avisos: o que o produtor precisa fazer agora */
+function atencao(at){const its=[],btn=(act,lab,ex)=>'<button class="btn sm" data-act="'+act+'" '+ex+'>'+lab+'</button>';
+  for(const [p,m] of at){const cu=cult(p.cult)||{nome:'?',un:'',ciclo:0},nm=esc(pLabel(p)),cols=m.ls.filter(l=>l.tipo==='colheita'),ult=cols.length?diff(cols[0].data,today()):null;
+    if(pronto(p)&&!m.col)its.push(['basket','',nm+': está no tempo de colher','Plantou há '+m.dias+' dias. '+esc(cu.nome)+' costuma ficar no ponto em uns '+cu.ciclo+' dias.',btn('anotar',ic('basket')+'Lançar colheita','data-t="colheita" data-ap="'+p.id+'"')]);
+    else if(m.col&&m.semVenda<=0.005&&pronto(p)&&ult>=2)its.push(['lock','',nm+': a colheita acabou?','Tudo o que colheu já foi vendido. Se não vai colher mais, feche o canteiro para ver o lucro real.',btn('encerrar',ic('lock')+'Fechar o canteiro','data-id="'+p.id+'"')+'<a class="btn sm" href="#ficha-'+p.id+'">Ver a ficha</a>']);
+    else if(m.semVenda>0.005&&ult>=3)its.push(['cash','',nm+': tem '+nf(m.semVenda)+' '+esc(pl(m.semVenda,cu.un))+' colhidos sem vender','Vendeu? Lance a venda. Se estragou ou ficou para a casa, isso é anotado quando fechar o canteiro.',btn('anotar',ic('cash')+'Lançar venda','data-t="venda" data-ap="'+p.id+'"')])}
+  const ar={};S.lanc.filter(l=>l.tipo==='venda'&&l.recebido===false).forEach(l=>{const z=ar[l.cli]||(ar[l.cli]={n:l.nome,v:0,q:0,d:0});z.v+=l.valor;z.q++;z.d=Math.max(z.d,diasDe(l))});
+  Object.entries(ar).filter(([,z])=>z.d>=7).sort((a,b)=>b[1].d-a[1].d).forEach(([id,z])=>its.push(['coin','warn',esc(z.n)+' ainda não pagou '+brl(z.v),(z.q>1?z.q+' vendas. A mais antiga':'A venda')+' foi há '+z.d+' dias.',btn('recebiTudo',ic('check')+'Já recebi','data-c="'+esc(id)+'"')+'<a class="btn sm" href="#resultados">Ver o que falta receber</a>']));
+  if(!its.length)return '';
+  return '<h2>'+ic('bell')+' Precisa da sua atenção</h2><div class="att">'+its.slice(0,6).map(([i,cls,t,s,a])=>'<div class="it'+(cls?' '+cls:'')+'"><span class="ri t-'+(i==='coin'?'venda':i==='cash'?'venda':'colheita')+'">'+ic(i)+'</span><div class="rt"><b>'+t+'</b><small>'+s+'</small></div><div class="acts">'+a+'</div></div>').join('')+'</div>'}
+/* atalho: lançar igual a um dos últimos */
+function repetiveis(){const vis=new Set(),out=[];
+  for(let i=S.lanc.length-1;i>=0&&out.length<3;i--){const l=S.lanc[i];if(l.ap){const p=plant(l.ap);if(!p||p.fim)continue}
+    const key=l.tipo+'|'+lancText(l)+'|'+ondeLabel(l);if(vis.has(key))continue;vis.add(key);out.push(l)}
+  if(!out.length)return '';
+  return '<h2>'+ic('again')+' Lançar igual a um anterior</h2><p class="hint">Fez o mesmo serviço de novo? Toque em “Lançar igual” e só confira.</p><div class="rep">'+out.map(l=>{const k=KIND[l.tipo];
+    return '<div class="row"><span class="ri t-'+k+'">'+ic(TI[l.tipo])+'</span><div class="rt"><b>'+esc(lancText(l))+'</b><small>'+esc(ondeLabel(l))+' · '+dl(l.data)+(l.tipo!=='colheita'?' · '+brl(l.valor):'')+'</small></div><span></span><div class="acts"><button class="btn sm" data-act="repetir" data-id="'+l.id+'">'+ic('again')+'Lançar igual</button></div></div>'}).join('')+'</div>'}
+function pgLancar(){const c=S.config;
+  let o='<h1>Lançar</h1><p class="pur">O que aconteceu na roça? Escolha e responda as perguntas.</p>';
+  if(S.onb){const n=S.onb.n||0,T=OB.length;
+    o+='<div class="card"><p class="lg"><b>'+(n>T?'Você já preencheu tudo. Falta só confirmar.':n?'Você parou no passo '+n+' de '+T+' do primeiro preenchimento.':'Vamos preencher o seu sítio?')+'</b></p><p>Um passo de cada vez, com exemplo: o sítio, os preços e o que já está plantado. Depois disso, é só lançar o dia a dia.</p><div class="bottom-act"><a class="btn pri wide xl" href="#inicio-'+n+'">'+(n?'Continuar de onde parei':'Começar')+'</a></div></div>';
+    if(!nCant(c))return o;o+='<div class="mt"></div>'}
+  else if(S.ex)o+='<div class="aviso">'+ic('help')+'<div><b>Estes são números de exemplo</b>, para você conhecer o app. Quando quiser, comece o seu. <a href="#" data-act="obstart">Começar o meu sítio</a></div></div><div class="mt"></div>';
+  if(!nCant(c))return o+'<div class="card"><p class="lg"><b>Primeiro, os Cadastros.</b></p><p class="lg">Antes de lançar, o app precisa conhecer o seu sítio e os seus preços: talhões, mão de obra, máquinas, insumos, culturas, clientes e contas fixas. Cada passo tem um exemplo.</p><div class="bottom-act"><a class="btn pri wide xl" href="#guia-1">Começar os Cadastros</a></div></div>';
+  const fl=faltam();
+  if(fl.length&&!S.onb)o+='<div class="aviso">'+ic('help')+'<div><b>Falta preencher nos Cadastros:</b> '+fl.map(s=>esc(s[1])).join(', ')+'. <a href="#guia-'+(SECS.findIndex(s=>s[0]===fl[0][0])+1)+'">Preencher agora</a></div></div><div class="mt"></div>';
+  o+='<div class="bigs row3">'+BIG('gasto')+BIG('colheita')+BIG('venda')+'</div>';
+  const at=S.plantios.filter(p=>!p.fim).map(p=>[p,calcP(p)]).sort((a,b)=>a[0].inicio.localeCompare(b[0].inicio));
+  o+=hojeResumo()+atencao(at)+repetiveis();
+  o+='<h2>Canteiros em andamento</h2>'+(at.length?'<div class="list">'+at.map(([p,m])=>{const cu=cult(p.cult)||{un:'',cor:'#999'};
+    return '<a class="row" href="#ficha-'+p.id+'" style="text-decoration:none"><span class="sw" style="background:'+esc(cu.cor)+';width:10px;height:44px"></span><div class="rt"><b>'+esc(pLabel(p))+'</b><small>Dia '+m.dias+' · já gastou '+brl(m.custo)+(m.col?' · colheu '+nf(m.col)+' '+esc(pl(m.col,cu.un)):'')+'</small></div><span class="rv">'+(pronto(p)?'<span class="tag neu">Pronto para colher</span>':'›')+'</span></a>'}).join('')+'</div><p class="hint" style="margin-top:6px">Toque num canteiro para abrir a ficha dele. O lucro real aparece quando a ficha é fechada.</p>':'<div class="card"><p>Nenhum canteiro plantado agora. Vá em <a href="#canteiros"><b>Canteiros</b></a> e toque num vazio para plantar.</p></div>');
+  return o+'<div class="bottom-act"><a class="btn wide" href="#lancamentos">'+ic('list')+'Ver tudo o que foi lançado</a></div>'}
+const semAc=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function lancLista(){
+  const q=semAc(BUSCA.trim()),ls=S.lanc.slice().reverse().sort((a,b)=>b.data.localeCompare(a.data)).filter(l=>(FILT==='tudo'||KIND[l.tipo]===FILT)&&(!q||semAc(lancText(l)+' '+ondeLabel(l)+' '+fdy(l.data)).includes(q)));
+  if(!ls.length)return '<div class="card mt"><p>'+(q?'Nada encontrado com “'+esc(BUSCA.trim())+'”.':'Nada lançado aqui.')+'</p></div>';
+  const g={};ls.forEach(l=>{const k=l.data.slice(0,7);(g[k]=g[k]||[]).push(l)});
+  const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];let o=q?'<p class="hint mt">'+ls.length+' '+pl(ls.length,'lançamento')+' '+(ls.length===1?'encontrado':'encontrados')+'.</p>':'';
+  for(const [k,a] of Object.entries(g)){const [y,mm]=k.split('-');o+='<h2>'+cap(MES[+mm-1])+' de '+y+'</h2><div class="list">'+a.map(l=>lancRow(l,{del:1,rec:1})).join('')+'</div>'}
+  return o}
+function pgLancamentos(){const F=[['tudo','Tudo'],['gasto','Gastos'],['colheita','Colheitas'],['venda','Vendas']];
+  return back('#lancar','Lançar')+'<h1>Tudo o que foi lançado</h1><p class="pur">Do mais novo para o mais antigo. Errou? Toque em <b>Corrigir</b> ou <b>Apagar</b>. O que é de ficha fechada só muda se reabrir a ficha.</p><div class="seg">'+F.map(([k,l])=>'<button class="chip'+(k===FILT?' on':'')+'" data-act="filt" data-v="'+k+'">'+l+'</button>').join('')+'</div>'+
+    '<label class="f busca"><span class="lab">Procurar</span><input type="search" data-q="1" value="'+esc(BUSCA)+'" placeholder="Ex.: alface, diarista, Canteiro 2, merenda…" autocomplete="off"></label><div id="lst">'+lancLista()+'</div>'}
+
+/* ---------- 2. CANTEIROS ---------- */
+function mapa(){const c=S.config,t=today();
+  return '<div class="mapa">'+c.talhoes.filter(x=>x.canteiros.length).map(tl=>'<div class="tal"><h3>'+esc(tl.nome)+' <span class="hint">· '+tl.canteiros.length+' '+esc(pl(tl.canteiros.length,(tl.div||'canteiro').toLowerCase()))+'</span></h3><div class="tiles">'+tl.canteiros.map(cc=>{const p=ativoDe(cc.id);
+    if(!p)return '<a class="tile vz" href="#canteiro-'+cc.id+'"><b>'+esc(cc.nome)+'</b><small>Vazio · plantar</small></a>';
+    const cu=cult(p.cult)||{nome:'?',cor:'#999',ciclo:60},d=diff(p.inicio,t),ci=+cu.ciclo||60,pct=Math.min(100,Math.max(8,d/ci*100));
+    return '<a class="tile" style="--cc:'+esc(cu.cor)+'" href="#ficha-'+p.id+'"><i class="grow" style="height:'+pct.toFixed(0)+'%"></i><b>'+esc(cc.nome)+'</b><small>'+esc(cu.nome)+' · dia '+d+'</small>'+(d>=ci?'<span class="pr">Pronto para colher</span>':'')+'</a>'}).join('')+'</div></div>').join('')+'</div>'}
+function pgCanteiros(){const c=S.config;
+  let o='<h1>Canteiros</h1><p class="pur">O mapa do sítio, por talhão. Toque num canteiro para abrir a ficha dele.</p>';
+  if(!nCant(c))return o+'<div class="card"><p class="lg">Nenhum canteiro cadastrado ainda.</p><div class="bottom-act"><a class="btn pri wide" href="#guia-1">Cadastrar talhões e canteiros</a></div></div>';
+  const cus=c.culturas.filter(cu=>S.plantios.some(p=>!p.fim&&p.cult===cu.id));
+  o+=(cus.length?'<div class="legend">'+cus.map(cu=>'<span><i style="background:'+esc(cu.cor)+'"></i>'+esc(cu.nome)+'</span>').join('')+'<span>· a cor sobe conforme a cultura cresce</span></div>':'')+mapa();
+  const at=S.plantios.filter(p=>!p.fim).length,nf_=S.plantios.filter(p=>p.fim).length;
+  o+='<p class="hint mt">'+at+' em andamento · '+(nCant(c)-at)+' '+pl(nCant(c)-at,'vazio')+' · '+nf_+' '+pl(nf_,'ficha')+' '+(nf_===1?'fechada':'fechadas')+' em Resultados</p>';
+  return o+'<div class="bottom-act"><a class="btn wide" href="#resultados">'+ic('coin')+'Ver as fichas fechadas</a></div>'}
+function anteriores(cid,ex){const ant=S.plantios.filter(x=>x.cant===cid&&x.fim&&x.id!==ex).sort((a,b)=>b.fim.localeCompare(a.fim));if(!ant.length)return '';
+  return '<h2>Fichas anteriores deste canteiro</h2><div class="list">'+ant.map(x=>{const cu=cult(x.cult)||{nome:'?',cor:'#999'},m=calcP(x);return '<a class="row" href="#ficha-'+x.id+'" style="text-decoration:none"><span class="sw" style="background:'+esc(cu.cor)+';width:10px;height:44px"></span><div class="rt"><b>'+esc(cu.nome)+'</b><small>'+fd(x.inicio)+' a '+fdy(x.fim)+'</small></div><span class="rv '+(m.lucro<0?'neg':'pos')+'">'+(m.lucro<0?'Prejuízo ':'Lucro ')+brl(Math.abs(m.lucro))+'</span></a>'}).join('')+'</div>'}
+function pgCanteiro(id){const fc=findCant(S.config,id);if(!fc){location.replace('#canteiros');return null}
+  const p=ativoDe(id);if(p){location.replace('#ficha-'+p.id);return null}
+  return back('#canteiros','Canteiros')+'<h1>'+esc(fc.c.nome)+'</h1><p class="pur">'+esc(fc.t.nome)+' · '+nf(fc.c.area)+' '+esc(S.config.unidade)+' · vazio</p><div class="card"><p class="lg">Nada plantado aqui agora. Quando plantar, o app abre uma ficha nova para este canteiro.</p><div class="bottom-act"><button class="btn pri wide xl" data-act="plantar" data-c="'+id+'">'+ic('sprout')+'Plantar aqui</button></div></div>'+anteriores(id)}
+function pgFicha(id){const p=plant(id);if(!p){location.replace('#canteiros');return null}
+  const fc=findCant(S.config,p.cant),cu=cult(p.cult)||{nome:'?'},m=calcP(p),fim=!!p.fim;
+  let o=(fim?back('#resultados','Resultados'):back('#canteiros','Canteiros'))+'<h1>'+esc(fc?fc.c.nome:'?')+' · '+esc(cu.nome)+'</h1><p class="pur">'+esc(fc?fc.t.nome:'')+' · '+nf(m.area)+' '+esc(S.config.unidade)+' · plantou em '+fdy(p.inicio)+' · '+m.dias+' '+pl(m.dias,'dia')+(fim?'':' até hoje')+'</p><p>'+stTag(p)+'</p>';
+  o+='<div class="split"><div>'+ficha(p,m)+
+    (fim?'':'<div class="bottom-act"><button class="btn pri wide xl" data-act="encerrar" data-id="'+p.id+'">'+ic('lock')+'Fechar o canteiro</button><p class="hint">Feche quando a colheita deste canteiro acabar. Aí o lucro real fica pronto e vai para Resultados.</p></div>')+'</div><div>'+
+    (fim?'':'<h2>Lançar neste canteiro</h2><div class="bigs sm">'+BIG('gasto',p.id,1)+BIG('colheita',p.id,1)+BIG('venda',p.id,1)+'</div>')+
+    '<h2>Lançamentos desta ficha</h2>'+(m.ls.length?'<div class="list">'+m.ls.map(l=>lancRow(l,{pid:p.id,del:!fim,rec:1})).join('')+'</div>':'<p class="hint">Nada lançado ainda.</p>')+
+    (fim?'<p class="hint" style="margin-top:8px">Ficha fechada: para corrigir ou apagar um lançamento, reabra a ficha.</p>':'')+anteriores(p.cant,p.id)+
+    (fim&&!ativoDe(p.cant)?'<div class="bottom-act"><button class="btn wide" data-act="reabrir" data-id="'+p.id+'">Fechei por engano: reabrir esta ficha</button></div>':'')+'</div></div>';
+  return o}
+
+/* ---------- 3. RESULTADOS ---------- */
+/* planilha para o Excel: separador ; e vírgula nos números, como o Excel em português espera */
+function baixarCSV(){const ms=LASTMS;if(!ms.length){toast('Nenhuma ficha fechada para baixar.');return}
+  const n=v=>(Math.round((+v||0)*100)/100).toFixed(2).replace('.',','),q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
+  const head=['Canteiro','Talhão','Cultura','Plantou','Fechou','Dias'].concat(CATS.map(([,t])=>t),['CUSTO DE PRODUÇÃO','Colheu','Unidade','Perdeu','Produtividade','Custo de cada unidade','Vendas','Preço médio','LUCRO REAL']);
+  const rows=ms.map(([p,m])=>{const fc=findCant(S.config,p.cant),cu=cult(p.cult)||{nome:'?',un:''};
+    return [fc?fc.c.nome:'?',fc?fc.t.nome:'',cu.nome,fdy(p.inicio),fdy(p.fim),m.dias].map(q).concat(CATS.map(([k])=>n(m.c[k])),[n(m.custo),n(m.col),q(cu.un),n(m.perda),q(rende(m.col,m.area,cu.un)),m.col?n(m.custo/m.col):'',n(m.rec),m.vend?n(m.rec/m.vend):'',n(m.lucro)])});
+  const T=ms.reduce((a,[,m])=>(a.c+=m.custo,a.r+=m.rec,a.l+=m.lucro,a),{c:0,r:0,l:0}),tot=[q('SOMA'),'','','','',''].concat(CATS.map(([k])=>n(ms.reduce((a,[,m])=>a+m.c[k],0))),[n(T.c),'','','','','',n(T.r),'',n(T.l)]);
+  const csv='﻿'+[head.map(q).join(';')].concat(rows.map(r=>r.join(';')),[tot.join(';')]).join('\r\n');
+  const fn='planilha-final-'+today()+'.csv';
+  if(DLNS){DLNS.save({filename:fn,data:csv}).then(()=>toast('Planilha baixada. Abra o arquivo no Excel.')).catch(e=>{if(!e||e.code!=='declined')toast('Não deu para baixar por aqui. No app de verdade vai funcionar.')});return}
+  try{const b=new Blob([csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Planilha baixada. Abra o arquivo no Excel.')}
+  catch(e){toast('Não deu para baixar por aqui.')}}
+function pgResultados(){const c=S.config,all=S.plantios.filter(p=>p.fim),talDe=p=>{const f=findCant(c,p.cant);return f?f.t.id:''};
+  let o='<h1>Resultados</h1><p class="pur">O lucro real de cada canteiro que já fechou. O total é a soma das fichas.</p>';
+  const ab=S.plantios.filter(p=>!p.fim),abG=ab.reduce((a,p)=>a+calcP(p).custo,0);
+  const andamento='<h2>Em andamento</h2><div class="card"><p><b>'+ab.length+' '+pl(ab.length,'canteiro')+'</b> ainda '+(ab.length===1?'não entra':'não entram')+' no lucro porque a colheita não acabou. Até agora '+(ab.length===1?'gastou':'gastaram')+' <b class="gs">'+brl(abG)+'</b>.</p><a class="more" href="#lancar">Ver os canteiros em andamento ›</a></div>';
+  const ar=S.lanc.filter(l=>l.tipo==='venda'&&l.recebido===false).sort((a,b)=>a.data.localeCompare(b.data)),arT=ar.reduce((a,l)=>a+l.valor,0);
+  const gc={};ar.forEach(l=>{(gc[l.cli]=gc[l.cli]||[]).push(l)});
+  const receber='<h2>A receber</h2>'+(ar.length?'<p class="hint" style="margin-bottom:8px">Vendas que já contam no lucro, mas o dinheiro ainda não entrou. Total: <b>'+brl(arT)+'</b>.</p>'+
+    Object.entries(gc).map(([id,a])=>{const v=a.reduce((s,l)=>s+l.valor,0),d=Math.max(...a.map(diasDe));
+      return '<div class="card cli-rec"><div class="ch2"><b class="lg">'+esc(a[0].nome)+'</b><b class="gs">'+brl(v)+'</b></div><p class="hint">'+a.length+' '+pl(a.length,'venda')+(d?' · a mais antiga foi há '+d+' '+pl(d,'dia'):'')+'</p><div class="list">'+a.map(l=>lancRow(l,{rec:1})).join('')+'</div>'+(a.length>1?'<button class="btn wide" data-act="recebiTudo" data-c="'+esc(id)+'">'+ic('check')+'Recebi tudo de '+esc(a[0].nome)+'</button>':'')+'</div>'}).join('')
+    :'<div class="card"><p>Nada a receber. Todas as vendas já foram pagas.</p></div>');
+  if(!all.length)return o+'<div class="card"><p class="lg">Nenhum canteiro fechado ainda.</p><p>Quando a colheita de um canteiro acabar, abra a ficha dele e toque em <b>Fechar o canteiro</b>. O resultado aparece aqui.</p></div>'+andamento+receber;
+  const yrs=[...new Set(all.map(p=>p.fim.slice(0,4)))].sort().reverse(),cus=c.culturas.filter(cu=>all.some(p=>p.cult===cu.id)),tals=c.talhoes.filter(t=>all.some(p=>talDe(p)===t.id));
+  if(RF.cu&&!cus.some(x=>x.id===RF.cu))RF.cu='';if(RF.t&&!tals.some(x=>x.id===RF.t))RF.t='';if(RF.a&&yrs.indexOf(RF.a)<0)RF.a='';
+  const chips=(k,lab,list)=>list.length>1?'<div class="f" style="margin:10px 0"><span class="lab">'+lab+'</span><div class="seg"><button class="chip'+(!RF[k]?' on':'')+'" data-act="rf" data-k="'+k+'" data-v="">Todos</button>'+list.map(([v,l])=>'<button class="chip'+(RF[k]===v?' on':'')+'" data-act="rf" data-k="'+k+'" data-v="'+esc(v)+'">'+esc(l)+'</button>').join('')+'</div></div>':'';
+  o+=chips('cu','Cultura',cus.map(x=>[x.id,x.nome]))+chips('t','Talhão',tals.map(x=>[x.id,x.nome]))+chips('a','Ano',yrs.map(y=>[y,y]));
+  const ms=all.filter(p=>(!RF.cu||p.cult===RF.cu)&&(!RF.t||talDe(p)===RF.t)&&(!RF.a||p.fim.slice(0,4)===RF.a)).sort((a,b)=>b.fim.localeCompare(a.fim)).map(p=>[p,calcP(p)]);
+  LASTMS=ms;
+  const T=ms.reduce((a,[p,m])=>(a.custo+=m.custo,a.rec+=m.rec,a.lucro+=m.lucro,a),{custo:0,rec:0,lucro:0});
+  o+='<h2>Soma de '+ms.length+' '+pl(ms.length,'ficha')+' '+(ms.length===1?'fechada':'fechadas')+'</h2><div class="card res">'+ln('Vendas',brl(T.rec),'pos')+ln('− Custo de produção',brl(T.custo),'gs')+lucroBox(T.lucro,T.rec)+'</div>';
+  const nm=p=>{const f=findCant(c,p.cant);return f?f.c.nome:'?'};
+  o+='<h2>Planilha final</h2><p class="hint" style="margin-bottom:10px">Uma linha por ficha fechada. Toque numa para ver a ficha inteira.</p>'+
+    '<div class="tools"><button class="btn" data-act="csv">'+ic('down')+'Baixar a planilha (abre no Excel)</button><button class="btn" data-act="imprimir">'+ic('print')+'Imprimir</button></div>'+
+    '<div class="tw only-pc"><table class="plan"><thead><tr><th>Canteiro</th><th>Cultura</th><th>Fechou</th><th>Custo</th><th>Colheu</th><th>Custo de cada unid.</th><th>Vendas</th><th>Lucro real</th></tr></thead><tbody>'+
+    ms.map(([p,m])=>{const cu=cult(p.cult)||{nome:'?',un:''};return '<tr><td><a href="#ficha-'+p.id+'">'+esc(nm(p))+'</a></td><td>'+esc(cu.nome)+'</td><td>'+fdy(p.fim)+'</td><td class="gs">'+brl(m.custo)+'</td><td>'+nf(m.col)+' '+esc(pl(m.col,cu.un))+'</td><td>'+(m.col?brl(m.custo/m.col):'—')+'</td><td class="pos">'+brl(m.rec)+'</td><td class="'+(m.lucro<0?'neg':'pos')+'"><b>'+(m.lucro<0?'Prejuízo<br>':'Lucro<br>')+brl(Math.abs(m.lucro))+'</b></td></tr>'}).join('')+
+    '</tbody><tfoot><tr><td colspan="3">Soma</td><td class="gs">'+brl(T.custo)+'</td><td></td><td></td><td class="pos">'+brl(T.rec)+'</td><td class="'+(T.lucro<0?'neg':'pos')+'">'+(T.lucro<0?'Prejuízo<br>':'Lucro<br>')+brl(Math.abs(T.lucro))+'</td></tr></tfoot></table></div>'+
+    '<div class="list only-mob">'+ms.map(([p,m])=>{const cu=cult(p.cult)||{nome:'?',cor:'#999'};return '<a class="row" href="#ficha-'+p.id+'" style="text-decoration:none"><span class="sw" style="background:'+esc(cu.cor)+';width:10px;height:44px"></span><div class="rt"><b>'+esc(nm(p))+' · '+esc(cu.nome)+'</b><small>Fechou '+fd(p.fim)+' · custo '+brl(m.custo)+' · vendas '+brl(m.rec)+'</small></div><span class="rv '+(m.lucro<0?'neg':'pos')+'">'+(m.lucro<0?'Prejuízo<br>':'Lucro<br>')+brl(Math.abs(m.lucro))+'</span></a>'}).join('')+'</div>';
+  const g={},pc={};
+  for(const [p,m] of ms){const x=g[p.cult]||(g[p.cult]={cu:cult(p.cult),n:0,rec:0,custo:0,col:0,vend:0,area:0});x.n++;x.rec+=m.rec;x.custo+=m.custo;x.col+=m.col;x.vend+=m.vend;x.area+=m.area;
+    const a=pc[p.cult]||(pc[p.cult]={});for(const [n,z] of Object.entries(m.porCli)){const y=a[n]||(a[n]={v:0,q:0});y.v+=z.v;y.q+=z.q}}
+  const rows=Object.values(g).filter(x=>x.cu).sort((a,b)=>(b.rec-b.custo)-(a.rec-a.custo));
+  o+='<div class="split"><div><h2>Por cultura</h2><div class="stack">'+rows.map(x=>{const lu=x.rec-x.custo,u=x.cu.un;return '<div class="card cc res" style="--cc:'+esc(x.cu.cor)+'"><div class="ch2"><b class="lg">'+esc(x.cu.nome)+'</b><span class="hint">'+x.n+' '+pl(x.n,'ficha')+'</span></div>'+
+    ln('Custo de produção',brl(x.custo),'gs')+ln('Colheu',nf(x.col)+' '+esc(pl(x.col,u)))+ln('Produtividade',rende(x.col,x.area,u)||'—')+ln('Custo de cada '+esc(u),x.col?brl(x.custo/x.col):'—','gs')+ln('Vendeu por, em média',x.vend?brl(x.rec/x.vend):'—','pos')+lucroBox(lu,x.rec)+'</div>'}).join('')+'</div></div><div>';
+  o+='<h2>Por cliente: quem paga melhor</h2><p class="hint" style="margin-bottom:10px">Preço médio que cada cliente pagou, nas fichas acima.</p><div class="stack">'+Object.entries(pc).map(([cid,a])=>{const cu=cult(cid);if(!cu)return '';const ls=Object.entries(a).map(([n,z])=>[n,z.v/z.q,z.q]).sort((x,y)=>y[1]-x[1]);if(!ls.length)return '';
+      return '<div class="card cc" style="--cc:'+esc(cu.cor)+'"><b class="lg">'+esc(cu.nome)+'</b> <span class="hint">(por '+esc(cu.un)+')</span>'+ls.map(([n,v,q],i)=>'<div class="hb"><span>'+esc(n)+(i===0&&ls.length>1?' <span class="tag pos">paga mais</span>':'')+'<br><small class="hint">comprou '+nf(q)+' '+esc(pl(q,cu.un))+'</small></span><b>'+brl(v)+'</b></div>').join('')+'</div>'}).join('')+'</div>';
+  return o+receber+andamento+'</div></div>'}
+
+/* ---------- 4. CADASTROS ---------- */
+const cnt=(n,m,f)=>n?n+' '+(n===1?m:f):'Nada cadastrado ainda';
+const SECS=[['sitio','Talhões e canteiros','map',c=>{const n=nCant(c);return c.talhoes.length+' '+pl(c.talhoes.length,'talhão').replace('talhãos','talhões')+' · '+n+' '+(n===1?'canteiro ou lote':'canteiros ou lotes')}],
+  ['maoObra','Mão de obra','person',c=>cnt(c.maoObra.length,'cadastrada','cadastradas')],
+  ['maquinas','Máquinas','tractor',c=>cnt(c.maquinas.length,'cadastrada','cadastradas')],
+  ['insumos','Insumos','sack',c=>'Adubo, defensivo, semente, muda · '+cnt(c.insumos.length,'cadastrado','cadastrados')],
+  ['culturas','Culturas','sprout',c=>cnt(c.culturas.length,'cadastrada','cadastradas')],
+  ['clientes','Clientes e preços','cash',c=>cnt(c.clientes.length,'cadastrado','cadastrados')],
+  ['fixos','Contas fixas','receipt',c=>'Luz, arrendamento, contador… · '+cnt(c.fixos.length,'cadastrada','cadastradas')]];
+const TNEW={maoObra:'Nova mão de obra',maquinas:'Nova máquina',insumos:'Novo insumo',culturas:'Nova cultura',clientes:'Novo cliente',fixos:'Nova conta fixa'};
+function pgCadastros(){const c=S.config,fl=faltam(),gi=fl.length?SECS.findIndex(s=>s[0]===fl[0][0])+1:1;
+  return '<h1>Cadastros</h1><p class="pur">O banco de preços do sítio. Preencha uma vez: o app usa esses valores para fazer as contas de cada canteiro. Volte aqui só quando um preço mudar.</p><div class="opts">'+
+  SECS.map(([k,t,i,f],n)=>{const ok=secOk(k);return '<a class="opt" href="#cadastros-'+k+'"><span class="num'+(ok?' on':'')+'">'+(ok?ic('check'):(n+1))+'</span><span class="ot"><b>'+t+'</b><small>'+esc(f(c))+'</small></span><span class="chev">›</span></a>'}).join('')+'</div><p class="hint" style="margin-top:8px">O sinal verde mostra o que já está preenchido.</p>'+
+  '<div class="bottom-act">'+(S.onb?'<a class="btn pri wide" href="#inicio-'+(S.onb.n||0)+'">Continuar o primeiro preenchimento</a>':'<a class="btn pri wide" href="#guia-'+gi+'">'+(fl.length?'Continuar o passo a passo':'Rever o passo a passo')+'</a>')+'<a class="btn wide" href="#ajuda">'+ic('help')+'Como usar o app</a></div>'+
+  '<h2>Este é um protótipo</h2><div class="stack"><button class="btn wide" data-act="zerar">Apagar tudo e ver o primeiro acesso</button><button class="btn wide" data-act="exemplo">Voltar para o exemplo</button></div>'}
+function itemSub(sec,x){
+  if(sec==='maoObra')return (x.familia==='sim'?'Família · ':'')+(x.modo==='mensal'?brl(x.valor)+' por mês (cada dia sai '+brl(valMO(x))+')':brl(x.valor)+' por '+unMO(x));
+  if(sec==='maquinas')return (x.posse==='alugada'?'Alugada · ':'Própria · ')+brl(valMQ(x))+' por '+unMQ(x)+(desgMQ(x)?' (com desgaste)':'');
+  if(sec==='insumos')return (x.tipo||'')+' · '+brl(x.preco)+' por '+x.un;
+  if(sec==='culturas')return 'Vende por '+x.un+' · colhe em uns '+x.ciclo+' dias';
+  if(sec==='clientes'){const ps=Object.entries(x.precos||{}).map(([k,v])=>{const cu=cult(k);return cu?cu.nome+' '+brl(v):''}).filter(Boolean);return ps.length?ps.slice(0,3).join(' · ')+(ps.length>3?'…':''):'Sem preço de costume'}
+  if(sec==='fixos')return brl(x.valor)+(x.freq==='anual'?' por ano':' por mês');
+  return ''}
+function pgSec(sec){if(sec==='sitio')return pgSitio();const s=SECS.find(x=>x[0]===sec);if(!s){location.replace('#cadastros');return null}
+  const a=S.config[sec];
+  return back('#cadastros','Cadastros')+'<h1>'+s[1]+'</h1><p class="pur">'+GW[sec]+'</p><div class="ex"><b class="t">Exemplo</b>'+GX[sec]+'</div>'+
+  (a.length?itemOpts(sec,a):'<div class="card"><p>Nada cadastrado ainda.</p></div>')+
+  '<div class="bottom-act"><a class="btn pri wide" href="#editar-'+sec+'-novo">+ Adicionar</a></div>'}
+function pgSitio(){return back('#cadastros','Cadastros')+'<h1>Talhões e canteiros</h1><p class="pur">'+GW.sitio+'</p><div class="ex"><b class="t">Exemplo</b>'+GX.sitio+'</div>'+sitioBody()+'<div class="bottom-act"><button class="btn wide" data-act="addtal">+ Adicionar outro talhão</button><a class="btn pri wide" href="#cadastros">Pronto</a></div>'}
+function sitioBody(){const c=S.config;
+  let o='<p class="hint">O que você muda aqui fica guardado na hora.</p>'+
+  '<label class="f"><span class="lab">Nome do sítio</span><input data-s="nome" value="'+esc(c.nome)+'" placeholder="Ex.: Sítio Boa Vista" autocomplete="off"></label>'+
+  '<div class="f"><span class="lab">Como você mede a terra?</span><div class="seg">'+Object.keys(UN).map(k=>'<button class="chip'+(c.unidade===k?' on':'')+'" data-act="sset" data-k="unidade" data-v="'+k+'">'+k+'</button>').join('')+'</div></div>'+
+  '<div class="f"><span class="lab">Quando um gasto é do talhão todo, dividir entre os canteiros:</span><div class="seg"><button class="chip'+(c.rateio!=='igual'?' on':'')+'" data-act="sset" data-k="rateio" data-v="area">Pelo tamanho</button><button class="chip'+(c.rateio==='igual'?' on':'')+'" data-act="sset" data-k="rateio" data-v="igual">Em partes iguais</button></div></div>';
+  return o+talCards()}
+/* um cartão por talhão: nome, como chama a divisão, quantas e o tamanho */
+function talCards(){const c=S.config;let o='';
+  c.talhoes.forEach((t,i)=>{const n=t.canteiros.length,a=t.canteiros.map(x=>+x.area||0),eq=a.every(v=>v===a[0]),dv=t.div||'Canteiro',dvl=dv.toLowerCase();
+    o+='<div class="card mt"><label class="f" style="margin-top:4px"><span class="lab">Nome do talhão</span><input data-s="tal.'+i+'.nome" value="'+esc(t.nome)+'" placeholder="Ex.: Horta, Roça de feijão" autocomplete="off"></label>'+
+    '<div class="f"><span class="lab">Como você chama cada divisão dele?</span><div class="seg">'+['Canteiro','Lote','Quadra','Estufa'].map(v=>'<button class="chip'+(v===dv?' on':'')+'" data-act="div" data-i="'+i+'" data-v="'+v+'">'+v+'</button>').join('')+'</div></div>'+
+    '<div class="f"><span class="lab">Quantos '+pl(2,dvl)+'?</span><div class="stp"><button class="sb" data-act="ncant" data-i="'+i+'" data-d="-1" aria-label="Tirar um">−</button><output class="sv">'+n+'</output><button class="sb" data-act="ncant" data-i="'+i+'" data-d="1" aria-label="Pôr mais um">+</button></div></div>'+
+    (n?'<label class="f"><span class="lab">Tamanho de cada '+dvl+' (em '+esc(c.unidade)+')</span><input data-s="tal.'+i+'.tam" inputmode="decimal" value="'+(eq?inV(a[0]):'')+'" placeholder="'+(eq?'':'tamanhos diferentes')+'" autocomplete="off"></label>'+
+    '<details><summary>Mudar o nome ou o tamanho de um por um</summary>'+t.canteiros.map((x,j)=>'<div class="cant"><input data-s="tal.'+i+'.c.'+j+'.nome" value="'+esc(x.nome)+'" aria-label="Nome"><input data-s="tal.'+i+'.c.'+j+'.area" inputmode="decimal" value="'+inV(x.area)+'" aria-label="Tamanho"></div>').join('')+'</details>':'')+
+    (c.talhoes.length>1?'<button class="btn sm danger mt" data-act="deltal" data-i="'+i+'">'+ic('trash')+'Apagar este talhão</button>':'')+'</div>'});
+  return o}
+const GW={sitio:'O desenho do sítio: cada talhão (como uma quadra da cidade) e as divisões dele, os canteiros ou lotes. Cada canteiro tem a sua ficha, com custo, produtividade e lucro.',
+  maoObra:'Quem trabalha e quanto custa: por dia, por hora ou salário do mês. Se quiser contar o seu próprio trabalho (ou da família), cadastre também como “diária própria”.',
+  maquinas:'Quanto custa cada hora de máquina. Própria ou alugada. Na própria, dá para somar o desgaste. Se não usa máquina, é só pular.',
+  insumos:'Adubo, defensivo, semente e muda: como mede e quanto paga. Na hora de lançar, você só diz quanto usou.',
+  culturas:'O que você planta, como vende (pé, maço, caixa, saca…) e quantos dias leva até colher.',
+  clientes:'Para quem você vende (restaurante, cliente direto, programas como PNAE e PAA, atravessador) e quanto cada um costuma pagar.',
+  fixos:'Contas que não são de um canteiro só, como luz e arrendamento. Cada canteiro recebe uma parte, pelo tamanho e pelo tempo que ficou plantado. Se não tem, é só pular.'};
+const GX={sitio:'<ul><li>Talhão <b>Horta</b>, com 8 canteiros de 60 m² cada.</li><li>Talhão <b>Roça de feijão</b>, com 4 lotes de 2.500 m² cada.</li></ul><p class="hint mt">Canteiros de tamanhos diferentes? Abra “Mudar o nome ou o tamanho de um por um”.</p>',
+  maoObra:'<ul><li><b>Diarista</b>: R$ 120 por dia.</li><li><b>Ajudante</b>: R$ 15 por hora.</li><li><b>Funcionário fixo</b>: R$ 1.800 por mês. O app divide pelos dias que ele trabalha.</li><li><b>Eu mesmo (diária própria)</b>: R$ 100 por dia. Opcional.</li></ul>',
+  maquinas:'<ul><li><b>Trator</b> (próprio): 6 litros por hora × R$ 6,20 + R$ 25 de manutenção = R$ 62,20. Com desgaste (vale R$ 120 mil, dura 15 anos, 500 horas por ano): + R$ 16 = <b>R$ 78,20 a hora</b>.</li><li><b>Colhedora</b> (alugada): R$ 350 por serviço.</li></ul>',
+  insumos:'<ul><li><b>Adubo NPK</b> (adubo): R$ 4,20 o kg.</li><li><b>Muda de alface</b> (muda): R$ 0,12 cada.</li><li><b>Fungicida</b> (defensivo): R$ 85 o litro.</li></ul><p class="hint mt">Coloque o preço da mesma medida que você vai lançar. Saco de 50 kg por R$ 210 → R$ 4,20 o kg.</p>',
+  culturas:'<ul><li><b>Alface</b>: vende por pé, colhe em uns 45 dias.</li><li><b>Cebolinha</b>: vende por maço, uns 80 dias.</li><li><b>Feijão</b>: vende por saca de 60 kg, uns 90 dias.</li></ul>',
+  clientes:'<ul><li><b>Restaurante</b>: alface a R$ 2,50 o pé.</li><li><b>Cliente direto (feira)</b>: alface a R$ 3,50 o pé.</li><li><b>Merenda escolar (PNAE)</b>: feijão a R$ 300 a saca.</li><li><b>Atravessador</b>: feijão a R$ 240 a saca.</li></ul>',
+  fixos:'<ul><li><b>Luz da irrigação</b>: R$ 380 por mês.</li><li><b>Arrendamento</b>: R$ 6.000 por ano.</li><li><b>Contador</b>: R$ 250 por mês.</li></ul><p class="hint mt">O canteiro maior e que ficou mais tempo plantado recebe uma parte maior.</p>'};
+const FILL={maoObra:'Escreva um nome que você reconheça (ex.: Diarista). Escolha como paga e coloque o valor. Se for o seu trabalho ou da família, marque “Sim, diária própria”.',
+  maquinas:'Diga se é própria ou alugada. Alugada: coloque quanto cobram. Própria: se não sabe quanto custa a hora, toque em “Me ajude a calcular”. O desgaste é opcional.',
+  insumos:'Escolha o tipo (adubo, defensivo, semente, muda), como você mede e o preço de UMA medida. Ex.: saco de 50 kg por R$ 210 → R$ 4,20 o kg.',
+  culturas:'Escolha como você colhe e vende (pé, maço, caixa…). Os dias até colher são uma média, não precisa ser exato.',
+  clientes:'Coloque o preço que ele costuma pagar em cada cultura. O que ele não compra, deixe em branco. Se ele compra algo que não está na lista, toque em <b>+ Adicionar outra coisa que ele compra</b>.',
+  fixos:'Escreva o nome, o valor e se paga todo mês ou uma vez por ano. O app divide entre os canteiros.'};
+const itemOpts=(sec,a)=>'<div class="opts">'+a.map((x,i)=>'<a class="opt" href="#editar-'+sec+'-'+i+'">'+(sec==='culturas'?'<span class="sw" style="background:'+esc(x.cor)+'"></span>':'')+'<span class="ot"><b>'+esc(x.nome||'Sem nome')+'</b><small>'+esc(itemSub(sec,x))+'</small></span><span class="chev">›</span></a>').join('')+'</div>';
+const DIA=[['Plantou?','Canteiros → toque no canteiro vazio → <b>Plantar aqui</b>. Abre uma ficha nova.'],['Gastou?','Lançar → <b>GASTO</b>.'],['Colheu?','Lançar → <b>COLHEITA</b>.'],['Vendeu?','Lançar → <b>VENDA</b>.'],['Acabou a colheita?','Abra a ficha do canteiro → <b>Fechar o canteiro</b>. O lucro real vai para Resultados.']];
+function pgGuia(n){n=+n||1;const T=SECS.length;if(n<1||n>T+1){location.replace('#guia-1');return null}
+  const dots='<div class="dots">'+SECS.map((x,i)=>'<i class="'+(i<n?'on':'')+'"></i>').join('')+'</div>';
+  if(n>T){const fl=faltam();
+    return '<div class="flowtop"><a class="btn sm" href="#guia-'+T+'">'+ic('back')+'Voltar</a><span class="passo">Cadastros</span><a class="btn sm" href="#cadastros">Sair</a></div>'+dots+
+    '<h1>'+(fl.length?'Quase pronto':'Cadastros prontos!')+'</h1><p class="lg">'+(fl.length?'Ainda falta: <b>'+fl.map(s=>esc(s[1])).join(', ')+'</b>. Toque no item para voltar nele.':'O app já conhece o seu sítio e os seus preços. Agora é só lançar o dia a dia.')+'</p>'+checklist()+
+    '<h2>No dia a dia, é assim</h2><ol class="how">'+DIA.map(([t,p],i)=>'<li><span class="num">'+(i+1)+'</span><div><b>'+t+'</b><p>'+p+'</p></div></li>').join('')+'</ol>'+
+    '<div class="bottom-act"><a class="btn pri wide xl" href="#lancar">Ir para Lançar</a><a class="btn wide" href="#ajuda">Ver o guia completo</a></div>'}
+  const [k,t,icn]=SECS[n-1],c=S.config,nx='#guia-'+(n+1);
+  let o='<div class="flowtop">'+(n>1?'<a class="btn sm" href="#guia-'+(n-1)+'">'+ic('back')+'Voltar</a>':'<span></span>')+'<span class="passo">Passo '+n+' de '+T+'</span><a class="btn sm" href="#cadastros">Sair</a></div>'+dots+
+    '<span class="kind t-colheita">'+ic(icn)+'Cadastros'+(OPC[k]?' · só se tiver':'')+'</span><h1>'+t+'</h1><p class="lg">'+GW[k]+'</p><div class="ex"><b class="t">Exemplo</b>'+GX[k]+'</div>';
+  let b;
+  if(k==='sitio'){o+=sitioBody()+'<div class="stack mt"><button class="btn wide" data-act="addtal">+ Adicionar outro talhão</button></div>';b='<p class="err" id="err" role="alert"></p><button class="btn pri wide xl" data-act="gnext">Próximo passo ›</button>'}
+  else{const a=c[k];o+=a.length?'<h2>Você já cadastrou</h2>'+itemOpts(k,a)+'<p class="hint" style="margin-top:6px">Toque num item para mudar.</p>':'<div class="card"><p>Nada cadastrado ainda.</p></div>';
+    b=a.length?'<a class="btn pri wide xl" href="'+nx+'">Próximo passo ›</a><a class="btn wide" href="#editar-'+k+'-novo">+ Adicionar outro</a>'
+      :'<a class="btn pri wide xl" href="#editar-'+k+'-novo">+ Adicionar</a><a class="btn wide" href="'+nx+'">'+(OPC[k]?'Não tenho, próximo passo ›':'Pular por enquanto')+'</a>'}
+  return o+'<div class="bottom-act">'+b+'</div>'}
+function pgAjuda(){const P=[
+  ['Preencha os Cadastros uma vez','É o banco de preços: talhões e canteiros, mão de obra, máquinas, insumos, culturas, clientes com os preços e contas fixas. O passo a passo mostra um exemplo em cada um.'],
+  ['Plantou? Abra a ficha do canteiro','Em <b>Canteiros</b>, toque num canteiro vazio e depois em <b>Plantar aqui</b>. O app abre uma ficha nova para ele.'],
+  ['Lance cada gasto','Em <b>Lançar</b>, toque em <b>GASTO</b>: mão de obra, insumo, máquina ou outro. Escolha o canteiro e a quantidade; o preço vem dos Cadastros. Se o gasto foi do talhão inteiro, escolha <b>O talhão todo</b>: o app divide entre os canteiros plantados.'],
+  ['Lance cada colheita','Toque em <b>COLHEITA</b>, escolha o canteiro e diga quanto colheu. Se perdeu uma parte no campo (praga, chuva), coloque em “Perdeu”.'],
+  ['Lance cada venda','Toque em <b>VENDA</b>: canteiro, cliente, quantidade e preço. O app pergunta se teve desconto ou despesa (frete, comissão) e se você já recebeu.'],
+  ['Acabou a colheita? Feche o canteiro','Abra a ficha e toque em <b>Fechar o canteiro</b>. Se sobrou algo sem vender, o app pergunta o que aconteceu. Aí o lucro real fica pronto.'],
+  ['Veja os Resultados','Todas as fichas fechadas, a soma delas, o resultado por cultura, quem paga melhor e o que ainda falta receber.'],
+  ['Errou? Dá para corrigir','Logo depois de salvar, toque em <b>Errei, desfazer</b>. Mais tarde, abra a ficha ou <b>Tudo o que foi lançado</b> e toque em <b>Corrigir</b> (ou <b>Apagar</b>). Fez o mesmo serviço de novo? Na tela Lançar, toque em <b>Lançar igual</b>. Mudar um preço nos Cadastros não muda os lançamentos antigos.']];
+  return back('#cadastros','Cadastros')+'<h1>Como usar o app</h1><p class="pur">Cadastros → Lançamentos → Fechamento. O app faz as contas; você só lança o que acontece na roça.</p><ol class="how mt">'+P.map(([t,p],i)=>'<li><span class="num">'+(i+1)+'</span><div><b>'+t+'</b><p>'+p+'</p></div></li>').join('')+'</ol><div class="bottom-act"><a class="btn pri wide" href="#guia-1">Abrir o passo a passo dos Cadastros</a></div>'}
+
+/* ---------- PRIMEIRO ACESSO: guia que preenche tudo, um passo por tela ---------- */
+const OB=['nome','medida','talhoes','maoObra','maquinas','insumos','culturas','clientes','fixos','plantar','lancar'];
+const OBP=n=>n<=3?'Parte 1 de 3 · O seu sítio':n<=9?'Parte 2 de 3 · Os seus preços':'Parte 3 de 3 · O que já está na roça';
+const MED=[['m²','Metro quadrado (m²)','Bom para horta. Ex.: canteiro de 1,2 m por 50 m = 60 m²'],['hectare','Hectare','10.000 m². Bom para roça grande'],['alqueire paulista','Alqueire paulista','24.200 m²'],['alqueire mineiro','Alqueire mineiro','48.400 m²']];
+const obNext=(n,lab)=>'<p class="err" id="err" role="alert"></p><button class="btn pri wide xl" data-act="obnext" data-n="'+n+'">'+(lab||'Próximo passo ›')+'</button>';
+function pgInicio(arg){const n=arg===''?0:+arg,T=OB.length,c=S.config;if(!(n>=0&&n<=T+1)){location.replace('#inicio-0');return null}
+  if(!S.onb)S.onb={n};if(S.onb.n!==n){S.onb.n=n;if(n>0)save()}
+  /* 0: boas-vindas */
+  if(n===0)return '<div class="center"><div class="ok">'+ic('sprout')+'</div><h1>Bem-vindo ao Canteiro</h1><p class="lg">Aqui você vai saber quanto cada canteiro custou, quanto colheu e se deu <b>lucro</b> ou <b>prejuízo</b>.</p></div>'+
+    '<h2>Como funciona</h2><ol class="how">'+[['Cadastros','Você conta como é o seu sítio e quanto paga nas coisas. É feito uma vez só.'],['Lançamentos','No dia a dia, você lança o que gastou, o que colheu e o que vendeu.'],['Fechamento','Quando a colheita acaba, você fecha o canteiro e o app mostra o lucro real.']].map(([t,p],i)=>'<li><span class="num">'+(i+1)+'</span><div><b>'+t+'</b><p>'+p+'</p></div></li>').join('')+'</ol>'+
+    '<div class="ex"><b class="t">Vamos preencher juntos</b>Uma pergunta de cada vez, com um exemplo em cada passo. Leva uns 15 minutos. Pode parar quando quiser: o app guarda onde você parou.</div>'+
+    '<div class="bottom-act"><a class="btn pri wide xl" href="#inicio-1">Começar a preencher o meu sítio</a><button class="btn wide" data-act="obexemplo">Antes, quero ver um exemplo pronto</button></div>';
+  /* final */
+  if(n>T){const fl=faltam();
+    return '<div class="flowtop"><a class="btn sm" href="#inicio-'+T+'">'+ic('back')+'Voltar</a><span class="passo">Pronto</span><span></span></div><div class="dots">'+OB.map(()=>'<i class="on"></i>').join('')+'</div>'+
+    '<div class="center"><div class="ok">'+ic('check')+'</div><h1>'+(fl.length?'Quase tudo pronto!':'Tudo pronto!')+'</h1><p class="lg">'+esc(c.nome||'O seu sítio')+' já está no app.</p></div>'+
+    (fl.length?'<div class="aviso">'+ic('help')+'<div><b>Ficou faltando:</b> '+fl.map(s=>esc(s[1])).join(', ')+'. Dá para preencher depois, em Cadastros.</div></div>':'')+
+    '<h2>O que você preencheu</h2>'+checklist()+
+    '<h2>No dia a dia, é assim</h2><ol class="how">'+DIA.map(([t,p],i)=>'<li><span class="num">'+(i+1)+'</span><div><b>'+t+'</b><p>'+p+'</p></div></li>').join('')+'</ol>'+
+    '<div class="bottom-act"><button class="btn pri wide xl" data-act="obfim">Começar a usar o app</button></div>'}
+  const k=OB[n-1];
+  let o='<div class="flowtop"><a class="btn sm" href="#inicio-'+(n-1)+'">'+ic('back')+'Voltar</a><span class="passo">Passo '+n+' de '+T+'</span><button class="btn sm" data-act="obsair">Parar por agora</button></div><div class="dots">'+OB.map((x,i)=>'<i class="'+(i<n?'on':'')+'"></i>').join('')+'</div>'+
+    '<span class="kind t-colheita">'+OBP(n)+(OPC[k]?' · só se tiver':'')+'</span>',b;
+  if(k==='nome'){o+='<h1>Qual é o nome do seu sítio?</h1><p class="lg">É o nome que aparece no alto da tela. Pode ser um apelido.</p><label class="f"><span class="lab">Nome do sítio</span><input data-s="nome" value="'+esc(c.nome)+'" placeholder="Ex.: Sítio Boa Vista" autocomplete="off"></label>';b=obNext(n)}
+  else if(k==='medida'){o+='<h1>Como você mede a terra?</h1><p class="lg">Escolha a medida que você já usa. Ela serve para o tamanho dos canteiros e para saber quanto cada um produziu.</p><div class="opts">'+
+    MED.map(([v,t,s])=>'<button class="opt'+(c.unidade===v?' sel':'')+'" data-act="obmed" data-v="'+esc(v)+'"><span class="ot"><b>'+t+'</b><small>'+s+'</small></span><span class="chev" aria-hidden="true">›</span></button>').join('')+'</div>';b=''}
+  else if(k==='talhoes'){o+='<h1>Como o seu sítio é dividido?</h1><p class="lg">'+GW.sitio+'</p><div class="ex"><b class="t">Exemplo</b>'+GX.sitio+'</div><p class="hint">O que você muda aqui fica guardado na hora.</p>'+talCards()+'<div class="stack mt"><button class="btn wide" data-act="addtal">+ Tenho outro talhão</button></div>';b=obNext(n)}
+  else if(k==='plantar'){const cus=c.culturas.length;
+    o+='<h1>O que está plantado hoje?</h1><p class="lg">Toque em cada canteiro que já tem plantação. Cada um ganha a sua ficha, onde o app junta o custo, a colheita e as vendas.</p><p class="hint">Plantou faz tempo? No fim, o app pergunta o dia em que plantou.</p>';
+    let any=false;
+    if(!cus)o+='<div class="card mt"><p class="lg">Para plantar, falta cadastrar as culturas.</p><div class="bottom-act"><a class="btn pri wide" href="#inicio-'+(OB.indexOf('culturas')+1)+'">Voltar às culturas</a></div></div>';
+    else for(const t of c.talhoes){if(!t.canteiros.length)continue;
+      o+='<h2>'+esc(t.nome)+'</h2><div class="opts two">'+t.canteiros.map(x=>{const p=ativoDe(x.id);if(p){any=true;const cu=cult(p.cult)||{nome:'?',cor:'#999'};
+        return '<div class="opt sel"><span class="sw" style="background:'+esc(cu.cor)+'"></span><span class="ot"><b>'+esc(x.nome)+'</b><small>'+ic('check')+' '+esc(cu.nome)+', plantado em '+fdy(p.inicio)+'</small></span></div>'}
+        return '<button class="opt" data-act="obplant" data-c="'+x.id+'"><span class="sw" style="background:#E6E1D3"></span><span class="ot"><b>'+esc(x.nome)+'</b><small>Vazio · toque para plantar</small></span></button>'}).join('')+'</div>'}
+    b=any?'<a class="btn pri wide xl" href="#inicio-'+(n+1)+'">Próximo passo ›</a>':'<a class="btn wide" href="#inicio-'+(n+1)+'">Não tem nada plantado agora, próximo passo ›</a>'}
+  else if(k==='lancar'){const ab=S.plantios.filter(p=>!p.fim),cnt=t=>S.lanc.filter(l=>t==='gasto'?COST[l.tipo]:l.tipo===t).length,g=cnt('gasto'),cl=cnt('colheita'),v=cnt('venda'),pt=[];
+    if(g)pt.push(g+' '+pl(g,'gasto'));if(cl)pt.push(cl+' '+pl(cl,'colheita'));if(v)pt.push(v+' '+pl(v,'venda'));
+    o+='<h1>Já gastou, colheu ou vendeu alguma coisa nesses canteiros?</h1>';
+    if(!ab.length){o+='<div class="card mt"><p class="lg">Você não marcou nenhum canteiro plantado.</p><p>Quando plantar, vá em <b>Canteiros</b>, toque no canteiro e em <b>Plantar aqui</b>. Depois, lance os gastos em <b>Lançar</b>.</p></div>';b='<a class="btn pri wide xl" href="#inicio-'+(n+1)+'">Próximo passo ›</a>'}
+    else{o+='<p class="lg">Se sim, lance agora, um de cada vez. Assim a ficha já começa com os números certos. Dá para escolher o dia em que aconteceu.</p>'+
+      (pt.length?'<div class="hoje">'+ic('check')+' <b>Você já lançou:</b> '+pt.join(', ')+'.</div>':'')+
+      '<div class="bigs row3 mt">'+['gasto','colheita','venda'].map(t=>BIG(t).replace('data-act="anotar"','data-act="anotar" data-ob="#inicio-'+n+'"')).join('')+'</div>'+
+      '<p class="hint mt">Depois de salvar, o app volta para esta tela.</p>';
+      b=S.lanc.length?'<a class="btn pri wide xl" href="#inicio-'+(n+1)+'">Terminei, próximo passo ›</a>':'<a class="btn wide" href="#inicio-'+(n+1)+'">Não tenho nada para lançar agora ›</a>'}}
+  else{const s=SECS.find(x=>x[0]===k),a=c[k],nx='#inicio-'+(n+1);
+    o+='<h1>'+s[1]+'</h1><p class="lg">'+GW[k]+'</p><div class="ex"><b class="t">Exemplo</b>'+GX[k]+'</div>'+
+      (k==='clientes'&&!c.culturas.length?'<p class="hint">Dica: cadastre antes as culturas (passo '+(OB.indexOf('culturas')+1)+'). Aí aparece o preço de cada uma aqui.</p>':'')+
+      (a.length?'<h2>Você já cadastrou</h2>'+itemOpts(k,a)+'<p class="hint" style="margin-top:6px">Toque num item para mudar.</p>':'<div class="card"><p>Nada cadastrado ainda.</p></div>');
+    b=a.length?'<a class="btn pri wide xl" href="'+nx+'">Próximo passo ›</a><a class="btn wide" href="#editar-'+k+'-novo">+ Adicionar outro</a>'
+      :'<a class="btn pri wide xl" href="#editar-'+k+'-novo">+ Adicionar</a><a class="btn wide" href="'+nx+'">'+(OPC[k]?'Não tenho, próximo passo ›':'Pular por enquanto')+'</a>'}
+  return o+(b?'<div class="bottom-act">'+b+'</div>':'')}
+
+/* ---------- editor ---------- */
+const NEW={maoObra:()=>({id:uid('mo'),nome:'',modo:'diaria',valor:'',diasMes:22,familia:'nao'}),maquinas:()=>({id:uid('mq'),nome:'',posse:'propria',modo:'informar',valor:'',consumo:'',litro:'',manut:'',cobranca:'hora',valorMaq:'',anos:'',horasAno:''}),insumos:()=>({id:uid('i'),nome:'',tipo:'Adubo',un:'kg',preco:''}),culturas:c=>({id:uid('cu'),nome:'',un:'pé',ciclo:60,cor:PAL[c.culturas.length%PAL.length]}),clientes:()=>({id:uid('k'),nome:'',precos:{}}),fixos:()=>({id:uid('f'),nome:'',valor:'',freq:'mensal'})};
+const NUMF={maoObra:['valor','diasMes'],maquinas:['valor','consumo','litro','manut','valorMaq','anos','horasAno'],insumos:['preco'],culturas:['ciclo'],clientes:[],fixos:['valor']};
+function numify(sec,it){const c=JSON.parse(JSON.stringify(it));NUMF[sec].forEach(k=>c[k]=toNum(c[k]));if(sec==='clientes'){for(const k of Object.keys(c.precos||{})){const n=toNum(c.precos[k]);if(n>0)c.precos[k]=n;else delete c.precos[k]}}return c}
+const getP=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+function setP(o,p,v){const ks=p.split('.');let a=o;for(let i=0;i<ks.length-1;i++){if(a[ks[i]]==null)a[ks[i]]={};a=a[ks[i]]}a[ks[ks.length-1]]=v}
+const fT=(lab,k,v,ph)=>'<label class="f"><span class="lab">'+lab+'</span><input data-e="'+k+'" value="'+esc(v)+'" placeholder="'+esc(ph||'')+'" autocomplete="off"></label>';
+const fN=(lab,k,v,pre,suf)=>'<label class="f"><span class="lab">'+lab+'</span><span class="nin">'+(pre?'<em>'+pre+'</em>':'<span></span>')+'<input data-e="'+k+'" inputmode="decimal" value="'+esc(inV(v))+'" autocomplete="off">'+(suf?'<em>'+esc(suf)+'</em>':'<span></span>')+'</span></label>';
+const fS=(lab,k,v,opts)=>'<div class="f"><span class="lab">'+lab+'</span><div class="seg">'+opts.map(([val,l])=>'<button class="chip'+(String(v)===String(val)?' on':'')+'" data-act="eset" data-k="'+k+'" data-v="'+esc(val)+'">'+esc(l)+'</button>').join('')+'</div></div>';
+const fU=(lab,k,v,list,ph)=>fT(lab,k,v,ph).replace('</label>','')+'<div class="chips">'+list.map(u=>'<button class="chip'+(u===v?' on':'')+'" data-act="eset" data-k="'+k+'" data-v="'+esc(u)+'">'+esc(u)+'</button>').join('')+'</div></label>';
+const FORM={
+  maoObra:it=>fT('Nome','nome',it.nome,'Ex.: Diarista, João, Ajudante')+fS('É o seu trabalho ou da família?','familia',it.familia||'nao',[['nao','Não, eu pago'],['sim','Sim, diária própria']])+fS('Como conta?','modo',it.modo,[['diaria','Por dia'],['hora','Por hora'],['mensal','Salário do mês']])+
+    fN(it.modo==='diaria'?(it.familia==='sim'?'Quanto vale o seu dia de trabalho':'Valor da diária'):it.modo==='hora'?'Valor da hora':'Salário do mês','valor',it.valor,'R$')+(it.modo==='mensal'?fN('Quantos dias trabalha no mês?','diasMes',it.diasMes,'','dias'):''),
+  maquinas:it=>fT('Nome','nome',it.nome,'Ex.: Trator, Microtrator')+fS('A máquina é:','posse',it.posse,[['propria','Própria'],['alugada','Alugada']])+
+    (it.posse==='alugada'?fS('Como cobram o aluguel?','cobranca',it.cobranca,[['hora','Por hora'],['dia','Por dia'],['servico','Por serviço']])+fN('Valor cobrado por '+({hora:'hora',dia:'dia',servico:'serviço'}[it.cobranca]||'hora'),'valor',it.valor,'R$')
+    :fS('Quanto custa a hora de uso?','modo',it.modo,[['informar','Eu sei o valor'],['calcular','Me ajude a calcular']])+(it.modo==='calcular'?fN('Quantos litros de diesel gasta por hora?','consumo',it.consumo,'','litros')+fN('Preço do litro','litro',it.litro,'R$')+fN('Manutenção por hora (um valor aproximado)','manut',it.manut,'R$'):fN('Valor da hora','valor',it.valor,'R$'))+
+     '<h2>Desgaste da máquina (opcional)</h2><p class="hint">A máquina perde valor com o uso. Se preencher, o app soma esse desgaste em cada hora. Se não quiser, deixe em branco.</p>'+fN('Quanto vale a máquina hoje?','valorMaq',it.valorMaq,'R$')+fN('Quantos anos ela ainda vai durar?','anos',it.anos,'','anos')+fN('Quantas horas ela trabalha por ano?','horasAno',it.horasAno,'','horas')),
+  insumos:it=>fT('Nome','nome',it.nome,'Ex.: Adubo NPK, Semente de feijão')+fS('Tipo','tipo',it.tipo,[['Adubo','Adubo'],['Defensivo','Defensivo'],['Semente','Semente'],['Muda','Muda'],['Outro','Outro']])+
+    fU('Como você mede?','un',it.un,['kg','saco','litro','muda','pacote','unidade'],'Ex.: kg')+fN('Preço por '+(it.un||'unidade'),'preco',it.preco,'R$'),
+  culturas:it=>fT('Nome','nome',it.nome,'Ex.: Alface, Feijão')+fU('Como você colhe e vende?','un',it.un,['pé','maço','kg','caixa','saca 60 kg','dúzia'],'Ex.: maço')+fN('Quantos dias do plantio até colher?','ciclo',it.ciclo,'','dias')+
+    '<div class="f"><span class="lab">Cor no mapa</span><div class="seg">'+PAL.map(c=>'<button class="chip cor'+(c===it.cor?' on':'')+'" style="background:'+c+'" data-act="eset" data-k="cor" data-v="'+c+'" aria-label="Cor"></button>').join('')+'</div></div>',
+  clientes:it=>fT('Nome','nome',it.nome,'Ex.: Restaurante, Cliente direto, PNAE, Atravessador')+'<h2>Quanto ele costuma pagar</h2><p class="hint">Deixe em branco o que ele não compra. Na hora da venda dá para mudar o preço.</p>'+
+    S.config.culturas.map(cu=>fN(esc(cu.nome)+' (por '+esc(cu.un)+')','precos.'+cu.id,(it.precos||{})[cu.id],'R$')).join('')+
+    (it.extra||[]).map((x,i)=>'<div class="card extra"><div class="row between"><b>Outra coisa que ele compra</b><button class="btn sm" data-act="clirem" data-i="'+i+'">'+ic('trash')+'Tirar</button></div>'+
+      fT('O que é?','extra.'+i+'.nome',x.nome,'Ex.: Couve, Cheiro-verde, Milho')+fU('Como você vende?','extra.'+i+'.un',x.un,['pé','maço','kg','caixa','saca 60 kg','dúzia'],'Ex.: maço')+fN('Quanto ele paga por '+(x.un||'unidade'),'extra.'+i+'.preco',x.preco,'R$')+'</div>').join('')+
+    '<button class="btn wide" data-act="cliadd">+ Adicionar outra coisa que ele compra</button><p class="hint">O que você adicionar aqui entra também em “Culturas”, para você poder plantar e lançar a venda.</p>',
+  fixos:it=>fT('Nome','nome',it.nome,'Ex.: Luz, Arrendamento, Contador')+fN('Valor','valor',it.valor,'R$')+fS('Paga:','freq',it.freq,[['mensal','Todo mês'],['anual','Uma vez por ano']])};
+const HINT={
+  maoObra:x=>x.modo==='mensal'&&x.valor?'<span>Cada dia de trabalho sai por</span><b>'+brl(valMO(x))+'</b><small class="hint">É esse valor que vai para o canteiro.</small>':(x.familia==='sim'?'<small>Entra na ficha como “Diária própria”. Se você nunca lançar, o lucro mostra o que sobrou para pagar o seu trabalho.</small>':''),
+  maquinas:x=>{if(x.posse==='alugada')return '';const b=baseMQ(x),d=desgMQ(x);if(!b&&!d)return '';return '<span>A hora da máquina sai por</span><b>'+brl(b+d)+'</b><small class="hint">'+(x.modo==='calcular'?nf(x.consumo)+' litros × '+brl(x.litro)+' + '+brl(x.manut)+' de manutenção':'Valor da hora '+brl(b))+(d?' + '+brl(d)+' de desgaste':'')+'</small>'},
+  fixos:x=>'<small>Cada canteiro recebe uma parte, de acordo com o tamanho dele e o tempo que ficou plantado.</small>'};
+function pgEditar(arg){const i=arg.lastIndexOf('-'),sec=arg.slice(0,i),ix=arg.slice(i+1);if(!NEW[sec]){location.replace('#cadastros');return null}
+  if(!ED||ED.key!==arg){const it=ix==='novo'?NEW[sec](S.config):S.config[sec][+ix];if(!it){location.replace('#cadastros-'+sec);return null}ED={key:arg,sec,ix,it:JSON.parse(JSON.stringify(it)),ret:/^(guia|inicio)-/.test(lastH)?'#'+lastH:'#cadastros-'+sec}}
+  const it=ED.it,hn=HINT[sec]?HINT[sec](numify(sec,it)):'';
+  return '<div class="flowtop"><button class="btn sm" data-act="edvoltar">'+ic('back')+'Voltar</button></div><h1>'+(ix==='novo'?TNEW[sec]:esc(it.nome||'Editar'))+'</h1><div class="ex"><b class="t">Como preencher</b>'+FILL[sec]+'</div>'+FORM[sec](it)+
+  '<div id="edhint" class="live">'+hn+'</div><p class="err" id="err"></p><div class="bottom-act"><button class="btn pri wide xl" data-act="edsalvar">'+ic('check')+'Salvar</button>'+(ix!=='novo'?'<button class="btn danger wide" data-act="edapagar">'+ic('trash')+'Apagar</button>':'')+'</div>'}
+
+/* ---------- lançar (uma pergunta por tela) ---------- */
+const GT=[['trabalho','Mão de obra','Diária, hora, salário ou diária própria','person'],['insumo','Insumo','Adubo, defensivo, semente ou muda','sack'],['maquina','Máquina','Trator, microtrator, colhedora…','tractor'],['outro','Outro gasto','Conserto, combustível, ferramenta…','receipt']];
+const KT={gasto:['Lançar gasto','gasto','sack'],colheita:['Lançar colheita','colheita','basket'],venda:['Lançar venda','venda','cash'],plantar:['Plantar','colheita','sprout'],fechar:['Fechar o canteiro','colheita','lock']};
+function startFlow(tipo,pre){FL=Object.assign({tipo,sub:'',item:'',ap:'',at:'',cant:'',cult:'',novo:false,qtd:'',perda:'0',pessoas:'1',cli:'',preco:'',desc:'',valor:'',tdesp:'',desp:'',receb:'',sobraDest:'',data:today(),dataModo:'hoje',fixo:{}},pre||{});
+  if(pre&&(pre.ap||pre.cant))FL.fixo.onde=true;location.hash='#anotar-1'}
+/* "Corrigir" (edit) e "Lançar igual" (repetir): preenche as respostas e vai direto para a conferência */
+function flowFromLanc(l,edit){const p=l.ap?plant(l.ap):null,aberto=!l.ap||(p&&!p.fim),cost=!!COST[l.tipo];
+  const d=edit?l.data:today(),dd=diff(d,today()),h=location.hash||'#lancar',ret=/^#(feito|anotar)/.test(h)?((FL&&FL.saved&&FL.saved.ret)||'#lancar'):h;
+  FL={tipo:cost?'gasto':l.tipo,sub:cost?l.tipo:'',item:l.item||'',ap:aberto?l.ap:'',at:l.at||'',cant:aberto&&p?p.cant:'',cult:'',novo:false,
+    qtd:l.qtd?fmtIn(l.qtd):'',perda:edit&&l.perda?fmtIn(l.perda):'0',pessoas:String(l.pessoas||1),cli:l.cli||'',preco:l.preco?fmtIn(l.preco):'',
+    desc:l.tipo==='outro'?l.nome:'',valor:l.tipo==='outro'?fmtIn(l.valor):'',tdesp:l.tipo==='venda'?(l.desp?'sim':'nao'):'',desp:l.desp?fmtIn(l.desp):'',
+    receb:l.tipo==='venda'?(l.recebido===false?'nao':'sim'):'',sobraDest:'',data:d,dataModo:dd===0?'hoje':dd===1?'ontem':'outro',fixo:{},
+    rep:true,edit:edit?l.id:'',ret};
+  const st=steps(),n=(!FL.ap&&!FL.at)?st.indexOf('onde')+1:st.length;location.hash='#anotar-'+Math.max(1,n)}
+const sobraQ=()=>{const p=plant(FL.ap);if(!p)return 0;const m=calcP(Object.assign({},p,{sobra:null}));return Math.max(0,m.col-m.vend)};
+function steps(){const f=FL,s=[];
+  if(f.tipo==='gasto'){s.push('oque');s.push(f.sub==='outro'?'desc':'qual');if(!f.fixo.onde)s.push('onde');if(f.novo)s.push('cult');s.push(f.sub==='outro'?'valor':'quanto')}
+  else if(f.tipo==='colheita'){if(!f.fixo.onde)s.push('onde');s.push('quanto')}
+  else if(f.tipo==='venda'){if(!f.fixo.onde)s.push('onde');s.push('quem','quanto','preco','desp','receb')}
+  else if(f.tipo==='plantar')s.push('cult');
+  else if(f.tipo==='fechar'){if(sobraQ()>0.005)s.push('sobra')}
+  s.push('conferir');return s}
+const curN=()=>+(location.hash.split('-')[1]||1);
+const curKey=()=>steps()[curN()-1];
+const next=()=>{location.hash='#anotar-'+(curN()+1)};
+function flowOpts(){return{tipo:FL.tipo==='gasto'?FL.sub:FL.tipo,data:FL.data,ap:FL.novo?'tmp':FL.ap,at:FL.at,item:FL.item,qtd:toNum(FL.qtd),perda:toNum(FL.perda),pessoas:toNum(FL.pessoas)||1,cli:FL.cli,preco:FL.preco===''?'':toNum(FL.preco),desc:FL.desc,valor:toNum(FL.valor),desp:FL.tdesp==='sim'?toNum(FL.desp):0,recebido:FL.receb!=='nao'}}
+function flowLanc(){let st=S;if(FL.novo)st={config:S.config,plantios:S.plantios.concat({id:'tmp',cant:FL.cant,cult:FL.cult,inicio:FL.data,fim:null}),lanc:S.lanc};return makeLanc(flowOpts(),st)}
+function ondeFlow(){if(FL.at){const t=S.config.talhoes.find(x=>x.id===FL.at);return (t?t.nome:'Talhão')+', talhão todo'}
+  const p=plant(FL.ap),fc=findCant(S.config,FL.cant||(p?p.cant:'')),cu=cult(FL.novo?FL.cult:(p?p.cult:''));
+  return (fc?fc.c.nome:'?')+(cu?' · '+cu.nome:'')+(FL.novo?', plantio novo':'')}
+const OPT=(k,v,title,sub,lead,sel,cls)=>'<button class="opt'+(sel?' sel':'')+(cls?' '+cls:'')+'" data-act="pick" data-k="'+k+'" data-v="'+esc(v)+'">'+(lead||'')+'<span class="ot"><b>'+esc(title)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="chev" aria-hidden="true">›</span></button>';
+const seguir=()=>'<p class="err" id="err" role="alert"></p><div class="bottom-act"><button class="btn pri wide xl" data-act="seguir">Continuar ›</button></div>';
+function stepper(k,lab,unit,chips){return '<div class="f"><span class="lab">'+lab+'</span><div class="stp"><button class="sb" data-act="mais" data-k="'+k+'" data-d="-1" aria-label="Menos">−</button><input class="sv" data-f="'+k+'" inputmode="decimal" value="'+esc(FL[k])+'" aria-label="'+esc(lab)+'" autocomplete="off"><button class="sb" data-act="mais" data-k="'+k+'" data-d="1" aria-label="Mais">+</button></div>'+(unit?'<span class="unit">'+esc(unit)+'</span>':'')+(chips?'<div class="chips">'+[10,50,100].map(d=>'<button class="chip" data-act="mais" data-k="'+k+'" data-d="'+d+'">+'+d+'</button>').join('')+'</div>':'')+'</div>'}
+const money=(k,lab)=>'<div class="f">'+(lab?'<span class="lab">'+esc(lab)+'</span>':'')+'<div class="money"><span>R$</span><input data-f="'+k+'" inputmode="decimal" value="'+esc(FL[k])+'" placeholder="0,00" autocomplete="off"><span></span></div></div>';
+function liveHtml(){const r=flowLanc();if(!r.ok)return '<span class="hint">O total aparece aqui.</span>';const l=r.l;return '<span>'+(l.tipo==='venda'?'Total da venda':'Esse gasto fica em')+'</span><b class="'+(l.tipo==='venda'?'pos':'gs')+'">'+brl(l.valor)+'</b><small class="hint">'+esc(l.det)+'</small>'}
+const updLive=()=>{const el=$('#live');if(el)el.innerHTML=liveHtml()};
+const yesNo=(k,a,b)=>'<div class="opts">'+OPT(k,'nao',a[0],a[1],'<span class="oi t-gasto" style="background:var(--soft);color:var(--ink)">'+ic('back')+'</span>',FL[k]==='nao')+OPT(k,'sim',b[0],b[1],'<span class="oi t-colheita">'+ic('check')+'</span>',FL[k]==='sim')+'</div>';
+const ST={
+  oque:()=>'<h1>Com o que você gastou?</h1><div class="opts">'+GT.map(([v,t,s,i])=>OPT('sub',v,t,s,'<span class="oi t-gasto">'+ic(i)+'</span>',FL.sub===v)).join('')+'</div>',
+  qual:()=>{const sub=FL.sub,key={trabalho:'maoObra',insumo:'insumos',maquina:'maquinas'}[sub],list=S.config[key]||[],t={trabalho:'Qual mão de obra?',insumo:'Qual insumo você usou?',maquina:'Qual máquina você usou?'}[sub];
+    if(!list.length)return '<h1>'+t+'</h1><div class="card"><p class="lg">Você ainda não cadastrou nenhum.</p><div class="bottom-act"><a class="btn pri wide" href="#editar-'+key+'-novo">Cadastrar agora</a></div></div>';
+    return '<h1>'+t+'</h1><div class="opts">'+list.map(x=>OPT('item',x.id,x.nome,itemSub(key,x),null,FL.item===x.id)).join('')+'</div>'},
+  desc:()=>'<h1>O que foi?</h1><label class="f"><span class="lab">Escreva do seu jeito</span><input data-f="desc" value="'+esc(FL.desc)+'" placeholder="Ex.: Conserto da bomba" autocomplete="off"></label><p class="hint">Ou toque numa ideia:</p><div class="chips">'+['Conserto','Combustível','Ferramenta','Água','Análise de solo'].map(v=>'<button class="chip" data-act="descv" data-v="'+v+'">'+v+'</button>').join('')+'</div>'+seguir(),
+  onde:()=>{const g=FL.tipo==='gasto';let o='<h1>Em qual canteiro?</h1>',any=false;
+    for(const t of S.config.talhoes){const at=t.canteiros.map(c=>[c,ativoDe(c.id)]),np=at.filter(x=>x[1]).length;
+      const ops=at.filter(([c,p])=>p).map(([c,p])=>{const cu=cult(p.cult)||{nome:'?',cor:'#999'};return OPT('onde','p:'+p.id,c.nome,cu.nome,'<span class="sw" style="background:'+esc(cu.cor)+'"></span>',FL.ap===p.id)});
+      const vz=g?at.filter(([c,p])=>!p).map(([c])=>OPT('onde','c:'+c.id,c.nome,'Vazio','<span class="sw" style="background:#E6E1D3"></span>',FL.novo&&FL.cant===c.id)):[];
+      if(!ops.length&&!vz.length)continue;any=true;
+      o+='<h2>'+esc(t.nome)+'</h2>'+(ops.length?'<div class="opts two">'+ops.join('')+(g&&np>1?OPT('onde','t:'+t.id,'O talhão todo','Divide o gasto entre os '+np+' canteiros plantados','<span class="oi t-gasto">'+ic('map')+'</span>',FL.at===t.id,'full'):'')+'</div>':'')+
+      (vz.length?'<p class="hint" style="margin:14px 0 8px">Vazios: escolha um se o gasto é para plantar agora</p><div class="opts two">'+vz.join('')+'</div>':'')}
+    if(!any)o+='<div class="card"><p class="lg">Não tem nada plantado agora.</p><p class="hint">Vá em Canteiros e toque em “Plantar aqui” primeiro.</p><div class="bottom-act"><a class="btn pri wide" href="#canteiros">Ir para Canteiros</a></div></div>';
+    return o},
+  cult:()=>{const fc=findCant(S.config,FL.cant);if(!S.config.culturas.length)return '<h1>Qual cultura vai plantar?</h1><div class="card"><p class="lg">Você ainda não cadastrou as culturas.</p><div class="bottom-act"><a class="btn pri wide" href="#editar-culturas-novo">Cadastrar agora</a></div></div>';
+    return '<h1>Qual cultura vai plantar?</h1><p class="lg">'+esc(fc?fc.c.nome+' · '+fc.t.nome:'')+'</p>'+(FL.tipo==='gasto'?'<p class="hint">Esse canteiro estava vazio. O gasto já entra na ficha nova.</p>':'')+'<div class="opts two mt">'+S.config.culturas.map(cu=>OPT('cult',cu.id,cu.nome,'Colhe em uns '+cu.ciclo+' dias','<span class="sw" style="background:'+esc(cu.cor)+'"></span>',FL.cult===cu.id)).join('')+'</div>'},
+  quanto:()=>{let h='';const tp=FL.tipo;
+    if(tp==='gasto'){const sub=FL.sub;
+      if(sub==='trabalho'){const m=S.config.maoObra.find(x=>x.id===FL.item),u=m?unMO(m):'dia';if(FL.qtd==='')FL.qtd='1';h='<h1>Quanto trabalho?</h1>'+stepper('pessoas','Quantas pessoas?','',false)+stepper('qtd',u==='hora'?'Quantas horas cada uma?':'Quantos dias cada uma?',pl(2,u))}
+      else if(sub==='insumo'){const m=S.config.insumos.find(x=>x.id===FL.item);h='<h1>Quanto você usou?</h1>'+stepper('qtd',m?m.nome:'Quantidade',m?'em '+pl(2,m.un):'',true)}
+      else{const m=S.config.maquinas.find(x=>x.id===FL.item),u=m?unMQ(m):'hora';if(FL.qtd==='')FL.qtd='1';h='<h1>Quanto usou?</h1>'+stepper('qtd',u==='serviço'?'Quantos serviços?':u==='dia'?'Quantos dias?':'Quantas horas?',pl(2,u))}}
+    else{const p=plant(FL.ap),cu=p&&cult(p.cult),un=cu?cu.un:'unidade';h='<h1>'+(tp==='colheita'?'Quanto você colheu?':'Quanto você vendeu?')+'</h1>'+stepper('qtd',cu?cu.nome:'Quantidade','em '+pl(2,un),true)+(tp==='colheita'?stepper('perda','Perdeu alguma coisa no campo? (praga, chuva, estragou)','em '+pl(2,un)+' · se não perdeu, deixe 0',false):'')}
+    return h+(tp==='colheita'?'':'<div id="live" class="live" aria-live="polite">'+liveHtml()+'</div>')+seguir()},
+  quem:()=>{const p=plant(FL.ap),cu=p&&cult(p.cult);if(!S.config.clientes.length)return '<h1>Para qual cliente?</h1><div class="card"><p class="lg">Você ainda não cadastrou os clientes.</p><div class="bottom-act"><a class="btn pri wide" href="#editar-clientes-novo">Cadastrar agora</a></div></div>';
+    return '<h1>Para qual cliente?</h1><div class="opts">'+S.config.clientes.map(k=>{const pc=p?+k.precos[p.cult]||0:0;return OPT('cli',k.id,k.nome,pc?'Costuma pagar '+brl(pc)+' por '+cu.un:'Sem preço de costume',null,FL.cli===k.id)}).join('')+'</div>'},
+  preco:()=>{const p=plant(FL.ap),cu=p&&cult(p.cult),k=cli(FL.cli),un=cu?cu.un:'unidade',pc=k&&p?+k.precos[p.cult]||0:0;if(FL.preco===''&&pc)FL.preco=fmtIn(pc);
+    return '<h1>Por quanto vendeu cada '+esc(un)+'?</h1>'+money('preco','')+(pc?'<p class="hint">Preço de costume de '+esc(k.nome)+': '+brl(pc)+'. Se foi diferente, é só trocar.</p>':'')+'<div id="live" class="live" aria-live="polite">'+liveHtml()+'</div>'+seguir()},
+  desp:()=>{const top='<h1>Teve desconto ou despesa nessa venda?</h1><p class="hint" style="margin-bottom:12px">Frete, embalagem, comissão do atravessador, desconto ou imposto do programa… Isso entra no custo do canteiro.</p>';
+    if(FL.tdesp==='sim')return top+money('desp','Quanto foi, somando tudo?')+'<div class="chips">'+['Frete','Embalagem','Comissão','Desconto do programa'].map(v=>'<span class="tag neu">'+v+'</span>').join('')+'</div>'+seguir()+'<div class="bottom-act" style="margin-top:10px"><button class="btn wide" data-act="pick" data-k="tdesp" data-v="nao">Não teve, continuar</button></div>';
+    return top+yesNo('tdesp',['Não','Recebi o valor cheio'],['Sim','Teve frete, comissão ou desconto'])},
+  receb:()=>'<h1>Já recebeu o dinheiro?</h1><p class="hint" style="margin-bottom:12px">A venda conta no lucro do mesmo jeito. Se ainda não recebeu, ela fica em “A receber”, nos Resultados.</p>'+yesNo('receb',['Não, ainda vou receber','Programas e restaurantes costumam pagar depois'],['Sim, já recebi','O dinheiro já entrou']),
+  valor:()=>'<h1>Quanto custou?</h1>'+money('valor','')+seguir(),
+  sobra:()=>{const p=plant(FL.ap),m=calcP(Object.assign({},p,{sobra:null})),cu=cult(p.cult)||{un:'unidade'},q=sobraQ(),u=esc(pl(q,cu.un));
+    if(FL.sobraDest==='vender')return '<h1>Então espere vender</h1><div class="card"><p class="lg">O lucro real só fica certo quando tudo o que foi colhido já foi vendido, perdido ou ficou para a casa.</p><p class="mt">Deixe o canteiro aberto, lance as vendas que faltam e feche depois.</p></div><div class="bottom-act"><button class="btn pri wide xl" data-act="cancelar">Entendi, deixar aberto</button><button class="btn wide" data-act="sobrareset">‹ Voltar</button></div>';
+    return '<h1>Sobraram '+nf(q)+' '+u+' sem venda. O que aconteceu?</h1><p class="hint" style="margin-bottom:12px">Colheu '+nf(m.col)+' e vendeu '+nf(m.vend)+'.</p><div class="opts">'+
+      OPT('sobraDest','perdeu','Perdi ou joguei fora','Estragou, murchou, não deu para vender','<span class="oi" style="background:var(--redL);color:var(--red)">'+ic('trash')+'</span>',FL.sobraDest==='perdeu')+
+      OPT('sobraDest','consumo','Ficou para a casa ou doei','Não conta como venda','<span class="oi t-colheita">'+ic('basket')+'</span>',FL.sobraDest==='consumo')+
+      OPT('sobraDest','vender','Ainda vou vender','O canteiro continua aberto','<span class="oi t-venda">'+ic('cash')+'</span>',false)+'</div>'},
+  conferir:()=>{const fech=FL.tipo==='fechar';
+    const quando='<div class="f"><span class="lab">'+(FL.tipo==='plantar'?'Quando plantou?':fech?'Quando acabou a colheita?':'Quando foi?')+'</span><div class="seg">'+[['hoje','Hoje'],['ontem','Ontem'],['outro','Outro dia']].map(([v,l])=>'<button class="chip'+(FL.dataModo===v?' on':'')+'" data-act="quando" data-v="'+v+'">'+l+'</button>').join('')+'</div>'+(FL.dataModo==='outro'?'<input class="mt" type="date" data-f="data" value="'+FL.data+'" max="'+today()+'">':'')+'</div>';
+    const btns=(t)=>'<div class="bottom-act"><button class="btn pri wide xl" data-act="salvar">'+ic(fech?'lock':'check')+(t||'Salvar')+'</button><button class="btn wide" data-act="voltar">‹ Voltar e corrigir</button></div>';
+    if(fech){const p=plant(FL.ap);if(!p||p.fim)return '<h1>Essa ficha já está fechada</h1>';const q=sobraQ(),tmp=Object.assign({},p,{fim:FL.data<p.inicio?p.inicio:FL.data,sobra:q>0.005?{dest:FL.sobraDest,q}:null}),m=calcP(tmp);
+      return '<h1>Confira e feche</h1><div class="card res"><p class="lg"><b>'+esc(pLabel(p))+'</b></p>'+ln('Vendas',brl(m.rec),'pos')+ln('− Custo de produção',brl(m.custo),'gs')+lucroBox(m.lucro,m.rec)+'</div><p class="hint mt">Depois de fechar, a ficha vai para <b>Resultados</b> e o canteiro fica livre para plantar de novo.</p>'+quando+btns('Fechar o canteiro')}
+    if(FL.tipo==='plantar'){const cu=cult(FL.cult),fc=findCant(S.config,FL.cant);if(!cu||!fc)return '<h1>Falta uma coisa</h1><div class="card"><p class="lg neg">Escolha a cultura.</p></div>'+btns();
+      return '<h1>Confira e salve</h1><div class="card confere"><div class="ch"><span class="oi" style="background:'+esc(cu.cor)+';color:#fff">'+ic('sprout')+'</span><p class="lg"><b>Plantar '+esc(cu.nome)+'</b><br>'+esc(fc.c.nome)+' · '+esc(fc.t.nome)+'</p></div><p class="mt">Dá para colher perto de <b>'+fd(addD(FL.data,+cu.ciclo||0))+'</b>. O app abre uma ficha nova para este canteiro.</p></div>'+quando+btns()}
+    const r=flowLanc();if(!r.ok)return '<h1>Falta uma coisa</h1><div class="card"><p class="lg neg">'+esc(r.msg)+'</p></div><div class="bottom-act"><button class="btn wide" data-act="voltar">‹ Voltar e corrigir</button></div>';
+    const l=r.l,old=FL.edit?S.lanc.find(x=>x.id===FL.edit):null;
+    return '<h1>'+(old?'Confira a correção':FL.rep?'Confira: é igual ao anterior?':'Confira e salve')+'</h1>'+(old?'<p class="hint" style="margin-bottom:10px">Antes estava: '+esc(lancText(old))+(old.tipo!=='colheita'?' · '+brl(old.valor):'')+' · '+dl(old.data)+'</p>':FL.rep?'<p class="hint" style="margin-bottom:10px">Se algo mudou (quantidade, preço, dia), toque em “Voltar e corrigir”.</p>':'')+'<div class="card confere"><div class="ch"><span class="oi t-'+KIND[l.tipo]+'">'+ic(TI[l.tipo])+'</span><p class="lg"><b>'+esc(lancText(l))+'</b></p></div><p class="mt">Onde: <b>'+esc(ondeFlow())+'</b></p>'+
+    (l.tipo!=='colheita'?'<p class="val '+(l.tipo==='venda'?'pos':'gs')+'">'+brl(l.valor)+'</p><p class="hint">'+esc(l.det)+'</p>':'')+
+    (l.tipo==='venda'?(l.desp?'<p class="mt">Despesa da venda: <b class="gs">'+brl(l.desp)+'</b> (entra no custo do canteiro)</p>':'')+'<p'+(l.desp?'':' class="mt"')+'>'+(l.recebido?'Já recebeu.':'<b>Ainda vai receber</b> (fica em “A receber”).')+'</p>':'')+
+    (FL.at&&l.rateio.length?'<p class="hint mt">Vai ser dividido assim: '+l.rateio.map(([id,v])=>esc(pLabel(plant(id)))+' '+brl(v)).join(' · ')+'</p>':'')+'</div>'+quando+btns(old?'Salvar a correção':'')}};
+function pgFlow(n){if(!FL||FL.done){location.replace('#lancar');return null}
+  const st=steps();if(!(n>=1&&n<=st.length)){location.replace('#lancar');return null}
+  const k=KT[FL.tipo];
+  return '<div class="flowtop"><button class="btn sm" data-act="voltar">'+ic('back')+'Voltar</button><span class="passo">Passo '+n+' de '+st.length+'</span><button class="btn sm" data-act="cancelar">Cancelar</button></div><div class="dots">'+st.map((x,i)=>'<i class="'+(i<n?'on':'')+'"></i>').join('')+'</div>'+
+  '<span class="kind t-'+k[1]+'">'+ic(k[2])+(FL.edit?k[0].replace('Lançar','Corrigir'):k[0])+'</span>'+ST[st[n-1]]()}
+function pgFeito(){if(!FL||!FL.done){location.replace('#lancar');return null}const s=FL.saved;
+  const top='<div class="center"><div class="ok">'+ic(s.fech?'lock':'check')+'</div><h1>'+(s.fech?'Canteiro fechado!':s.old?'Pronto, corrigido!':'Pronto, lançado!')+'</h1><p class="lg">'+esc(s.txt)+'</p>'+(s.val?'<p class="lg"><b class="'+(s.cls||'')+'">'+s.val+'</b></p>':'')+'</div>';
+  if(s.ob)return top+'<div class="bottom-act"><a class="btn pri wide xl" href="'+esc(s.ret)+'">Continuar o passo a passo ›</a><button class="btn wide danger" data-act="desfazerFeito">Errei, desfazer</button></div>';
+  if(s.fech)return top+'<div class="bottom-act"><a class="btn pri wide xl" href="#ficha-'+s.pid+'">Ver a ficha fechada</a><a class="btn wide" href="#resultados">Ver os Resultados</a><button class="btn wide danger" data-act="desfazerFeito">Errei, desfazer</button></div>';
+  if(s.old)return top+'<div class="bottom-act"><a class="btn pri wide xl" href="'+esc(s.ret||'#lancar')+'">Voltar para onde estava</a>'+(s.pid?'<a class="btn wide" href="#ficha-'+s.pid+'">Ver a ficha do canteiro</a>':'')+'<button class="btn wide danger" data-act="desfazerFeito">Errei, deixar como estava</button></div>';
+  const tp=s.l&&(S.lanc.find(x=>x.id===s.l)||{}).tipo,igual=tp?{colheita:'Lançar outra colheita igual',venda:'Lançar outra venda igual'}[tp]||'Lançar outro gasto igual':'';
+  return top+'<div class="bottom-act"><button class="btn pri wide xl" data-act="outra">Lançar outra coisa</button>'+(igual?'<button class="btn wide" data-act="repetir" data-id="'+s.l+'">'+ic('again')+igual+'</button>':'')+(s.pid?'<a class="btn wide" href="#ficha-'+s.pid+'">Ver a ficha do canteiro</a>':'')+'<button class="btn wide danger" data-act="desfazerFeito">Errei, desfazer</button></div>'}
+
+/* ---------- roteador ---------- */
+function route(){
+  const h=(location.hash||'#lancar').slice(1),i=h.indexOf('-'),pg=i<0?h:h.slice(0,i),arg=i<0?'':h.slice(i+1);
+  if(pg!=='editar')ED=null;
+  if(pg!=='anotar'&&pg!=='feito'&&FL)FL=null;
+  let html;
+  switch(pg){
+    case 'canteiros':html=pgCanteiros();break;
+    case 'canteiro':html=pgCanteiro(arg);break;
+    case 'ficha':html=pgFicha(arg);break;
+    case 'resultados':html=pgResultados();break;
+    case 'cadastros':html=arg?pgSec(arg):pgCadastros();break;
+    case 'guia':html=pgGuia(arg);break;
+    case 'inicio':html=pgInicio(arg);break;
+    case 'ajuda':html=pgAjuda();break;
+    case 'lancamentos':html=pgLancamentos();break;
+    case 'editar':html=pgEditar(arg);break;
+    case 'anotar':html=pgFlow(+arg);break;
+    case 'feito':html=pgFeito();break;
+    default:html=pgLancar()}
+  if(html==null)return;
+  document.body.dataset.pg=pg||'lancar';
+  $('#view').innerHTML=html;
+  $('#brandName').textContent=S.config.nome||'Meu sítio';
+  let nav={lancar:'lancar',lancamentos:'lancar',canteiros:'canteiros',canteiro:'canteiros',ficha:'canteiros',resultados:'resultados',cadastros:'cadastros',guia:'cadastros',inicio:'cadastros',editar:'cadastros',ajuda:'cadastros'}[pg]||'lancar';
+  if(pg==='ficha'){const p=plant(arg);if(p&&p.fim)nav='resultados'}
+  document.querySelectorAll('[data-nav]').forEach(a=>{const on=a.dataset.nav===nav;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(h!==lastH)window.scrollTo(0,0);lastH=h;
+}
+
+/* ---------- ações ---------- */
+function toast(msg,undo){const t=$('#toast');clearTimeout(TT);TU=undo||null;t.innerHTML='<span>'+esc(msg)+'</span>'+(undo?'<button data-act="undo">Desfazer</button>':'');t.hidden=false;TT=setTimeout(()=>{t.hidden=true;TU=null},7000)}
+function modal(title,text,yes,cb,danger){MCB=cb;const m=$('#modal');m.querySelector('.mbox').innerHTML='<h2>'+esc(title)+'</h2><p class="lg">'+esc(text)+'</p><div class="bottom-act"><button class="btn '+(danger?'danger':'pri')+' wide" data-act="sim">'+esc(yes)+'</button><button class="btn wide" data-act="fechar">Não, voltar</button></div>';m.hidden=false;m.querySelector('[data-act=sim]').focus()}
+const closeModal=()=>{$('#modal').hidden=true;MCB=null};
+const showErr=m=>{const e=$('#err');if(e)e.textContent=m};
+const ACT={
+  anotar:el=>{const pre={};if(el.dataset.ap){const p=plant(el.dataset.ap);pre.ap=p.id;pre.cant=p.cant}if(el.dataset.ob){pre.ret=el.dataset.ob;pre.ob=1}startFlow(el.dataset.t,pre)},
+  /* primeiro acesso */
+  obplant:el=>startFlow('plantar',{cant:el.dataset.c,novo:true,ret:'#inicio-'+(OB.indexOf('plantar')+1),ob:1}),
+  obmed:el=>{S.config.unidade=el.dataset.v;save();location.hash='#inicio-'+(OB.indexOf('medida')+2)},
+  obnext:el=>{const n=+el.dataset.n,k=OB[n-1];
+    if(k==='nome'&&!String(S.config.nome||'').trim()){showErr('Escreva o nome do sítio. Pode ser um apelido.');return}
+    if(k==='talhoes'&&!secOk('sitio')){showErr('Coloque pelo menos um canteiro e o tamanho dele.');return}
+    location.hash='#inicio-'+(n+1)},
+  obsair:()=>{save();location.hash='#lancar';toast('O app guardou onde você parou.')},
+  obfim:()=>{delete S.onb;save();location.hash='#lancar';toast('Pronto! Agora é só lançar o dia a dia.')},
+  obexemplo:()=>{S=seed();save();location.hash='#lancar';toast('Estes são números de exemplo.')},
+  obstart:()=>modal('Começar o seu sítio?','Os números de exemplo vão sumir e o passo a passo começa do zero.','Sim, começar',()=>{S={config:blankCfg(),plantios:[],lanc:[],onb:{n:1}};save();location.hash='#inicio-1'},true),
+  plantar:el=>startFlow('plantar',{cant:el.dataset.c,novo:true}),
+  encerrar:el=>{const p=plant(el.dataset.id);if(!p||p.fim)return;startFlow('fechar',{ap:p.id,cant:p.cant})},
+  voltar:()=>{if(FL&&FL.rep&&!FL.done&&curN()>1){location.replace('#anotar-'+(curN()-1));return}if(FL&&FL.rep&&FL.ret){const r=FL.ret;FL=null;location.replace(r);return}history.back()},
+  corrigir:el=>{const l=S.lanc.find(x=>x.id===el.dataset.id);if(!l)return;if(!podeMexer(l)){toast('Essa ficha está fechada. Reabra a ficha para corrigir.');return}flowFromLanc(l,true)},
+  repetir:el=>{const l=S.lanc.find(x=>x.id===el.dataset.id);if(l)flowFromLanc(l,false)},
+  recebiTudo:el=>{const id=el.dataset.c,ls=S.lanc.filter(l=>l.tipo==='venda'&&l.recebido===false&&l.cli===id);if(!ls.length)return;const v=ls.reduce((s,l)=>s+l.valor,0);
+    modal('Recebeu tudo de '+ls[0].nome+'?',ls.length+' '+pl(ls.length,'venda')+', somando '+brl(v)+'. Elas saem de “A receber”.','Sim, recebi tudo',()=>{ls.forEach(l=>l.recebido=true);save();route();toast('Marcado como recebido.',()=>{ls.forEach(l=>l.recebido=false);save();route()})})},
+  csv:()=>baixarCSV(),
+  imprimir:()=>{try{window.print()}catch(e){toast('Não deu para imprimir por aqui.')}},
+  cancelar:()=>{if(FL&&FL.ret){const r=FL.ret;FL=null;location.hash=r;return}const b=FL&&FL.tipo==='fechar'?'#ficha-'+FL.ap:(FL&&FL.fixo&&FL.fixo.onde&&FL.ap?'#ficha-'+FL.ap:'#lancar');FL=null;location.hash=b},
+  pick:el=>{const k=el.dataset.k,v=el.dataset.v;
+    if(k==='onde'){FL.ap=FL.at='';FL.novo=false;const id=v.slice(2);if(v[0]==='p'){FL.ap=id;FL.cant=plant(id).cant;FL.cult=''}else if(v[0]==='t'){FL.at=id;FL.cant=''}else{FL.cant=id;FL.novo=true;FL.cult=''}}
+    else if(k==='sub'){if(FL.sub!==v){FL.item='';FL.qtd='';FL.pessoas='1'}FL.sub=v}
+    else if(k==='item'){if(FL.item!==v)FL.qtd='';FL.item=v}
+    else if(k==='cli'){if(FL.cli!==v)FL.preco='';FL.cli=v}
+    else if(k==='tdesp'){FL.tdesp=v;if(v==='sim'){route();const i=document.querySelector('[data-f="desp"]');if(i)i.focus();return}FL.desp=''}
+    else if(k==='sobraDest'){FL.sobraDest=v;if(v==='vender'){route();return}}
+    else FL[k]=v;
+    next()},
+  sobrareset:()=>{FL.sobraDest='';route()},
+  mais:el=>{const k=el.dataset.k,d=+el.dataset.d,mn=k==='pessoas'?1:0;let v=toNum(FL[k])+d;if(d>0&&d<10&&!Number.isInteger(v))v=Math.floor(v);v=Math.max(mn,Math.round(v*100)/100);FL[k]=fmtIn(v);const i=document.querySelector('[data-f="'+k+'"]');if(i)i.value=FL[k];updLive();showErr('')},
+  descv:el=>{FL.desc=el.dataset.v;next()},
+  seguir:()=>{const k=curKey();let m='';
+    if(k==='quanto'){if(!(toNum(FL.qtd)>0))m='Coloque a quantidade.';if(FL.sub==='trabalho'&&FL.tipo==='gasto'&&!(toNum(FL.pessoas)>=1))m='Coloque quantas pessoas.'}
+    if(k==='preco'&&!(toNum(FL.preco)>0))m='Coloque o preço.';
+    if(k==='valor'&&!(toNum(FL.valor)>0))m='Coloque quanto custou.';
+    if(k==='desp'&&!(toNum(FL.desp)>0))m='Coloque o valor da despesa, ou toque em “Não teve”.';
+    if(k==='desc'&&!String(FL.desc).trim())m='Escreva o que foi ou toque numa ideia.';
+    if(m){showErr(m);return}next()},
+  quando:el=>{const v=el.dataset.v;FL.dataModo=v;if(v==='hoje')FL.data=today();else if(v==='ontem')FL.data=addD(today(),-1);route()},
+  salvar:()=>{
+    if(FL.tipo==='fechar'){const p=plant(FL.ap);if(!p||p.fim)return;const q=sobraQ();if(q>0.005&&!FL.sobraDest)return;
+      p.fim=FL.data<p.inicio?p.inicio:FL.data;p.sobra=q>0.005?{dest:FL.sobraDest,q}:null;save();const m=calcP(p);
+      FL.saved={fech:1,pid:p.id,txt:pLabel(p)+' · '+m.dias+' dias',val:(m.lucro>=0?'Lucro real: ':'Prejuízo: ')+brl(Math.abs(m.lucro)),cls:m.lucro>=0?'pos':'neg'};FL.done=true;location.replace('#feito');return}
+    let pNew=null,l=null;
+    if(FL.tipo==='plantar'||FL.novo){if(!FL.cult)return;if(ativoDe(FL.cant)){toast('Esse canteiro já está plantado.');return}pNew={id:uid('p'),cant:FL.cant,cult:FL.cult,inicio:FL.data,fim:null,sobra:null}}
+    if(FL.tipo!=='plantar'){const st=pNew?{config:S.config,plantios:S.plantios.concat(pNew),lanc:S.lanc}:S,o=flowOpts();if(pNew)o.ap=pNew.id;const r=makeLanc(o,st);if(!r.ok){toast(r.msg);return}l=r.l}
+    let old=null;
+    if(l&&FL.edit){const j=S.lanc.findIndex(x=>x.id===FL.edit);if(j>=0){old=S.lanc[j];l.id=old.id;S.lanc[j]=l}else S.lanc.push(l)}
+    else if(l)S.lanc.push(l);
+    if(pNew)S.plantios.push(pNew);save();
+    const cu=cult(FL.cult),fc=findCant(S.config,FL.cant);
+    FL.saved={old,ret:FL.ret,ob:FL.ob,l:l&&l.id,p:pNew&&pNew.id,pid:pNew?pNew.id:(l&&l.ap)||'',txt:l?lancText(l)+' · '+ondeLabel(l):'Plantou '+(cu?cu.nome:'')+' no '+(fc?fc.c.nome:'')+'. A ficha nova já está aberta.',val:l&&l.tipo!=='colheita'?brl(l.valor):'',cls:l&&l.tipo==='venda'?'pos':'gs'};
+    FL.done=true;location.replace('#feito')},
+  outra:()=>{FL=null;location.hash='#lancar'},
+  desfazerFeito:()=>{const s=FL.saved;if(s.fech){const p=plant(s.pid);if(p){p.fim=null;p.sobra=null}}
+    if(s.old){const j=S.lanc.findIndex(x=>x.id===s.l);if(j>=0)S.lanc[j]=s.old}else if(s.l)S.lanc=S.lanc.filter(x=>x.id!==s.l);if(s.p)S.plantios=S.plantios.filter(x=>x.id!==s.p);save();const b=s.fech?'#ficha-'+s.pid:(s.ret||'#lancar');FL=null;location.hash=b;toast(s.old?'Pronto, voltou como estava.':'Pronto, desfeito.')},
+  apagar:el=>{const i=S.lanc.findIndex(x=>x.id===el.dataset.id);if(i<0)return;const l=S.lanc[i];
+    modal('Apagar este lançamento?',lancText(l)+' · '+dl(l.data),'Sim, apagar',()=>{S.lanc.splice(i,1);save();route();toast('Lançamento apagado.',()=>{S.lanc.splice(i,0,l);save();route()})},true)},
+  receber:el=>{const l=S.lanc.find(x=>x.id===el.dataset.id);if(!l)return;l.recebido=true;save();route();toast('Marcado como recebido.',()=>{l.recebido=false;save();route()})},
+  reabrir:el=>{const p=plant(el.dataset.id);if(ativoDe(p.cant)){toast('O canteiro já tem outra plantação.');return}
+    modal('Reabrir esta ficha?','Ela sai de Resultados e volta para “em andamento”. O lucro real só aparece de novo quando você fechar.','Sim, reabrir',()=>{p.fim=null;p.sobra=null;save();route();toast('Ficha reaberta.')})},
+  filt:el=>{FILT=el.dataset.v;route()},
+  rf:el=>{RF[el.dataset.k]=el.dataset.v;route()},
+  gnext:()=>{if(!secOk('sitio')){showErr('Coloque pelo menos um canteiro e o tamanho dele.');return}location.hash='#guia-2'},
+  sim:()=>{const cb=MCB;closeModal();if(cb)cb()},
+  fechar:()=>closeModal(),
+  undo:()=>{const u=TU;$('#toast').hidden=true;TU=null;if(u)u()},
+  zerar:()=>modal('Apagar tudo e começar do zero?','Tudo o que está no app vai sumir e aparece a tela de boas-vindas, como no primeiro acesso.','Sim, apagar tudo',()=>{S={config:blankCfg(),plantios:[],lanc:[],onb:{n:0}};save();location.hash='#inicio-0'},true),
+  exemplo:()=>modal('Voltar para o exemplo?','O que você lançou neste teste será trocado pelos números de exemplo.','Sim, voltar ao exemplo',()=>{S=seed();save();location.hash='#lancar';route()}),
+  sset:el=>{S.config[el.dataset.k]=el.dataset.v;save();route()},
+  div:el=>{const t=S.config.talhoes[+el.dataset.i],old=t.div||'Canteiro',v=el.dataset.v;t.div=v;t.canteiros.forEach(x=>{const m=String(x.nome).match(/^(\S+)\s+(\d+)$/);if(m&&m[1].toLowerCase()===old.toLowerCase())x.nome=v+' '+m[2]});save();route()},
+  ncant:el=>{const t=S.config.talhoes[+el.dataset.i],d=+el.dataset.d,dv=t.div||'Canteiro';
+    if(d>0){const last=t.canteiros[t.canteiros.length-1];t.canteiros.push({id:uid('c'),nome:dv+' '+(t.canteiros.length+1),area:last?last.area:0})}
+    else{const last=t.canteiros[t.canteiros.length-1];if(!last)return;if(S.plantios.some(p=>p.cant===last.id)){toast('O '+last.nome+' tem fichas. Não dá para tirar.');return}t.canteiros.pop()}
+    save();route()},
+  addtal:()=>{S.config.talhoes.push({id:uid('t'),nome:'Talhão '+(S.config.talhoes.length+1),div:'Canteiro',canteiros:[]});save();route()},
+  deltal:el=>{const i=+el.dataset.i,t=S.config.talhoes[i];if(t.canteiros.some(c=>S.plantios.some(p=>p.cant===c.id))||S.lanc.some(l=>l.at===t.id)){toast('Esse talhão tem fichas. Não dá para apagar.');return}
+    modal('Apagar o talhão “'+t.nome+'”?','Ele e as divisões dele saem do mapa.','Sim, apagar',()=>{S.config.talhoes.splice(i,1);save();route()},true)},
+  eset:el=>{setP(ED.it,el.dataset.k,el.dataset.v);route()},
+  cliadd:()=>{(ED.it.extra=ED.it.extra||[]).push({nome:'',un:'pé',preco:''});route();const n=document.querySelectorAll('[data-e^="extra."][data-e$=".nome"]');const l=n[n.length-1];if(l){l.scrollIntoView({block:'center'});l.focus()}},
+  clirem:el=>{ED.it.extra.splice(+el.dataset.i,1);route()},
+  edvoltar:()=>{const r=ED.ret;ED=null;location.replace(r)},
+  edsalvar:()=>{const sec=ED.sec,x=numify(sec,ED.it);let m='';
+    if(!String(x.nome||'').trim())m='Falta o nome.';
+    else if(sec==='maoObra'&&!(x.valor>0))m='Falta o valor.';
+    else if(sec==='maquinas'&&!(baseMQ(x)>0))m=x.modo==='calcular'&&x.posse!=='alugada'?'Preencha os litros, o preço do litro e a manutenção.':'Falta o valor.';
+    else if(sec==='insumos'&&(!String(x.un).trim()||!(x.preco>0)))m='Falta como você mede ou o preço.';
+    else if(sec==='culturas'&&(!String(x.un).trim()||!(x.ciclo>0)))m='Falta como você vende ou os dias até colher.';
+    else if(sec==='fixos'&&!(x.valor>0))m='Falta o valor.';
+    else if(sec==='clientes'&&(x.extra||[]).some(e=>!String(e.nome||'').trim()))m='Falta o nome da outra coisa que ele compra (ou toque em Tirar).';
+    if(m){showErr(m);return}
+    if(sec==='clientes'){for(const e of (x.extra||[])){const nm=String(e.nome).trim();let cu=S.config.culturas.find(c=>c.nome.trim().toLowerCase()===nm.toLowerCase());
+        if(!cu){cu=Object.assign(NEW.culturas(S.config),{nome:nm,un:String(e.un||'').trim()||'unidade'});S.config.culturas.push(cu)}
+        const pr=toNum(e.preco);if(pr>0)x.precos[cu.id]=pr}delete x.extra}
+    x.nome=String(x.nome).trim();if(ED.ix==='novo')S.config[sec].push(x);else S.config[sec][+ED.ix]=x;save();const r=ED.ret;ED=null;location.replace(r);toast('Salvo.')},
+  edapagar:()=>{const sec=ED.sec,ix=+ED.ix,it=S.config[sec][ix];
+    if(sec==='culturas'&&S.plantios.some(p=>p.cult===it.id)){toast('Essa cultura tem fichas. Não dá para apagar.');return}
+    modal('Apagar “'+(it.nome||'')+'”?','Os lançamentos antigos continuam com o valor da época.','Sim, apagar',()=>{S.config[sec].splice(ix,1);save();const r=ED.ret;ED=null;location.replace(r)},true)}
+};
+
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const f=ACT[el.dataset.act];if(f){e.preventDefault();f(el)}});
+document.addEventListener('input',e=>{const el=e.target,d=el.dataset;
+  if(d.q){BUSCA=el.value;const x=$('#lst');if(x)x.innerHTML=lancLista()}
+  else if(d.f&&FL){FL[d.f]=el.value;updLive();showErr('')}
+  else if(d.e&&ED){setP(ED.it,d.e,el.value);const hb=$('#edhint');if(hb&&HINT[ED.sec])hb.innerHTML=HINT[ED.sec](numify(ED.sec,ED.it))}
+  else if(d.s){const c=S.config,p=d.s;
+    if(p==='nome')c.nome=el.value;
+    else{const [,i,k2,j,k3]=p.split('.'),t=c.talhoes[+i];if(!t)return;
+      if(k2==='nome')t.nome=el.value;
+      else if(k2==='tam'){const a=toNum(el.value);t.canteiros.forEach(x=>x.area=a);document.querySelectorAll('[data-s^="tal.'+i+'.c."][data-s$=".area"]').forEach(x=>x.value=el.value)}
+      else if(k2==='c'){const cc=t.canteiros[+j];if(!cc)return;if(k3==='area')cc.area=toNum(el.value);else cc.nome=el.value}}
+    save()}});
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset.f==='data'&&FL){let v=el.value&&el.value<=today()?el.value:today();if(FL.tipo==='fechar'){const p=plant(FL.ap);if(p&&v<p.inicio)v=p.inicio}FL.data=v;route()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)closeModal();if(e.key==='Enter'&&e.target.matches('[data-f]')&&$('[data-act=seguir]')){e.preventDefault();ACT.seguir()}if(e.key==='Enter'&&e.target.matches('[data-s]')&&$('[data-act=obnext]')){e.preventDefault();$('[data-act=obnext]').click()}});
+window.addEventListener('hashchange',route);
+document.querySelectorAll('[data-ic]').forEach(s=>{s.outerHTML=ic(s.dataset.ic)});
+/* inicio */
+let novo=false;try{novo=localStorage.getItem(K)==null}catch(e){}
+S=load();
+if(novo){S={config:blankCfg(),plantios:[],lanc:[],onb:{n:0}};location.replace('#inicio-0')}
+else if(S.onb&&!location.hash)location.replace('#inicio-'+(S.onb.n||0));
+route();
+try{if(window.claude&&typeof window.claude.use==='function')window.claude.use('downloads').then(n=>{DLNS=n}).catch(()=>{})}catch(e){}
+})();
+</script>
+</body>
+</html>
