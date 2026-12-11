@@ -94,8 +94,10 @@ a.card:active{background:var(--hover)}
 .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:14px;text-decoration:none;font-size:.72rem;font-weight:700;color:var(--mut);text-align:center;line-height:1.15}
 .tabs a svg.i{width:30px;height:30px}
 .tabs a.on{background:var(--greenL);color:var(--green)}
-body[data-pg=anotar] .tabs,body[data-pg=feito] .tabs,body[data-pg=editar] .tabs,body[data-pg=guia] .tabs,body[data-pg=inicio] .tabs{display:none}
-body[data-pg=inicio] main{padding-bottom:48px}
+body[data-pg=anotar] .tabs,body[data-pg=feito] .tabs,body[data-pg=editar] .tabs,body[data-pg=guia] .tabs,body[data-pg=inicio] .tabs,body[data-pg=entrar] .tabs{display:none}
+body[data-pg=inicio] main,body[data-pg=entrar] main{padding-bottom:48px}
+.pw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.pw .btn{min-height:60px}
+.lgbrand{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--green);font-weight:700;font-size:1.15rem;margin:18px 0 0}
 body[data-pg=guia] main{padding-bottom:48px}
 
 .flowtop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 6px}
@@ -235,7 +237,7 @@ summary{min-height:48px;display:flex;align-items:center;font-weight:700;color:va
 .center{text-align:center}
 
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(104px + env(safe-area-inset-bottom,0px));z-index:50;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 12px 10px 18px;display:flex;gap:14px;align-items:center;font-size:1rem;width:max-content;max-width:calc(100% - 24px)}
-body[data-pg=anotar] #toast,body[data-pg=feito] #toast,body[data-pg=editar] #toast,body[data-pg=guia] #toast,body[data-pg=inicio] #toast{bottom:24px}
+body[data-pg=anotar] #toast,body[data-pg=feito] #toast,body[data-pg=editar] #toast,body[data-pg=guia] #toast,body[data-pg=inicio] #toast,body[data-pg=entrar] #toast{bottom:24px}
 #toast button{background:var(--sun);color:#17241B;border:0;border-radius:10px;min-height:48px;padding:0 16px;font-weight:700}
 #toast[hidden],#modal[hidden]{display:none}
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:16px;z-index:60}
@@ -295,9 +297,10 @@ body[data-pg=anotar] #toast,body[data-pg=feito] #toast,body[data-pg=editar] #toa
   .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
   .cgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .figs{grid-template-columns:repeat(4,minmax(0,1fr))}
-  body[data-pg=guia],body[data-pg=inicio]{padding-left:0}
+  body[data-pg=guia],body[data-pg=inicio],body[data-pg=entrar]{padding-left:0}
   body[data-pg=guia] main{max-width:860px;margin:0 auto;padding-top:24px}
   body[data-pg=inicio] main{max-width:760px;margin:0 auto;padding-top:24px}
+  body[data-pg=entrar] main{max-width:560px;margin:0 auto;padding-top:48px}
   .how{grid-template-columns:1fr 1fr}
   #toast,body[data-pg] #toast{bottom:28px}
 }
@@ -378,7 +381,7 @@ const toNum=v=>{if(v===''||v==null)return 0;if(typeof v==='number')return v;cons
 const inV=v=>(v===''||v==null)?'':String(v).replace('.',',');
 const fmtIn=n=>String(Math.round(n*100)/100).replace('.',',');
 const pl=(n,u)=>{u=String(u||'');if(n!==0&&Math.abs(n)<=1)return u;const w=u.split(' ');if(/[aeiouáéíóúâêô]$/i.test(w[0]))w[0]+='s';else if(/[rz]$/i.test(w[0]))w[0]+='es';return w.join(' ')};
-const IC={plus:'<path d="M12 5v14M5 12h14"/>',sprout:'<path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 14c0-3-2-5-7-5 0 4 2 5 7 5z"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M12 6.5v11"/><path d="M15 9.2c0-1.3-1.3-2-3-2s-3 .8-3 2 1.3 1.8 3 2.3 3 1 3 2.3-1.3 2-3 2-3-.7-3-2"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/>',person:'<circle cx="12" cy="7" r="3.5"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/>',sack:'<path d="M8 4h8l-2 4h-4z"/><path d="M10 8c-4 2-6 6-6 9 0 2 1.5 3 3 3h10c1.5 0 3-1 3-3 0-3-2-7-6-9"/>',tractor:'<circle cx="7" cy="17" r="3.5"/><circle cx="18" cy="18" r="2.5"/><path d="M4 13V7h6l2 6h7v3"/><path d="M10.5 17h5"/>',receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',basket:'<path d="M3 10h18l-2 10H5z"/><path d="M8 10l4-6 4 6"/>',cash:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',list:'<path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5v.01"/>',back:'<path d="M15 6l-6 6 6 6"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',again:'<path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',down:'<path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/>',print:'<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',drop:'<path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/>',chart:'<path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>'};
+const IC={plus:'<path d="M12 5v14M5 12h14"/>',eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',out:'<path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/>',sprout:'<path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 14c0-3-2-5-7-5 0 4 2 5 7 5z"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M12 6.5v11"/><path d="M15 9.2c0-1.3-1.3-2-3-2s-3 .8-3 2 1.3 1.8 3 2.3 3 1 3 2.3-1.3 2-3 2-3-.7-3-2"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/>',person:'<circle cx="12" cy="7" r="3.5"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/>',sack:'<path d="M8 4h8l-2 4h-4z"/><path d="M10 8c-4 2-6 6-6 9 0 2 1.5 3 3 3h10c1.5 0 3-1 3-3 0-3-2-7-6-9"/>',tractor:'<circle cx="7" cy="17" r="3.5"/><circle cx="18" cy="18" r="2.5"/><path d="M4 13V7h6l2 6h7v3"/><path d="M10.5 17h5"/>',receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',basket:'<path d="M3 10h18l-2 10H5z"/><path d="M8 10l4-6 4 6"/>',cash:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',list:'<path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5v.01"/>',back:'<path d="M15 6l-6 6 6 6"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',again:'<path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',down:'<path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/>',print:'<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',drop:'<path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/>',chart:'<path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>'};
 const ic=(n,c='i')=>'<svg class="'+c+'" viewBox="0 0 24 24" aria-hidden="true">'+(IC[n]||'')+'</svg>';
 const TI={trabalho:'person',insumo:'sack',maquina:'tractor',outro:'receipt',colheita:'basket',venda:'cash'};
 const KIND={trabalho:'gasto',insumo:'gasto',maquina:'gasto',outro:'gasto',colheita:'colheita',venda:'venda'};
@@ -843,6 +846,7 @@ function pgCadastros(){const c=S.config,fl=faltam(),gi=fl.length?SECS.findIndex(
   return '<h1>Cadastros</h1><p class="pur">O banco de preços do sítio. Preencha uma vez: o app usa esses valores para fazer as contas de cada canteiro. Volte aqui só quando um preço mudar.</p><div class="opts">'+
   SECS.map(([k,t,i,f],n)=>{const ok=secOk(k);return '<a class="opt" href="#cadastros-'+k+'"><span class="num'+(ok?' on':'')+'">'+(ok?ic('check'):(n+1))+'</span><span class="ot"><b>'+t+'</b><small>'+esc(f(c))+'</small></span><span class="chev">›</span></a>'}).join('')+'</div><p class="hint" style="margin-top:8px">O sinal verde mostra o que já está preenchido.</p>'+
   '<div class="bottom-act">'+(S.onb?'<a class="btn pri wide" href="#inicio-'+(S.onb.n||0)+'">Continuar o primeiro preenchimento</a>':'<a class="btn pri wide" href="#guia-'+gi+'">'+(fl.length?'Continuar o passo a passo':'Rever o passo a passo')+'</a>')+'<a class="btn wide" href="#ajuda">'+ic('help')+'Como usar o app</a></div>'+
+  (conta()?'<h2>Sua conta</h2><p class="pur">'+esc(conta().nome)+' · celular '+esc(fmtCel(conta().cel))+'</p><div class="stack"><button class="btn wide" data-act="sair">'+ic('out')+'Sair da conta</button></div>':'')+
   '<h2>Este é um protótipo</h2><div class="stack"><button class="btn wide" data-act="zerar">Apagar tudo e ver o primeiro acesso</button><button class="btn wide" data-act="exemplo">Voltar para o exemplo</button></div>'}
 function itemSub(sec,x){
   if(sec==='maoObra')return (x.familia==='sim'?'Família · ':'')+(x.modo==='mensal'?brl(x.valor)+' por mês (cada dia sai '+brl(valMO(x))+')':brl(x.valor)+' por '+unMO(x));
@@ -1126,9 +1130,43 @@ function pgFeito(){if(!FL||!FL.done){location.replace('#lancar');return null}con
   const tp=s.l&&(S.lanc.find(x=>x.id===s.l)||{}).tipo,igual=tp?{colheita:'Lançar outra colheita igual',venda:'Lançar outra venda igual'}[tp]||'Lançar outro gasto igual':'';
   return top+'<div class="bottom-act"><button class="btn pri wide xl" data-act="outra">Lançar outra coisa</button>'+(igual?'<button class="btn wide" data-act="repetir" data-id="'+s.l+'">'+ic('again')+igual+'</button>':'')+(s.pid?'<a class="btn wide" href="#ficha-'+s.pid+'">Ver a ficha do canteiro</a>':'')+'<button class="btn wide danger" data-act="desfazerFeito">Errei, desfazer</button></div>'}
 
+/* ---------- conta e entrada ---------- */
+const KA='canteiro-conta-v1',KS='canteiro-sessao-v1';
+let LG={},RET='';
+const conta=()=>{try{const a=JSON.parse(localStorage.getItem(KA));return a&&a.cel&&a.h?a:null}catch(e){return null}};
+const logado=()=>{const a=conta();try{return !!a&&localStorage.getItem(KS)===a.cel}catch(e){return false}};
+const temDados=()=>{try{return localStorage.getItem(K)!=null}catch(e){return false}};
+const hsh=(str,seed)=>{let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36)};
+const soDig=v=>String(v||'').replace(/\D/g,'').slice(0,11);
+const fmtCel=v=>{const d=soDig(v);if(!d)return '';if(d.length<=2)return '('+d;const a='('+d.slice(0,2)+') ',r=d.slice(2);if(r.length<=4)return a+r;if(r.length<=8)return a+r.slice(0,4)+'-'+r.slice(4);return a+r.slice(0,5)+'-'+r.slice(5)};
+const pn=s=>String(s||'').trim().split(/\s+/)[0];
+const lgBrand='<div class="lgbrand">'+ic('sprout')+'Canteiro</div>';
+const lgTop=(back,n)=>'<div class="flowtop"><a class="btn sm" href="'+back+'">'+ic('back')+'Voltar</a><span class="passo">'+(n?'Passo '+n+' de 3':'')+'</span><span></span></div>'+(n?'<div class="dots">'+[1,2,3].map(i=>'<i class="'+(i<=n?'on':'')+'"></i>').join('')+'</div>':'');
+const lgBtn=(m,t,extra)=>'<p class="err" id="err" role="alert"></p><div class="bottom-act"><button class="btn pri wide xl" data-act="lgo" data-m="'+m+'">'+t+'</button>'+(extra||'')+'</div>';
+const celF=()=>'<label class="f"><span class="lab">Número do celular, com DDD</span><input data-l="cel" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="Ex.: (11) 91234-5678" value="'+esc(fmtCel(LG.cel))+'"></label>';
+const pwF=(lab,ac)=>'<label class="f"><span class="lab">'+lab+'</span><span class="pw"><input data-l="senha" type="password" autocomplete="'+ac+'" value="'+esc(LG.senha||'')+'"><button type="button" class="btn sm" data-act="vsenha" aria-label="Mostrar a senha">'+ic('eye')+'<span>Mostrar</span></button></span></label>';
+function pgEntrar(arg){
+  if(logado()){location.replace('#lancar');return null}
+  const a=conta();
+  if(a&&(arg==='cel'||arg==='nome')||!a&&arg==='esqueci'||arg==='nome'&&soDig(LG.cel).length<10||arg==='nova'&&!(LG.reset&&a)&&!(!a&&String(LG.nome||'').trim())){location.replace('#entrar');return null}
+  if(arg==='cel')return lgTop('#entrar',1)+'<h1>Qual é o seu celular?</h1><p class="lg">É com ele que você vai entrar no app.</p>'+celF()+lgBtn('cel','Próximo ›');
+  if(arg==='nome')return lgTop('#entrar-cel',2)+'<h1>Como você se chama?</h1><p class="lg">Pode ser um apelido. É assim que o app vai te chamar.</p><label class="f"><span class="lab">Seu nome</span><input data-l="nome" autocomplete="given-name" placeholder="Ex.: Seu José" value="'+esc(LG.nome||'')+'"></label>'+lgBtn('nome','Próximo ›');
+  if(arg==='nova')return (LG.reset?lgTop('#entrar',0)+'<h1>Crie a senha nova</h1>':lgTop('#entrar-nome',3)+'<h1>Crie uma senha</h1>')+'<p class="lg">Pode ser só números. Escolha uma fácil de lembrar e que só você sabe.</p>'+pwF('Senha (pelo menos 4 letras ou números)','new-password')+lgBtn('nova',LG.reset?'Salvar a senha nova':'Criar minha conta');
+  if(arg==='esqueci')return lgTop('#entrar',0)+'<h1>Esqueceu a senha?</h1><p class="lg">Sem problema. Para confirmar que é você, digite o número do celular da conta.</p>'+celF()+lgBtn('esqueci','Confirmar');
+  if(arg){location.replace('#entrar');return null}
+  if(a)return lgBrand+'<div class="center"><div class="ok">'+ic('person')+'</div><h1>Olá, '+esc(pn(a.nome))+'!</h1><p class="lg">Digite a sua senha para entrar.</p><p class="hint">Conta do celular '+esc(fmtCel(a.cel))+'</p></div>'+
+    pwF('Sua senha','current-password')+lgBtn('entrar','Entrar','<a class="btn wide" href="#entrar-esqueci">Esqueci a minha senha</a>');
+  return lgBrand+'<div class="center"><div class="ok">'+ic('sprout')+'</div><h1>Bem-vindo ao Canteiro</h1><p class="lg">Saiba quanto cada canteiro custou, quanto colheu e se deu <b>lucro</b> ou <b>prejuízo</b>.</p></div>'+
+    (temDados()?'<div class="aviso">'+ic('lock')+'<div><b>Agora o app tem senha.</b> Crie a sua para proteger os seus números. Nada do que você já lançou vai sumir.</div></div>':'')+
+    '<div class="bottom-act"><a class="btn pri wide xl" href="#entrar-cel">Criar minha conta</a></div><p class="hint center" style="margin-top:12px">Leva 1 minuto: o seu celular, o seu nome e uma senha.</p>'}
+function entrou(a,msg){try{localStorage.setItem(KS,a.cel)}catch(e){}LG={};
+  const r=S.onb?'#inicio-'+(S.onb.n||0):(RET&&!/^#(entrar|inicio)/.test(RET)?RET:'#lancar');RET='';location.hash=r;toast(msg)}
+
 /* ---------- roteador ---------- */
 function route(){
   const h=(location.hash||'#lancar').slice(1),i=h.indexOf('-'),pg=i<0?h:h.slice(0,i),arg=i<0?'':h.slice(i+1);
+  if(pg!=='entrar'&&!logado()){if(!RET)RET='#'+h;location.replace('#entrar');return}
   if(pg!=='editar')ED=null;
   if(pg!=='anotar'&&pg!=='feito'&&FL)FL=null;
   let html;
@@ -1142,6 +1180,7 @@ function route(){
     case 'cadastros':html=arg?pgSec(arg):pgCadastros();break;
     case 'guia':html=pgGuia(arg);break;
     case 'inicio':html=pgInicio(arg);break;
+    case 'entrar':html=pgEntrar(arg);break;
     case 'ajuda':html=pgAjuda();break;
     case 'lancamentos':html=pgLancamentos();break;
     case 'editar':html=pgEditar(arg);break;
@@ -1166,6 +1205,19 @@ const snapP=()=>{const s=JSON.stringify({plantios:S.plantios,lanc:S.lanc});retur
 const showErr=m=>{const e=$('#err');if(e)e.textContent=m};
 const ACT={
   anotar:el=>{const pre={};if(el.dataset.ap){const p=plant(el.dataset.ap);pre.ap=p.id;pre.cant=p.cant}if(el.dataset.ob){pre.ret=el.dataset.ob;pre.ob=1}startFlow(el.dataset.t,pre)},
+  /* entrar */
+  lgo:el=>{const m=el.dataset.m,a=conta();
+    if(m==='entrar'){if(!a)return;if(hsh(String(LG.senha||''),a.salt)!==a.h){showErr('Senha errada. Confira e tente de novo.');LG.senha='';const i=$('[data-l=senha]');if(i){i.value='';i.focus()}return}entrou(a,'Bem-vindo de volta, '+pn(a.nome)+'!');return}
+    if(m==='cel'){if(soDig(LG.cel).length<10){showErr('Digite o número com o DDD. Ex.: (11) 98765-4321');return}location.hash='#entrar-nome';return}
+    if(m==='nome'){if(!String(LG.nome||'').trim()){showErr('Escreva o seu nome. Pode ser um apelido.');return}LG.senha='';location.hash='#entrar-nova';return}
+    if(m==='esqueci'){if(!a)return;if(soDig(LG.cel)!==a.cel){showErr('Esse não é o celular da conta. Confira o número.');return}LG={reset:1};location.hash='#entrar-nova';return}
+    if(m==='nova'){const s=String(LG.senha||'');if(s.length<4){showErr('A senha precisa ter pelo menos 4 letras ou números.');return}
+      let b;if(LG.reset&&a)b=Object.assign({},a,{h:hsh(s,a.salt)});
+      else{const salt=Math.floor(Math.random()*2147483647);b={nome:String(LG.nome).trim(),cel:soDig(LG.cel),salt,h:hsh(s,salt),criada:today()}}
+      try{localStorage.setItem(KA,JSON.stringify(b))}catch(e){}
+      entrou(b,LG.reset?'Senha nova salva.':temDados()?'Conta criada. Os seus números continuam aqui.':'Conta criada! Agora vamos preencher o seu sítio.')}},
+  vsenha:el=>{const i=$('[data-l=senha]');if(!i)return;const sh=i.type==='password';i.type=sh?'text':'password';el.querySelector('span').textContent=sh?'Esconder':'Mostrar';el.setAttribute('aria-label',sh?'Esconder a senha':'Mostrar a senha');i.focus()},
+  sair:()=>modal('Sair da conta?','Para entrar de novo, vai precisar da sua senha. Nada do que você lançou vai sumir.','Sim, sair',()=>{try{localStorage.removeItem(KS)}catch(e){}LG={};RET='';location.hash='#entrar'}),
   /* primeiro acesso */
   obplant:el=>startFlow('plantar',{cant:el.dataset.c,novo:true,ret:'#inicio-'+(OB.indexOf('plantar')+1),ob:1}),
   obmed:el=>{S.config.unidade=el.dataset.v;save();location.hash='#inicio-'+(OB.indexOf('medida')+2)},
@@ -1313,6 +1365,7 @@ const ACT={
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const f=ACT[el.dataset.act];if(f){e.preventDefault();f(el)}});
 document.addEventListener('input',e=>{const el=e.target,d=el.dataset;
   if(d.q){BUSCA=el.value;const x=$('#lst');if(x)x.innerHTML=lancLista()}
+  else if(d.l){if(d.l==='cel'){const f=fmtCel(el.value);if(el.value!==f)el.value=f}LG[d.l]=el.value;showErr('')}
   else if(d.f&&FL){FL[d.f]=el.value;updLive();showErr('')}
   else if(d.e&&ED){setP(ED.it,d.e,el.value);const hb=$('#edhint');if(hb&&HINT[ED.sec])hb.innerHTML=HINT[ED.sec](numify(ED.sec,ED.it))}
   else if(d.s){const c=S.config,p=d.s;
@@ -1323,7 +1376,7 @@ document.addEventListener('input',e=>{const el=e.target,d=el.dataset;
       else if(k2==='c'){const cc=t.canteiros[+j];if(!cc)return;if(k3==='area')cc.area=toNum(el.value);else cc.nome=el.value}}
     save()}});
 document.addEventListener('change',e=>{const el=e.target;if(el.dataset.f==='data'&&FL){let v=el.value&&el.value<=today()?el.value:today();if(FL.tipo==='fechar'){const p=plant(FL.ap);if(p&&v<p.inicio)v=p.inicio}FL.data=v;route()}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)closeModal();if(e.key==='Enter'&&e.target.matches('[data-f]')&&$('[data-act=seguir]')){e.preventDefault();ACT.seguir()}if(e.key==='Enter'&&e.target.matches('[data-s]')&&$('[data-act=obnext]')){e.preventDefault();$('[data-act=obnext]').click()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)closeModal();if(e.key==='Enter'&&e.target.matches('[data-f]')&&$('[data-act=seguir]')){e.preventDefault();ACT.seguir()}if(e.key==='Enter'&&e.target.matches('[data-l]')&&$('[data-act=lgo]')){e.preventDefault();$('[data-act=lgo]').click()}if(e.key==='Enter'&&e.target.matches('[data-s]')&&$('[data-act=obnext]')){e.preventDefault();$('[data-act=obnext]').click()}});
 window.addEventListener('hashchange',route);
 document.querySelectorAll('[data-ic]').forEach(s=>{s.outerHTML=ic(s.dataset.ic)});
 /* inicio */
