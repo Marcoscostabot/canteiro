@@ -89,7 +89,7 @@ a.card:active{background:#FAF8F2}
 .hb .tr i.g{background:var(--gasto)}
 
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:2px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
-.tabs div{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.tabs div{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
 .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:14px;text-decoration:none;font-size:.72rem;font-weight:700;color:var(--mut);text-align:center;line-height:1.15}
 .tabs a svg.i{width:30px;height:30px}
 .tabs a.on{background:var(--greenL);color:var(--green)}
@@ -111,6 +111,82 @@ body[data-pg=guia] main{padding-bottom:48px}
 .opt small{display:block;color:var(--mut);font-size:.8rem;margin-top:3px;line-height:1.3}
 .opt .chev{margin-left:auto;font-size:1.7rem;color:var(--mut);line-height:1}
 .opts.two .chev{display:none}
+.opt .box{width:28px;height:28px;border:2px solid var(--line);border-radius:7px;display:grid;place-items:center;color:transparent;flex:none;margin-left:auto;background:#fff}
+.opt .box svg.i{width:20px;height:20px}
+.opt.sel .box{background:var(--green);border-color:var(--green);color:#fff}
+.multi{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:12px;padding:10px 14px;margin:4px 0 12px;font-weight:700}
+.pfig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 6px}
+.pfig .pf{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;min-width:0}
+.pfig .pf small{display:block;color:var(--mut);font-weight:700;font-size:.85rem}
+.pfig .pf b{display:block;font-size:1.45rem;line-height:1.2;margin:4px 0 2px;word-break:break-word}
+.pfig .pf span{display:block;color:var(--mut);font-size:.8rem;line-height:1.3}
+.pfig .pf.pos{background:var(--greenL);border-color:#A9D3B3}.pfig .pf.pos b{color:var(--green)}
+.pfig .pf.neg{background:var(--redL);border-color:#E8B2AB}.pfig .pf.neg b{color:var(--red)}
+.pfig .pf small{display:flex;align-items:center;gap:8px}
+.pic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none}
+.pic svg.i{width:19px;height:19px}
+.pic.pk{background:#CFE6D4;color:var(--green)}.pic.pn{background:#F3C9C3;color:var(--red)}.pic.ar{background:#FFF0B8;color:#7A5A00}
+.mny{display:flex;gap:2px;height:30px;margin:12px 0 10px}
+.mny i{display:block;height:100%;min-width:3px}
+.mny i:first-child{border-radius:8px 0 0 8px}.mny i:last-child{border-radius:0 8px 8px 0}.mny i:only-child{border-radius:8px}
+.mnyk{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.9rem}
+.mnyk span{display:flex;align-items:center;gap:6px}.mnyk i{width:14px;height:14px;border-radius:4px;flex:none}
+.frase{font-size:1.05rem;line-height:1.4;margin:0}
+.frase b{white-space:nowrap}
+.cchart{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;margin-top:6px}
+.yax{height:170px;display:flex;flex-direction:column;justify-content:space-between;font-size:.72rem;color:var(--mut);text-align:right;margin:-5px 0 0;padding-bottom:0}
+.yax span{line-height:1}.yax span:last-child{transform:translateY(6px)}
+.cols{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px}
+.col{text-align:center;min-width:0;border-radius:10px;padding-bottom:4px}
+.col:hover{background:#F6F3EA}
+.col .bars{height:170px;display:flex;align-items:flex-end;justify-content:center;gap:2px;border-bottom:2px solid var(--line);background:linear-gradient(var(--soft),var(--soft)) 0 0/100% 1px no-repeat,linear-gradient(var(--soft),var(--soft)) 0 50%/100% 1px no-repeat}
+.col .bars i{width:min(20px,38%);min-height:2px;border-radius:4px 4px 0 0}
+.col>b{display:block;font-size:.85rem;margin-top:6px}
+.col>small{display:block;font-size:.7rem;line-height:1.2;font-weight:700;margin-top:2px}
+.col>small.pos{color:var(--green)}.col>small.neg{color:var(--red)}.col>small.neu{color:var(--mut);font-weight:400}
+.top3{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--soft)}
+.top3:last-child{border-bottom:0}
+.top3 .ri{width:40px;height:40px;grid-row:span 2}
+.top3 .ri svg.i{width:23px;height:23px}
+.top3 .nm{font-size:.95rem;line-height:1.25}.top3 .nm small{display:block;color:var(--mut);font-size:.78rem}
+.top3>b{font-size:.95rem;text-align:right;white-space:nowrap}
+.top3 .tr{grid-column:2/-1;height:10px;background:#E6E1D3;border-radius:5px;overflow:hidden}
+.top3 .tr i{display:block;height:100%;border-radius:5px}
+.dv{grid-column:2/-1;position:relative;height:12px;background:#E6E1D3;border-radius:6px;overflow:hidden}
+.dv i{position:absolute;top:0;bottom:0}
+.dv.mid::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;margin-left:-1px;background:var(--mut)}
+.sw2{width:40px;height:40px;border-radius:50%;grid-row:span 2;display:grid;place-items:center;color:#fff;font-weight:700;font-size:1.05rem}
+.roca .tal2{margin-top:10px}.roca .tal2>small{display:block;font-weight:700;color:var(--mut);font-size:.82rem;margin-bottom:5px}
+.mini{display:flex;flex-wrap:wrap;gap:5px}
+.mini a{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;font-size:.72rem;font-weight:700;text-decoration:none;color:#fff;border:2px solid transparent}
+.mini a.vz{background:transparent;border:2px dashed var(--line);color:var(--mut)}
+.mini a.pc{box-shadow:0 0 0 3px var(--sun)}
+.agora{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.agora a{display:block;text-align:center;background:var(--soft);border-radius:14px;padding:12px 6px;text-decoration:none;color:var(--ink)}
+.agora a b{display:block;font-size:1.6rem;line-height:1.1}
+.agora a span{font-size:.82rem;color:var(--mut)}
+.chip svg.i{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
+.calsel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.calsel div{border:2px solid var(--green);background:var(--greenL);border-radius:12px;padding:8px 12px;line-height:1.25}
+.calsel div.vz{border:2px dashed var(--line);background:transparent}
+.calsel small{display:block;font-size:.8rem;color:var(--mut);font-weight:700}.calsel b{font-size:1.02rem}
+.calq{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.calq button{min-height:40px;padding:0 12px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:.85rem}
+.calnav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.calnav b{font-size:1.05rem}
+.calnav button{min-width:54px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:1.5rem;line-height:1}
+.calnav button:disabled{opacity:.3}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:4px;margin:8px 0 4px}
+.cal .wd{text-align:center;font-size:.8rem;font-weight:700;color:var(--mut);padding:4px 0}
+.cd{position:relative;min-height:46px;border:0;background:transparent;border-radius:10px;font-size:1rem;font-weight:700;color:var(--ink);padding:0}
+.cd:disabled{color:#C2BDAF;font-weight:400}
+.cd i{position:absolute;bottom:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--mut)}
+.cd.hj{text-decoration:underline;text-underline-offset:3px}
+.cd.in{background:var(--greenL);border-radius:0}
+.cd.ini,.cd.fim{background:var(--green);color:#fff}.cd.ini i,.cd.fim i{background:#fff}
+.cd.ini.temfim{border-radius:10px 0 0 10px}.cd.fim{border-radius:0 10px 10px 0}.cd.ini.fim{border-radius:10px}
+.tabs .nl,.tabs a small{display:none}
+.tabs .nt b{font-weight:700}
 .opts.two .opt{padding:12px 12px}
 .opt.full{grid-column:1/-1}
 .oi{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;flex:none}
@@ -141,6 +217,12 @@ input[type=date]{max-width:320px}
 .live:empty{display:none}
 .live b{font-size:1.6rem;display:block;line-height:1.2}
 .live small{display:block}
+.live .aviso{display:block;margin-top:12px}.live .aviso b{font-size:inherit;display:inline}
+.cliit{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:end;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}
+.cliit .nm{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem}.cliit .f{grid-column:1/-1;margin:0}
+.cliit .btn{grid-row:1;grid-column:2}
+.vazio{color:var(--mut);padding:14px 16px;border:1.5px dashed var(--line);border-radius:16px;margin:10px 0}
+#modal .opts{max-height:52vh;overflow-y:auto;margin:6px 0 14px}
 .err{color:var(--red);font-weight:700;margin-top:10px;min-height:1.4em}
 .confere .ch{display:flex;gap:14px;align-items:center}
 .confere .val{font-size:2.3rem;font-weight:700;margin:10px 0 2px;line-height:1.1}
@@ -192,12 +274,16 @@ body[data-pg=anotar] #toast,body[data-pg=feito] #toast,body[data-pg=editar] #toa
 .how li p{margin:4px 0 0}
 .seg+.list,.seg+.stack{margin-top:14px}
 @media(min-width:1000px){
-  body{padding-left:260px}
+  body{padding-left:290px}
   body[data-pg=anotar],body[data-pg=feito],body[data-pg=editar]{padding-left:0}
-  .tabs{top:0;bottom:0;right:auto;width:260px;border-top:0;border-right:2px solid var(--line);padding:24px 16px}
+  .tabs{top:0;bottom:0;right:auto;width:290px;border-top:0;border-right:2px solid var(--line);padding:24px 16px}
   .tabs div{display:flex;flex-direction:column;gap:6px;max-width:none}
   .tabs a{flex-direction:row;justify-content:flex-start;gap:14px;padding:14px 16px;font-size:1.05rem;text-align:left}
-  .tabs a svg.i{width:28px;height:28px}
+  .tabs a svg.i{width:28px;height:28px;flex:none}
+  .tabs .ns{display:none}.tabs .nl{display:block;line-height:1.2}
+  .tabs a small{display:block;font-size:.8rem;font-weight:400;color:var(--mut);line-height:1.3;margin-top:2px}
+  .tabs a.on small{color:var(--green)}
+  .tabs a{align-items:center;padding:12px 14px}
   .brand{display:flex;align-items:center;gap:10px;font-size:1.25rem;font-weight:700;color:var(--green);padding:4px 16px 22px;line-height:1.2}
   .brand svg.i{width:32px;height:32px}
   main{max-width:1180px;padding:28px 48px 64px}
@@ -262,10 +348,11 @@ body[data-pg=anotar] #toast,body[data-pg=feito] #toast,body[data-pg=editar] #toa
 <main id="view"><p>Carregando…</p></main>
 <nav class="tabs" aria-label="Menu"><div>
   <span class="brand"><span data-ic="sprout"></span><span id="brandName">Meu sítio</span></span>
-  <a href="#lancar" data-nav="lancar"><span data-ic="plus"></span>Lançar</a>
-  <a href="#canteiros" data-nav="canteiros"><span data-ic="map"></span>Canteiros</a>
-  <a href="#resultados" data-nav="resultados"><span data-ic="coin"></span>Resultados</a>
-  <a href="#cadastros" data-nav="cadastros"><span data-ic="gear"></span>Cadastros</a>
+  <a href="#painel" data-nav="painel"><span data-ic="chart"></span><span class="nt"><b class="ns">Painel</b><b class="nl">Painel geral</b><small>Vendas, gastos e o que sobrou</small></span></a>
+  <a href="#lancar" data-nav="lancar"><span data-ic="plus"></span><span class="nt"><b class="ns">Lançar</b><b class="nl">Lançar o dia a dia</b><small>Gasto, colheita e venda</small></span></a>
+  <a href="#canteiros" data-nav="canteiros"><span data-ic="map"></span><span class="nt"><b class="ns">Canteiros</b><b class="nl">Meus canteiros</b><small>O que está plantado em cada um</small></span></a>
+  <a href="#resultados" data-nav="resultados"><span data-ic="coin"></span><span class="nt"><b class="ns">Resultados</b><b class="nl">Lucro e resultados</b><small>O lucro real de cada canteiro</small></span></a>
+  <a href="#cadastros" data-nav="cadastros"><span data-ic="gear"></span><span class="nt"><b class="ns">Cadastros</b><b class="nl">Cadastros e preços</b><small>Pessoas, máquinas, insumos e clientes</small></span></a>
 </div></nav>
 <div id="toast" role="status" hidden></div>
 <div id="modal" hidden><div class="mbox" role="dialog" aria-modal="true"></div></div>
@@ -291,7 +378,7 @@ const toNum=v=>{if(v===''||v==null)return 0;if(typeof v==='number')return v;cons
 const inV=v=>(v===''||v==null)?'':String(v).replace('.',',');
 const fmtIn=n=>String(Math.round(n*100)/100).replace('.',',');
 const pl=(n,u)=>{u=String(u||'');if(n!==0&&Math.abs(n)<=1)return u;const w=u.split(' ');if(/[aeiouáéíóúâêô]$/i.test(w[0]))w[0]+='s';else if(/[rz]$/i.test(w[0]))w[0]+='es';return w.join(' ')};
-const IC={plus:'<path d="M12 5v14M5 12h14"/>',sprout:'<path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 14c0-3-2-5-7-5 0 4 2 5 7 5z"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M12 6.5v11"/><path d="M15 9.2c0-1.3-1.3-2-3-2s-3 .8-3 2 1.3 1.8 3 2.3 3 1 3 2.3-1.3 2-3 2-3-.7-3-2"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/>',person:'<circle cx="12" cy="7" r="3.5"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/>',sack:'<path d="M8 4h8l-2 4h-4z"/><path d="M10 8c-4 2-6 6-6 9 0 2 1.5 3 3 3h10c1.5 0 3-1 3-3 0-3-2-7-6-9"/>',tractor:'<circle cx="7" cy="17" r="3.5"/><circle cx="18" cy="18" r="2.5"/><path d="M4 13V7h6l2 6h7v3"/><path d="M10.5 17h5"/>',receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',basket:'<path d="M3 10h18l-2 10H5z"/><path d="M8 10l4-6 4 6"/>',cash:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',list:'<path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5v.01"/>',back:'<path d="M15 6l-6 6 6 6"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',again:'<path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',down:'<path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/>',print:'<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'};
+const IC={plus:'<path d="M12 5v14M5 12h14"/>',sprout:'<path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 14c0-3-2-5-7-5 0 4 2 5 7 5z"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M12 6.5v11"/><path d="M15 9.2c0-1.3-1.3-2-3-2s-3 .8-3 2 1.3 1.8 3 2.3 3 1 3 2.3-1.3 2-3 2-3-.7-3-2"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/>',person:'<circle cx="12" cy="7" r="3.5"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/>',sack:'<path d="M8 4h8l-2 4h-4z"/><path d="M10 8c-4 2-6 6-6 9 0 2 1.5 3 3 3h10c1.5 0 3-1 3-3 0-3-2-7-6-9"/>',tractor:'<circle cx="7" cy="17" r="3.5"/><circle cx="18" cy="18" r="2.5"/><path d="M4 13V7h6l2 6h7v3"/><path d="M10.5 17h5"/>',receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',basket:'<path d="M3 10h18l-2 10H5z"/><path d="M8 10l4-6 4 6"/>',cash:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',list:'<path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5v.01"/>',back:'<path d="M15 6l-6 6 6 6"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',again:'<path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',down:'<path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/>',print:'<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',drop:'<path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/>',chart:'<path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>'};
 const ic=(n,c='i')=>'<svg class="'+c+'" viewBox="0 0 24 24" aria-hidden="true">'+(IC[n]||'')+'</svg>';
 const TI={trabalho:'person',insumo:'sack',maquina:'tractor',outro:'receipt',colheita:'basket',venda:'cash'};
 const KIND={trabalho:'gasto',insumo:'gasto',maquina:'gasto',outro:'gasto',colheita:'colheita',venda:'venda'};
@@ -301,7 +388,7 @@ const PAL=['#6fbf4a','#2f9a4c','#a9cf3f','#1f7a56','#b0682c','#d9a400','#c2453a'
 /* as linhas do CUSTO DE PRODUÇÃO, sempre nesta ordem, em toda ficha */
 const CATS=[['mo','Mão de obra'],['fam','Diária própria (trabalho da família)'],['maq','Máquinas'],['adubo','Adubo'],['def','Defensivo'],['sem','Semente e muda'],['out','Outros gastos'],['tal','Parte dos gastos do talhão todo'],['desp','Despesas das vendas'],['fix','Parte das contas fixas']];
 const INSCAT={Adubo:'adubo',Defensivo:'def',Semente:'sem',Muda:'sem'};
-let S=null,FL=null,ED=null,TT=null,TU=null,MCB=null,lastH='',FILT='tudo',BUSCA='',LASTMS=[],DLNS=null,RF={cu:'',t:'',a:''};
+let S=null,FL=null,ED=null,TT=null,TU=null,MCB=null,lastH='',FILT='tudo',BUSCA='',LASTMS=[],DLNS=null,RF={cu:'',t:'',a:''},PF='mes',PR=null,CAL=null,P0='';
 
 /* ---------- contas ---------- */
 const valMO=m=>m.modo==='mensal'?(+m.valor||0)/((+m.diasMes)||22):(+m.valor||0);
@@ -320,12 +407,14 @@ const cli=id=>S.config.clientes.find(c=>c.id===id);
 const plant=id=>S.plantios.find(p=>p.id===id);
 const ativoDe=cid=>S.plantios.find(p=>p.cant===cid&&!p.fim);
 function pLabel(p){if(!p)return 'Canteiro removido';const fc=findCant(S.config,p.cant),cu=cult(p.cult);return (fc?fc.c.nome:'?')+' · '+(cu?cu.nome:'?')}
-function ondeLabel(l){if(l.ap)return pLabel(plant(l.ap));const t=S.config.talhoes.find(x=>x.id===l.at);return (t?t.nome:'Talhão')+' (talhão todo)'}
+function nomesCant(ids){const ns=ids.map(id=>{const p=plant(id),fc=p&&findCant(S.config,p.cant);return fc?fc.c.nome:'?'});if(ns.length>3)return ns.slice(0,3).join(', ')+' e mais '+(ns.length-3);return ns.length>1?ns.slice(0,-1).join(', ')+' e '+ns[ns.length-1]:ns[0]||''}
+function ondeLabel(l){if(l.ap)return pLabel(plant(l.ap));if(l.aps&&l.aps.length)return nomesCant(l.aps)+' (dividido entre '+l.aps.length+')';const t=S.config.talhoes.find(x=>x.id===l.at);return (t?t.nome:'Talhão')+' (talhão todo)'}
 
 function makeLanc(o,st){
   st=st||S;const cfg=st.config,q=+o.qtd||0;
   const l={id:uid('x'),tipo:o.tipo,data:o.data||today(),ap:o.ap||'',at:o.at||'',item:o.item||'',qtd:q,valor:0,nome:'',un:'',det:'',cat:'',rateio:[]};
-  if(!l.ap&&!l.at)return{ok:false,msg:'Falta escolher o canteiro.'};
+  const aps=(o.aps||[]).filter(Boolean);if(!l.ap&&!l.at&&aps.length===1)l.ap=aps[0];else if(!l.ap&&!l.at&&aps.length>1)l.aps=aps.slice();
+  if(!l.ap&&!l.at&&!l.aps)return{ok:false,msg:'Falta escolher o canteiro.'};
   const p=l.ap?st.plantios.find(x=>x.id===l.ap):null;
   if(o.tipo==='colheita'||o.tipo==='venda'){
     if(!p)return{ok:false,msg:'Falta escolher o canteiro.'};
@@ -345,6 +434,9 @@ function makeLanc(o,st){
   if(o.tipo!=='outro'&&q<=0)return{ok:false,msg:'Falta a quantidade.'};
   if(!(l.valor>0))return{ok:false,msg:'O valor ficou zerado. Confira a quantidade e o preço nos Cadastros.'};
   if(p){l.rateio=[[p.id,l.valor]];return{ok:true,l}}
+  if(l.aps){const ps=l.aps.map(id=>st.plantios.find(x=>x.id===id)).filter(Boolean);if(ps.length<2)return{ok:false,msg:'Falta escolher o canteiro.'};
+    let w=ps.map(x=>{const fc=findCant(cfg,x.cant);return cfg.rateio==='igual'?1:(fc?+fc.c.area||0:0)});let tw=w.reduce((a,b)=>a+b,0);if(!tw){w=ps.map(()=>1);tw=ps.length}
+    l.rateio=ps.map((x,i)=>[x.id,l.valor*w[i]/tw]);return{ok:true,l}}
   const t=cfg.talhoes.find(x=>x.id===l.at);if(!t)return{ok:false,msg:'Talhão não encontrado.'};
   const ps=st.plantios.filter(x=>ativo(x,l.data)&&t.canteiros.some(c=>c.id===x.cant));
   if(!ps.length)return{ok:false,msg:'Nessa data não havia nada plantado nesse talhão.'};
@@ -419,7 +511,7 @@ const aRecTxt=l=>{const d=diasDe(l);return d===0?'a receber (vendeu hoje)':'a re
 function lancRow(l,o){o=o||{};let v=l.valor;
   if(o.pid&&COST[l.tipo]){const r=l.rateio.find(x=>x[0]===o.pid);v=r?r[1]:0}
   const k=KIND[l.tipo],val=l.tipo==='colheita'?'':(l.tipo==='venda'?'+ ':'− ')+brl(v);
-  let sub=dl(l.data)+(o.pid?(l.at?' · sua parte de um gasto do talhão todo':''):' · '+ondeLabel(l));
+  let sub=dl(l.data)+(o.pid?(l.at?' · sua parte de um gasto do talhão todo':l.aps?' · sua parte de um gasto dividido entre '+l.aps.length+' canteiros':''):' · '+ondeLabel(l));
   if(l.tipo==='venda'){if(l.desp)sub+=' · despesa '+brl(l.desp);if(l.recebido===false)sub+=' · '+aRecTxt(l)}
   if(o.del&&!podeMexer(l))sub+=' · ficha fechada';
   const btn=(o.rec&&l.tipo==='venda'&&l.recebido===false?'<button class="btn sm" data-act="receber" data-id="'+l.id+'">'+ic('check')+'Recebi</button>':'')+(o.del&&podeMexer(l)?'<button class="btn sm" data-act="corrigir" data-id="'+l.id+'">'+ic('edit')+'Corrigir</button><button class="btn sm" data-act="apagar" data-id="'+l.id+'">'+ic('trash')+'Apagar</button>':'');
@@ -446,7 +538,11 @@ const SEC=(n,cls,tit,body)=>'<section class="fsec '+cls+'"><h3><span class="n">'
 const stTag=p=>p.fim?'<span class="tag neu">'+ic('lock')+' Fechada em '+fdy(p.fim)+'</span>':'<span class="tag pos">Em andamento</span>';
 /* A FICHA: o mesmo desenho em andamento ou fechada */
 function ficha(p,m){m=m||calcP(p);const cu=cult(p.cult)||{un:'unidade',nome:'?'},u=cu.un,fim=!!p.fim;
-  let s1=CATS.map(([k,t])=>ln(t,brl(m.c[k]),m.c[k]>0.005?'':'z')).join('')+ln('CUSTO DE PRODUÇÃO',brl(m.custo),'gs tot');
+  const fxM=S.config.fixos.reduce((a,f)=>a+fixMes(f),0),un=S.config.unidade||'m²',aT=areaTot(S.config);
+  const fxTxt=m.c.fix>0.005?'<small>Contas de '+brl(fxM)+' por mês ÷ 30 dias × '+nf(m.dias,0)+' '+(m.dias===1?'dia':'dias')+' plantado × '+nf(m.area)+' de '+nf(aT)+' '+esc(un)+' do sítio</small>':'';
+  const lancou=m.ls.some(l=>COST[l.tipo]);
+  let s1=CATS.map(([k,t])=>ln(t+(k==='fix'?fxTxt:''),brl(m.c[k]),m.c[k]>0.005?'':'z')).join('')+ln('CUSTO DE PRODUÇÃO',brl(m.custo),'gs tot')+
+    (lancou?'':'<p class="hint">Ainda não tem nenhum gasto lançado neste canteiro. Os preços dos Cadastros não entram sozinhos: o gasto só aparece aqui quando você toca em <b>Lançar GASTO</b>.</p>');
   let s2=ln('Colheu',m.col?nf(m.col)+' '+esc(pl(m.col,u)):'nada ainda',m.col?'':'z')+
     ln('Perdeu',m.perda?nf(m.perda)+' '+esc(pl(m.perda,u))+' <span class="q">('+nf(m.perdaPct,0)+'%)</span>':'nada',m.perda?'neg':'z')+
     ln('Produtividade',rende(m.col,m.area,u)||'—',m.col?'':'z')+
@@ -547,12 +643,35 @@ function pgFicha(id){const p=plant(id);if(!p){location.replace('#canteiros');ret
   const fc=findCant(S.config,p.cant),cu=cult(p.cult)||{nome:'?'},m=calcP(p),fim=!!p.fim;
   let o=(fim?back('#resultados','Resultados'):back('#canteiros','Canteiros'))+'<h1>'+esc(fc?fc.c.nome:'?')+' · '+esc(cu.nome)+'</h1><p class="pur">'+esc(fc?fc.t.nome:'')+' · '+nf(m.area)+' '+esc(S.config.unidade)+' · plantou em '+fdy(p.inicio)+' · '+m.dias+' '+pl(m.dias,'dia')+(fim?'':' até hoje')+'</p><p>'+stTag(p)+'</p>';
   o+='<div class="split"><div>'+ficha(p,m)+
-    (fim?'':'<div class="bottom-act"><button class="btn pri wide xl" data-act="encerrar" data-id="'+p.id+'">'+ic('lock')+'Fechar o canteiro</button><p class="hint">Feche quando a colheita deste canteiro acabar. Aí o lucro real fica pronto e vai para Resultados.</p></div>')+'</div><div>'+
+    (fim?'':'<div class="bottom-act"><button class="btn pri wide xl" data-act="encerrar" data-id="'+p.id+'">'+ic('lock')+'Fechar o canteiro</button><p class="hint">Feche quando a colheita deste canteiro acabar. Aí o lucro real fica pronto e vai para Resultados.</p><a class="btn wide" href="#plantio-'+p.id+'">'+ic('edit')+'Errei no plantio: corrigir</a></div>')+'</div><div>'+
     (fim?'':'<h2>Lançar neste canteiro</h2><div class="bigs sm">'+BIG('gasto',p.id,1)+BIG('colheita',p.id,1)+BIG('venda',p.id,1)+'</div>')+
     '<h2>Lançamentos desta ficha</h2>'+(m.ls.length?'<div class="list">'+m.ls.map(l=>lancRow(l,{pid:p.id,del:!fim,rec:1})).join('')+'</div>':'<p class="hint">Nada lançado ainda.</p>')+
     (fim?'<p class="hint" style="margin-top:8px">Ficha fechada: para corrigir ou apagar um lançamento, reabra a ficha.</p>':'')+anteriores(p.cant,p.id)+
     (fim&&!ativoDe(p.cant)?'<div class="bottom-act"><button class="btn wide" data-act="reabrir" data-id="'+p.id+'">Fechei por engano: reabrir esta ficha</button></div>':'')+'</div></div>';
   return o}
+/* corrigir o plantio (ficha aberta): cultura, data, canteiro ou apagar */
+const cLabel=cid=>{const fc=findCant(S.config,cid);return fc?fc.c.nome+' · '+fc.t.nome:'?'};
+const lancsDe=p=>S.lanc.filter(l=>l.ap===p.id||(l.rateio||[]).some(x=>x[0]===p.id));
+const divTal=p=>S.lanc.filter(l=>(l.at||l.aps)&&(l.rateio||[]).some(x=>x[0]===p.id));
+const OPTA=(act,attrs,title,sub,lead)=>'<button class="opt" data-act="'+act+'"'+attrs+'>'+(lead||'')+'<span class="ot"><b>'+esc(title)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="chev" aria-hidden="true">›</span></button>';
+const bloqTal=(p,oque)=>{const d=divTal(p);return '<div class="aviso"><p>Esta ficha tem gasto dividido com outros canteiros ou com o talhão todo (<b>'+d.map(l=>esc(l.nome)).join(', ')+'</b>). Para '+oque+', primeiro apague esse gasto em <a href="#lancamentos">Tudo o que foi lançado</a>. Depois de corrigir, lance o gasto de novo.</p></div>'};
+function pgPlantio(arg){const [id,st]=arg.split('~'),p=plant(id);if(!p){location.replace('#canteiros');return null}
+  if(p.fim){location.replace('#ficha-'+id);return null}
+  const cu=cult(p.cult)||{nome:'?',cor:'#999'},hd=back(st?'#plantio-'+id:'#ficha-'+id,st?'Voltar':'Ficha'),sub='<p class="pur">'+esc(cu.nome)+' · '+esc(cLabel(p.cant))+' · plantou em '+fdy(p.inicio)+'</p>';
+  if(st==='cult'){const outras=S.config.culturas.filter(c=>c.id!==p.cult);
+    return hd+'<h1>O que você plantou de verdade?</h1>'+sub+(outras.length?'<div class="opts two">'+outras.map(c=>OPTA('pcult',' data-id="'+id+'" data-c="'+esc(c.id)+'"',c.nome,'vende por '+c.un,'<span class="sw" style="background:'+esc(c.cor)+'"></span>')).join('')+'</div>':'<div class="card"><p class="lg">Só tem esta cultura cadastrada.</p><div class="bottom-act"><a class="btn pri wide" href="#editar-culturas-novo">Cadastrar outra cultura</a></div></div>')+
+      (lancsDe(p).some(l=>l.tipo==='colheita'||l.tipo==='venda')?'<p class="hint mt">A colheita e as vendas já lançadas continuam com a mesma quantidade e o mesmo preço; só muda o nome da cultura.</p>':'')}
+  if(st==='data'){const t=today(),on=addD(t,-1);
+    return hd+'<h1>Quando você plantou?</h1>'+sub+'<div class="f"><div class="seg"><button class="chip" data-act="pdq" data-v="'+t+'">Hoje</button><button class="chip" data-act="pdq" data-v="'+on+'">Ontem</button></div><input class="mt" type="date" id="pdata" value="'+p.inicio+'" max="'+t+'"></div><p class="err" id="err"></p><div class="bottom-act"><button class="btn pri wide xl" data-act="pdata" data-id="'+id+'">'+ic('check')+'Salvar a data</button></div>'}
+  if(st==='cant'){if(divTal(p).length)return hd+'<h1>Em qual canteiro você plantou?</h1>'+sub+bloqTal(p,'mudar de canteiro');
+    const vz=S.config.talhoes.flatMap(t=>t.canteiros.filter(c=>!ativoDe(c.id)).map(c=>[c.id,c.nome,t.nome]));
+    return hd+'<h1>Em qual canteiro você plantou?</h1>'+sub+(vz.length?'<p class="hint">Só aparecem os canteiros vazios. Os gastos, a colheita e as vendas desta ficha vão junto.</p><div class="opts two">'+vz.map(([cid,n,tn])=>OPTA('pcant',' data-id="'+id+'" data-c="'+esc(cid)+'"',n,tn)).join('')+'</div>':'<div class="card"><p class="lg">Não tem nenhum canteiro vazio agora.</p></div>')}
+  const nl=lancsDe(p).length;
+  return hd+'<h1>O que está errado neste plantio?</h1>'+sub+'<div class="opts">'+
+    '<a class="opt" href="#plantio-'+id+'~cult"><span class="sw" style="background:'+esc(cu.cor)+'"></span><span class="ot"><b>Errei a cultura</b><small>Está como '+esc(cu.nome)+'</small></span><span class="chev">›</span></a>'+
+    '<a class="opt" href="#plantio-'+id+'~data"><span class="oi t-colheita">'+ic('sprout')+'</span><span class="ot"><b>Errei a data do plantio</b><small>Está '+fdy(p.inicio)+'</small></span><span class="chev">›</span></a>'+
+    '<a class="opt" href="#plantio-'+id+'~cant"><span class="oi t-venda">'+ic('map')+'</span><span class="ot"><b>Plantei no canteiro errado</b><small>Está no '+esc(cLabel(p.cant))+'</small></span><span class="chev">›</span></a>'+
+    OPTA('papagar',' data-id="'+id+'"','Não plantei nada aqui','Apagar esta ficha'+(nl?' e os '+nl+' '+pl(nl,'lançamento')+' dela':''),'<span class="oi t-gasto">'+ic('trash')+'</span>')+'</div>'}
 
 /* ---------- 3. RESULTADOS ---------- */
 /* planilha para o Excel: separador ; e vírgula nos números, como o Excel em português espera */
@@ -603,16 +722,123 @@ function pgResultados(){const c=S.config,all=S.plantios.filter(p=>p.fim),talDe=p
       return '<div class="card cc" style="--cc:'+esc(cu.cor)+'"><b class="lg">'+esc(cu.nome)+'</b> <span class="hint">(por '+esc(cu.un)+')</span>'+ls.map(([n,v,q],i)=>'<div class="hb"><span>'+esc(n)+(i===0&&ls.length>1?' <span class="tag pos">paga mais</span>':'')+'<br><small class="hint">comprou '+nf(q)+' '+esc(pl(q,cu.un))+'</small></span><b>'+brl(v)+'</b></div>').join('')+'</div>'}).join('')+'</div>';
   return o+receber+andamento+'</div></div>'}
 
+/* ---------- PAINEL: os números principais, de um jeito fácil de ver ---------- */
+const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const CV='#2A5C9E',CG='#A3411B';
+const MESL=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const km=v=>{v=Math.abs(+v||0);return v>=1000?nf(v/1000,1)+' mil':nf(v,0)};
+const niceMax=v=>{if(v<=0)return 100;const e=Math.pow(10,Math.floor(Math.log10(v)));for(const k of [1,1.5,2,2.5,3,4,5,6,8,10])if(k*e>=v)return k*e;return 10*e};
+/* contas fixas só contam a partir do 1º lançamento/plantio (antes disso o sítio não estava no app) */
+function fixEntre(a,b){if(P0&&a<P0)a=P0;const d=diff(a,b)+1;if(d<=0)return 0;return S.config.fixos.reduce((s,f)=>s+fixMes(f)/30*d,0)}
+function somaEntre(a,b){let v=0,g=0,gl=0,dp=0;const cat={};
+  for(const l of S.lanc){if(l.data<a||l.data>b)continue;
+    if(COST[l.tipo]){gl+=l.valor;const k=l.cat||'out';cat[k]=(cat[k]||0)+l.valor}
+    else if(l.tipo==='venda'){v+=l.valor;if(l.desp){dp+=+l.desp;cat.desp=(cat.desp||0)+(+l.desp)}}}
+  const fx=fixEntre(a,b);if(fx)cat.fix=fx;g=gl+dp+fx;return{v,g,gl,dp,fx,cat}}
+function periodo(){const hj=today(),y=hj.slice(0,4),m=hj.slice(0,7);
+  const datas=S.lanc.map(l=>l.data).concat(S.plantios.map(p=>p.inicio)).sort();
+  P0=datas[0]&&datas[0]<hj?datas[0]:hj;
+  if(PF==='per'&&PR)return{a:PR.a,b:PR.b,nome:PR.a===PR.b?'No dia '+fdy(PR.a):'De '+fdy(PR.a)+' a '+fdy(PR.b)};
+  if(PF==='ano')return{a:y+'-01-01',b:hj,nome:'Este ano ('+y+')'};
+  if(PF==='tudo')return{a:P0,b:hj,nome:'Desde o começo'};
+  return{a:m+'-01',b:hj,nome:'Este mês ('+MESL[+m.slice(5)-1]+')'}}
+/* meses que aparecem no gráfico de colunas */
+function mesesDe(P){const fimM=P.b.slice(0,7);let ini=PF==='mes'?(()=>{const d=pd(fimM+'-01');d.setMonth(d.getMonth()-5);return ymd(d).slice(0,7)})():P.a.slice(0,7);
+  if(P0.slice(0,7)>ini)ini=P0.slice(0,7);
+  const out=[];const d=pd(ini+'-01');
+  while(ymd(d).slice(0,7)<=fimM){const a0=ymd(d),e=ymd(new Date(d.getFullYear(),d.getMonth()+1,0));
+    const a=PF==='mes'||a0>=P.a?a0:P.a,b=e<P.b?e:P.b;out.push({n:MES[d.getMonth()],ano:d.getFullYear(),a,b});d.setMonth(d.getMonth()+1)}
+  const r=out.slice(-12);const multi=new Set(r.map(x=>x.ano)).size>1;r.forEach(x=>{x.l=x.n+(multi?' '+String(x.ano).slice(2):'')});return r}
+const CATIC={mo:'person',fam:'person',maq:'tractor',adubo:'sack',def:'drop',sem:'sprout',out:'receipt',tal:'map',desp:'cash',fix:'home'};
+function pgPainel(){
+  const hj=today(),P=periodo();
+  let o='<h1>Painel geral</h1><p class="pur">Quanto vendeu, quanto gastou e o que sobrou, num lugar só.</p>';
+  o+='<div class="seg">'+[['mes','Este mês'],['ano','Este ano'],['tudo','Tudo']].map(([v,l])=>'<button class="chip'+(PF===v?' on':'')+'" data-act="pf" data-v="'+v+'">'+l+'</button>').join('')+
+    '<button class="chip'+(PF==='per'?' on':'')+'" data-act="pfcal">'+ic('cal')+(PF==='per'&&PR?(PR.a===PR.b?fd(PR.a):fd(PR.a)+' a '+fd(PR.b)):'Personalizado')+'</button></div>';
+  if(!S.lanc.length&&!S.plantios.length)return o+'<div class="card mt"><p class="lg">Ainda não tem nada lançado.</p><p>Quando você lançar gastos e vendas, os números aparecem aqui.</p><div class="bottom-act"><a class="btn pri wide" href="#lancar">Ir para Lançar</a></div></div>';
+  const T=somaEntre(P.a,P.b),sob=T.v-T.g;
+  const ar=S.lanc.filter(l=>l.tipo==='venda'&&l.recebido===false),arT=ar.reduce((s,l)=>s+l.valor,0),arC=new Set(ar.map(l=>l.cli)).size;
+  const nv=S.lanc.filter(l=>l.tipo==='venda'&&l.data>=P.a&&l.data<=P.b).length;
+  o+='<h2>'+esc(P.nome)+'</h2><div class="pfig">'+
+    '<div class="pf" title="Soma das vendas lançadas no período"><small><i class="pic t-venda">'+ic('cash')+'</i>Vendeu</small><b>'+brl(T.v)+'</b><span>'+nv+' '+pl(nv,'venda')+'</span></div>'+
+    '<div class="pf" title="Gastos lançados + despesas das vendas + contas fixas do período"><small><i class="pic t-gasto">'+ic('sack')+'</i>Gastou</small><b>'+brl(T.g)+'</b><span>'+(T.fx?'com '+brl(T.fx)+' de contas fixas':'gastos lançados')+'</span></div>'+
+    '<div class="pf '+(sob>=0?'pos':'neg')+'"><small><i class="pic '+(sob>=0?'pk':'pn')+'">'+ic('coin')+'</i>'+(sob>=0?'Sobrou':'Faltou')+'</small><b>'+brl(Math.abs(sob))+'</b><span>'+(sob>=0?'vendeu mais do que gastou':'gastou mais do que vendeu')+'</span></div>'+
+    '<a class="pf" href="#resultados" style="text-decoration:none;color:inherit"><small><i class="pic ar">'+ic('bell')+'</i>A receber</small><b>'+brl(arT)+'</b><span>'+(arC?arC+' '+pl(arC,'cliente')+(arC>1?' ainda vão pagar ›':' ainda vai pagar ›'):'ninguém devendo')+'</span></a></div>';
+  /* para onde foi o dinheiro: uma barra só */
+  let mny='';
+  if(T.v>0&&T.v>=T.g){const pg=Math.round(T.g/T.v*100);
+    mny='<p class="frase">De cada <b>R$ 100</b> que você vendeu, <b>R$ '+pg+'</b> foram para os gastos e <b class="pos">R$ '+(100-pg)+' sobraram</b>.</p>'+
+      '<div class="mny" role="img" aria-label="Gastos '+pg+'%, sobrou '+(100-pg)+'%">'+(T.g>0?'<i style="flex:'+T.g+';background:'+CG+'" title="Gastos: '+brl(T.g)+'"></i>':'')+(sob>0?'<i style="flex:'+sob+';background:var(--green)" title="Sobrou: '+brl(sob)+'"></i>':'')+'</div>'+
+      '<div class="mnyk"><span><i style="background:'+CG+'"></i>Gastos '+brl(T.g)+'</span><span><i style="background:var(--green)"></i>Sobrou '+brl(sob)+'</span></div>'}
+  else if(T.g>0){const pv=Math.round(T.v/T.g*100);
+    mny='<p class="frase">'+(T.v>0?'Os gastos passaram das vendas. As vendas pagaram <b>R$ '+pv+'</b> de cada <b>R$ 100</b> gastos e <b class="neg">faltaram R$ '+(100-pv)+'</b>.':'Ainda não teve venda neste período. Por enquanto <b class="neg">faltam '+brl(T.g)+'</b> para pagar os gastos.')+'</p>'+
+      '<div class="mny" role="img" aria-label="Vendas pagaram '+pv+'%, faltou '+(100-pv)+'%">'+(T.v>0?'<i style="flex:'+T.v+';background:'+CV+'" title="Pago pelas vendas: '+brl(T.v)+'"></i>':'')+'<i style="flex:'+(T.g-T.v)+';background:var(--red)" title="Faltou: '+brl(T.g-T.v)+'"></i></div>'+
+      '<div class="mnyk">'+(T.v>0?'<span><i style="background:'+CV+'"></i>Pago pelas vendas '+brl(T.v)+'</span>':'')+'<span><i style="background:var(--red)"></i>Faltou '+brl(T.g-T.v)+'</span></div>'}
+  if(mny)o+='<h2>Para onde foi o dinheiro</h2><div class="card">'+mny+'</div>';
+  o+='<p class="hint">O painel soma tudo o que foi lançado no período. O lucro real de cada canteiro fica em <a href="#resultados">Lucro e resultados</a>.</p>';
+  /* colunas mês a mês */
+  const ms=mesesDe(P).map(x=>Object.assign(x,somaEntre(x.a,x.b)));
+  const top=niceMax(Math.max(0,...ms.map(x=>Math.max(x.v,x.g))));
+  const bom=ms.filter(x=>x.v-x.g>0).sort((a,b)=>(b.v-b.g)-(a.v-a.g))[0];
+  o+='<div class="split"><div><h2>Vendeu e gastou, mês a mês</h2><div class="card">'+
+    (ms.length>1&&bom?'<p class="frase" style="margin-bottom:10px">O melhor mês foi <b>'+esc(MESL[MES.indexOf(bom.n)]+(ms.some(x=>x.ano!==bom.ano)?' de '+bom.ano:''))+'</b>: <b class="pos">sobrou '+brl(bom.v-bom.g)+'</b>.</p>':'')+
+    '<div class="legend"><span><i style="background:'+CV+'"></i>Vendeu</span><span><i style="background:'+CG+'"></i>Gastou</span></div>'+
+    '<div class="cchart"><div class="yax" aria-hidden="true"><span>'+km(top)+'</span><span>'+km(top/2)+'</span><span>0</span></div><div class="cols" style="--n:'+ms.length+'">'+
+    ms.map(x=>{const r=x.v-x.g;return '<div class="col" title="'+esc(MESL[MES.indexOf(x.n)]+' de '+x.ano+' · vendeu '+brl(x.v)+' · gastou '+brl(x.g)+' · '+(r>=0?'sobrou ':'faltou ')+brl(Math.abs(r)))+'"><div class="bars"><i style="height:'+(x.v/top*100).toFixed(1)+'%;background:'+CV+'"></i><i style="height:'+(x.g/top*100).toFixed(1)+'%;background:'+CG+'"></i></div><b>'+esc(x.l)+'</b>'+
+      (!x.v&&!x.g?'<small class="neu">nada</small>':'<small class="'+(r>=0?'pos':'neg')+'">'+(r>=0?'sobrou':'faltou')+'<br>'+km(r)+'</small>')+'</div>'}).join('')+
+    '</div></div></div></div>';
+  /* onde mais gastou */
+  const nm=Object.fromEntries(CATS);const cs=Object.entries(T.cat).filter(([k,v])=>v>0).sort((a,b)=>b[1]-a[1]),cmx=cs.length?cs[0][1]:1;
+  const cnome=k=>k==='fix'?'Contas fixas':k==='fam'?'Diária própria':k==='tal'?'Gastos do talhão todo':nm[k]||'Outros';
+  o+='<div><h2>Onde mais gastou</h2><div class="card">'+(cs.length?'<p class="frase" style="margin-bottom:6px">O que mais pesou foi <b>'+esc(cnome(cs[0][0]))+'</b>: '+nf(T.g?cs[0][1]/T.g*100:0,0)+'% dos gastos.</p>'+
+    cs.map(([k,v])=>'<div class="top3" title="'+esc(cnome(k)+': '+brl(v))+'"><span class="ri t-gasto">'+ic(CATIC[k]||'receipt')+'</span><span class="nm">'+esc(cnome(k))+'<small>'+nf(T.g?v/T.g*100:0,0)+'% dos gastos</small></span><b>'+brl(v)+'</b><span class="tr"><i style="width:'+(v/cmx*100).toFixed(1)+'%;background:'+CG+'"></i></span></div>').join(''):'<p>Nenhum gasto no período.</p>')+'</div></div></div>';
+  /* qual cultura deu mais lucro (fichas fechadas no período) */
+  const fe=S.plantios.filter(p=>p.fim&&p.fim>=P.a&&p.fim<=P.b),gc={};
+  for(const p of fe){const x=gc[p.cult]||(gc[p.cult]={cu:cult(p.cult),n:0,l:0});x.n++;x.l+=calcP(p).lucro}
+  const rs=Object.values(gc).filter(x=>x.cu).sort((a,b)=>b.l-a.l),lmx=Math.max(1,...rs.map(x=>Math.abs(x.l))),neg=rs.some(x=>x.l<0)&&rs.some(x=>x.l>0);
+  const dvb=l=>{const w=Math.abs(l)/lmx*(neg?50:100);return '<span class="dv'+(neg?' mid':'')+'"><i style="'+(neg?(l<0?'right:50%':'left:50%'):'left:0')+';width:'+w.toFixed(1)+'%;background:'+(l<0?'var(--red)':'var(--green)')+';border-radius:6px"></i></span>'};
+  o+='<div class="split"><div><h2>Qual cultura deu mais lucro</h2><div class="card">'+(rs.length?
+    '<p class="frase" style="margin-bottom:6px">'+(rs[0].l>0?'<b>'+esc(rs[0].cu.nome)+'</b> foi a que mais deu lucro.':'Nenhuma cultura deu lucro '+(PF==='tudo'?'até agora':'neste período')+'.')+'</p><p class="hint" style="margin-bottom:4px">Só canteiros que já fecharam'+(PF==='tudo'?'':' neste período')+'.</p>'+
+    rs.map((x,i)=>'<div class="top3" title="'+esc(x.cu.nome+': '+(x.l<0?'prejuízo ':'lucro ')+brl(Math.abs(x.l)))+'"><span class="sw2" style="background:'+esc(x.cu.cor||'#999')+'">'+esc((x.cu.nome||'?')[0].toUpperCase())+'</span><span class="nm">'+esc(x.cu.nome)+(i===0&&x.l>0&&rs.length>1?' <span class="tag pos">a melhor</span>':'')+'<small>'+x.n+' '+pl(x.n,'ficha')+'</small></span><b class="'+(x.l<0?'neg':'pos')+'">'+(x.l<0?'Prejuízo ':'Lucro ')+brl(Math.abs(x.l))+'</b>'+dvb(x.l)+'</div>').join('')
+    :'<p>Nenhum canteiro fechou '+(PF==='tudo'?'ainda':'neste período')+'.</p><p class="hint">O lucro de cada cultura aparece quando você fecha o canteiro.</p>')+'</div></div>';
+  /* agora na roça: mapinha */
+  const ab=S.plantios.filter(p=>!p.fim),nc=nCant(S.config),pr=ab.filter(p=>{const cu=cult(p.cult);return cu&&diff(p.inicio,hj)>=(+cu.ciclo||0)}).length;
+  const mapa=S.config.talhoes.filter(t=>t.canteiros.length).map(t=>'<div class="tal2"><small>'+esc(t.nome)+'</small><div class="mini">'+t.canteiros.map(cc=>{const p=ativoDe(cc.id);
+      if(!p)return '<a class="vz" href="#canteiro-'+cc.id+'" title="'+esc(cc.nome+': vazio')+'">·</a>';
+      const cu=cult(p.cult)||{nome:'?',cor:'#999',ciclo:0},pc=diff(p.inicio,hj)>=(+cu.ciclo||0);
+      return '<a class="'+(pc?'pc':'')+'" style="background:'+esc(cu.cor)+'" href="#ficha-'+p.id+'" title="'+esc(cc.nome+': '+cu.nome+(pc?' · pronto para colher':''))+'">'+esc(cu.nome[0].toUpperCase())+'</a>'}).join('')+'</div></div>').join('');
+  o+='<div><h2>Agora na roça</h2><div class="card roca"><div class="agora"><a href="#canteiros"><b>'+ab.length+'</b><span>'+pl(ab.length,'plantado')+'</span></a><a href="#canteiros"><b>'+Math.max(0,nc-ab.length)+'</b><span>'+pl(Math.max(0,nc-ab.length),'vazio')+'</span></a><a href="#lancar"><b>'+pr+'</b><span>pronto para colher</span></a></div>'+
+    mapa+'<div class="mnyk" style="margin-top:12px;font-size:.82rem;color:var(--mut)"><span><i style="background:var(--green)"></i>plantado (letra da cultura)</span><span><i style="border:2px dashed var(--line)"></i>vazio</span><span><i style="background:var(--card);box-shadow:0 0 0 3px var(--sun)"></i>pronto para colher</span></div></div></div></div>';
+  return o}
+/* calendário do período personalizado: um calendário só, toca o início e depois o fim */
+function calHTML(){const c=CAL,hj=today(),d0=pd(c.m+'-01'),y=d0.getFullYear(),mo=d0.getMonth(),nd=new Date(y,mo+1,0).getDate();
+  const tem=new Set(S.lanc.map(l=>l.data));let g='';
+  for(let i=0;i<d0.getDay();i++)g+='<span></span>';
+  for(let d=1;d<=nd;d++){const s=ymd(new Date(y,mo,d)),cl=[];
+    if(s===hj)cl.push('hj');if(c.a&&s===c.a){cl.push('ini');if(c.b&&c.b!==c.a)cl.push('temfim')}if(c.b&&s===c.b)cl.push('fim');if(c.a&&c.b&&s>c.a&&s<c.b)cl.push('in');
+    g+='<button class="cd '+cl.join(' ')+'" data-act="calday" data-d="'+s+'"'+(s>hj?' disabled':'')+' aria-label="'+fdy(s)+(tem.has(s)?', tem lançamento':'')+'"'+(cl.includes('ini')||cl.includes('fim')?' aria-pressed="true"':'')+'>'+d+(tem.has(s)?'<i></i>':'')+'</button>'}
+  const prox=ymd(new Date(y,mo+1,1)).slice(0,7)>hj.slice(0,7);
+  const okTx=!c.a?'Ver esse período':(!c.b||c.b===c.a)?'Ver só o dia '+fd(c.a):'Ver de '+fd(c.a)+' a '+fd(c.b);
+  return '<h2>Escolha o período</h2><p class="hint">Toque no <b>primeiro dia</b> e depois no <b>último dia</b>.</p>'+
+    '<div class="calsel"><div class="'+(c.a?'':'vz')+'"><small>Início</small><b>'+(c.a?fdy(c.a):'toque um dia')+'</b></div><div class="'+(c.b?'':'vz')+'"><small>Fim</small><b>'+(c.b?fdy(c.b):(c.a?'toque o último dia':'—'))+'</b></div></div>'+
+    '<div class="calq"><button data-act="calq" data-v="7">Últimos 7 dias</button><button data-act="calq" data-v="30">Últimos 30 dias</button><button data-act="calq" data-v="mp">Mês passado</button></div>'+
+    '<div class="calnav"><button data-act="calmes" data-d="-1" aria-label="Mês anterior">‹</button><b>'+cap(MESL[mo])+' de '+y+'</b><button data-act="calmes" data-d="1" aria-label="Próximo mês"'+(prox?' disabled':'')+'>›</button></div>'+
+    '<div class="cal"><span class="wd">D</span><span class="wd">S</span><span class="wd">T</span><span class="wd">Q</span><span class="wd">Q</span><span class="wd">S</span><span class="wd">S</span>'+g+'</div>'+
+    '<p class="hint"><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mut);vertical-align:2px;margin-right:6px"></span>dia com lançamento</p>'+
+    '<p class="err" id="err" role="alert"></p>'+
+    '<div class="bottom-act"><button class="btn pri wide" data-act="calok">'+okTx+'</button><button class="btn wide" data-act="fechar">Voltar</button></div>'}
+function calShow(){const m=$('#modal');m.querySelector('.mbox').innerHTML=calHTML();m.hidden=false}
+
 /* ---------- 4. CADASTROS ---------- */
 const cnt=(n,m,f)=>n?n+' '+(n===1?m:f):'Nada cadastrado ainda';
 const SECS=[['sitio','Talhões e canteiros','map',c=>{const n=nCant(c);return c.talhoes.length+' '+pl(c.talhoes.length,'talhão').replace('talhãos','talhões')+' · '+n+' '+(n===1?'canteiro ou lote':'canteiros ou lotes')}],
   ['maoObra','Mão de obra','person',c=>cnt(c.maoObra.length,'cadastrada','cadastradas')],
   ['maquinas','Máquinas','tractor',c=>cnt(c.maquinas.length,'cadastrada','cadastradas')],
   ['insumos','Insumos','sack',c=>'Adubo, defensivo, semente, muda · '+cnt(c.insumos.length,'cadastrado','cadastrados')],
-  ['culturas','Culturas','sprout',c=>cnt(c.culturas.length,'cadastrada','cadastradas')],
+  ['culturas','O que você planta','sprout',c=>'Alface, cebolinha, feijão… · '+cnt(c.culturas.length,'cadastrada','cadastradas')],
   ['clientes','Clientes e preços','cash',c=>cnt(c.clientes.length,'cadastrado','cadastrados')],
   ['fixos','Contas fixas','receipt',c=>'Luz, arrendamento, contador… · '+cnt(c.fixos.length,'cadastrada','cadastradas')]];
-const TNEW={maoObra:'Nova mão de obra',maquinas:'Nova máquina',insumos:'Novo insumo',culturas:'Nova cultura',clientes:'Novo cliente',fixos:'Nova conta fixa'};
+const TNEW={maoObra:'Nova mão de obra',maquinas:'Nova máquina',insumos:'Novo insumo',culturas:'Nova planta',clientes:'Novo cliente',fixos:'Nova conta fixa'};
 function pgCadastros(){const c=S.config,fl=faltam(),gi=fl.length?SECS.findIndex(s=>s[0]===fl[0][0])+1:1;
   return '<h1>Cadastros</h1><p class="pur">O banco de preços do sítio. Preencha uma vez: o app usa esses valores para fazer as contas de cada canteiro. Volte aqui só quando um preço mudar.</p><div class="opts">'+
   SECS.map(([k,t,i,f],n)=>{const ok=secOk(k);return '<a class="opt" href="#cadastros-'+k+'"><span class="num'+(ok?' on':'')+'">'+(ok?ic('check'):(n+1))+'</span><span class="ot"><b>'+t+'</b><small>'+esc(f(c))+'</small></span><span class="chev">›</span></a>'}).join('')+'</div><p class="hint" style="margin-top:8px">O sinal verde mostra o que já está preenchido.</p>'+
@@ -652,7 +878,7 @@ const GW={sitio:'O desenho do sítio: cada talhão (como uma quadra da cidade) e
   maoObra:'Quem trabalha e quanto custa: por dia, por hora ou salário do mês. Se quiser contar o seu próprio trabalho (ou da família), cadastre também como “diária própria”.',
   maquinas:'Quanto custa cada hora de máquina. Própria ou alugada. Na própria, dá para somar o desgaste. Se não usa máquina, é só pular.',
   insumos:'Adubo, defensivo, semente e muda: como mede e quanto paga. Na hora de lançar, você só diz quanto usou.',
-  culturas:'O que você planta, como vende (pé, maço, caixa, saca…) e quantos dias leva até colher.',
+  culturas:'Cada coisa que você planta, como vende (pé, maço, caixa, saca…) e quantos dias leva até colher.',
   clientes:'Para quem você vende (restaurante, cliente direto, programas como PNAE e PAA, atravessador) e quanto cada um costuma pagar.',
   fixos:'Contas que não são de um canteiro só, como luz e arrendamento. Cada canteiro recebe uma parte, pelo tamanho e pelo tempo que ficou plantado. Se não tem, é só pular.'};
 const GX={sitio:'<ul><li>Talhão <b>Horta</b>, com 8 canteiros de 60 m² cada.</li><li>Talhão <b>Roça de feijão</b>, com 4 lotes de 2.500 m² cada.</li></ul><p class="hint mt">Canteiros de tamanhos diferentes? Abra “Mudar o nome ou o tamanho de um por um”.</p>',
@@ -666,7 +892,7 @@ const FILL={maoObra:'Escreva um nome que você reconheça (ex.: Diarista). Escol
   maquinas:'Diga se é própria ou alugada. Alugada: coloque quanto cobram. Própria: se não sabe quanto custa a hora, toque em “Me ajude a calcular”. O desgaste é opcional.',
   insumos:'Escolha o tipo (adubo, defensivo, semente, muda), como você mede e o preço de UMA medida. Ex.: saco de 50 kg por R$ 210 → R$ 4,20 o kg.',
   culturas:'Escolha como você colhe e vende (pé, maço, caixa…). Os dias até colher são uma média, não precisa ser exato.',
-  clientes:'Coloque o preço que ele costuma pagar em cada cultura. O que ele não compra, deixe em branco. Se ele compra algo que não está na lista, toque em <b>+ Adicionar outra coisa que ele compra</b>.',
+  clientes:'Escreva o nome do cliente. Depois toque em <b>+ Adicionar o que ele compra</b>, escolha o item e coloque o preço que ele costuma pagar. Faça isso para cada coisa que ele compra. O que ele não compra não aparece aqui.',
   fixos:'Escreva o nome, o valor e se paga todo mês ou uma vez por ano. O app divide entre os canteiros.'};
 const itemOpts=(sec,a)=>'<div class="opts">'+a.map((x,i)=>'<a class="opt" href="#editar-'+sec+'-'+i+'">'+(sec==='culturas'?'<span class="sw" style="background:'+esc(x.cor)+'"></span>':'')+'<span class="ot"><b>'+esc(x.nome||'Sem nome')+'</b><small>'+esc(itemSub(sec,x))+'</small></span><span class="chev">›</span></a>').join('')+'</div>';
 const DIA=[['Plantou?','Canteiros → toque no canteiro vazio → <b>Plantar aqui</b>. Abre uma ficha nova.'],['Gastou?','Lançar → <b>GASTO</b>.'],['Colheu?','Lançar → <b>COLHEITA</b>.'],['Vendeu?','Lançar → <b>VENDA</b>.'],['Acabou a colheita?','Abra a ficha do canteiro → <b>Fechar o canteiro</b>. O lucro real vai para Resultados.']];
@@ -694,7 +920,7 @@ function pgAjuda(){const P=[
   ['Lance cada venda','Toque em <b>VENDA</b>: canteiro, cliente, quantidade e preço. O app pergunta se teve desconto ou despesa (frete, comissão) e se você já recebeu.'],
   ['Acabou a colheita? Feche o canteiro','Abra a ficha e toque em <b>Fechar o canteiro</b>. Se sobrou algo sem vender, o app pergunta o que aconteceu. Aí o lucro real fica pronto.'],
   ['Veja os Resultados','Todas as fichas fechadas, a soma delas, o resultado por cultura, quem paga melhor e o que ainda falta receber.'],
-  ['Errou? Dá para corrigir','Logo depois de salvar, toque em <b>Errei, desfazer</b>. Mais tarde, abra a ficha ou <b>Tudo o que foi lançado</b> e toque em <b>Corrigir</b> (ou <b>Apagar</b>). Fez o mesmo serviço de novo? Na tela Lançar, toque em <b>Lançar igual</b>. Mudar um preço nos Cadastros não muda os lançamentos antigos.']];
+  ['Errou? Dá para corrigir','Logo depois de salvar, toque em <b>Errei, desfazer</b>. Mais tarde, abra a ficha ou <b>Tudo o que foi lançado</b> e toque em <b>Corrigir</b> (ou <b>Apagar</b>). Plantou a cultura errada, no dia ou no canteiro errado? Abra a ficha e toque em <b>Errei no plantio: corrigir</b>. Fez o mesmo serviço de novo? Na tela Lançar, toque em <b>Lançar igual</b>. Mudar um preço nos Cadastros não muda os lançamentos antigos.']];
   return back('#cadastros','Cadastros')+'<h1>Como usar o app</h1><p class="pur">Cadastros → Lançamentos → Fechamento. O app faz as contas; você só lança o que acontece na roça.</p><ol class="how mt">'+P.map(([t,p],i)=>'<li><span class="num">'+(i+1)+'</span><div><b>'+t+'</b><p>'+p+'</p></div></li>').join('')+'</ol><div class="bottom-act"><a class="btn pri wide" href="#guia-1">Abrir o passo a passo dos Cadastros</a></div>'}
 
 /* ---------- PRIMEIRO ACESSO: guia que preenche tudo, um passo por tela ---------- */
@@ -766,20 +992,24 @@ const FORM={
   maquinas:it=>fT('Nome','nome',it.nome,'Ex.: Trator, Microtrator')+fS('A máquina é:','posse',it.posse,[['propria','Própria'],['alugada','Alugada']])+
     (it.posse==='alugada'?fS('Como cobram o aluguel?','cobranca',it.cobranca,[['hora','Por hora'],['dia','Por dia'],['servico','Por serviço']])+fN('Valor cobrado por '+({hora:'hora',dia:'dia',servico:'serviço'}[it.cobranca]||'hora'),'valor',it.valor,'R$')
     :fS('Quanto custa a hora de uso?','modo',it.modo,[['informar','Eu sei o valor'],['calcular','Me ajude a calcular']])+(it.modo==='calcular'?fN('Quantos litros de diesel gasta por hora?','consumo',it.consumo,'','litros')+fN('Preço do litro','litro',it.litro,'R$')+fN('Manutenção por hora (um valor aproximado)','manut',it.manut,'R$'):fN('Valor da hora','valor',it.valor,'R$'))+
-     '<h2>Desgaste da máquina (opcional)</h2><p class="hint">A máquina perde valor com o uso. Se preencher, o app soma esse desgaste em cada hora. Se não quiser, deixe em branco.</p>'+fN('Quanto vale a máquina hoje?','valorMaq',it.valorMaq,'R$')+fN('Quantos anos ela ainda vai durar?','anos',it.anos,'','anos')+fN('Quantas horas ela trabalha por ano?','horasAno',it.horasAno,'','horas')),
+     '<h2>Desgaste da máquina (opcional)</h2><p class="hint">A máquina perde valor com o uso. Se preencher, o app soma esse desgaste em cada hora. Se não quiser, deixe em branco.</p>'+fN('Quanto vale a máquina hoje?','valorMaq',it.valorMaq,'R$')+fN('Quantos anos ela ainda vai durar?','anos',it.anos,'','anos')+fN('Quantas horas ela trabalha no ano todo? (8 horas por dia dá umas 1.500)','horasAno',it.horasAno,'','horas')),
   insumos:it=>fT('Nome','nome',it.nome,'Ex.: Adubo NPK, Semente de feijão')+fS('Tipo','tipo',it.tipo,[['Adubo','Adubo'],['Defensivo','Defensivo'],['Semente','Semente'],['Muda','Muda'],['Outro','Outro']])+
     fU('Como você mede?','un',it.un,['kg','saco','litro','muda','pacote','unidade'],'Ex.: kg')+fN('Preço por '+(it.un||'unidade'),'preco',it.preco,'R$'),
   culturas:it=>fT('Nome','nome',it.nome,'Ex.: Alface, Feijão')+fU('Como você colhe e vende?','un',it.un,['pé','maço','kg','caixa','saca 60 kg','dúzia'],'Ex.: maço')+fN('Quantos dias do plantio até colher?','ciclo',it.ciclo,'','dias')+
     '<div class="f"><span class="lab">Cor no mapa</span><div class="seg">'+PAL.map(c=>'<button class="chip cor'+(c===it.cor?' on':'')+'" style="background:'+c+'" data-act="eset" data-k="cor" data-v="'+c+'" aria-label="Cor"></button>').join('')+'</div></div>',
-  clientes:it=>fT('Nome','nome',it.nome,'Ex.: Restaurante, Cliente direto, PNAE, Atravessador')+'<h2>Quanto ele costuma pagar</h2><p class="hint">Deixe em branco o que ele não compra. Na hora da venda dá para mudar o preço.</p>'+
-    S.config.culturas.map(cu=>fN(esc(cu.nome)+' (por '+esc(cu.un)+')','precos.'+cu.id,(it.precos||{})[cu.id],'R$')).join('')+
-    (it.extra||[]).map((x,i)=>'<div class="card extra"><div class="row between"><b>Outra coisa que ele compra</b><button class="btn sm" data-act="clirem" data-i="'+i+'">'+ic('trash')+'Tirar</button></div>'+
-      fT('O que é?','extra.'+i+'.nome',x.nome,'Ex.: Couve, Cheiro-verde, Milho')+fU('Como você vende?','extra.'+i+'.un',x.un,['pé','maço','kg','caixa','saca 60 kg','dúzia'],'Ex.: maço')+fN('Quanto ele paga por '+(x.un||'unidade'),'extra.'+i+'.preco',x.preco,'R$')+'</div>').join('')+
-    '<button class="btn wide" data-act="cliadd">+ Adicionar outra coisa que ele compra</button><p class="hint">O que você adicionar aqui entra também em “Culturas”, para você poder plantar e lançar a venda.</p>',
+  clientes:it=>{const pr=it.precos||{},ids=Object.keys(pr).filter(id=>cult(id)),ex=it.extra||[];
+    return fT('Nome','nome',it.nome,'Ex.: Restaurante, Cliente direto, PNAE, Atravessador')+'<h2>O que ele compra de você</h2><p class="hint">Coloque só o que ele compra e o preço que ele costuma pagar. Na hora da venda dá para mudar o preço.</p>'+
+    ids.map(id=>{const cu=cult(id);return '<div class="cliit"><span class="nm"><span class="sw" style="background:'+esc(cu.cor||'#999')+'"></span>'+esc(cu.nome)+'</span><button class="btn sm" data-act="cliprem" data-id="'+esc(id)+'">'+ic('trash')+'Tirar</button>'+fN('Quanto ele paga por '+esc(cu.un),'precos.'+id,pr[id],'R$')+'</div>'}).join('')+
+    ex.map((x,i)=>'<div class="card extra"><div class="row between"><b>Coisa nova que ele compra</b><button class="btn sm" data-act="clirem" data-i="'+i+'">'+ic('trash')+'Tirar</button></div>'+
+      fT('O que é?','extra.'+i+'.nome',x.nome,'Ex.: Couve, Cheiro-verde, Milho')+fU('Como você vende?','extra.'+i+'.un',x.un,['pé','maço','kg','caixa','saca 60 kg','dúzia'],'Ex.: maço')+fN('Quanto ele paga por '+esc(x.un||'unidade'),'extra.'+i+'.preco',x.preco,'R$')+'</div>').join('')+
+    (ids.length||ex.length?'':'<p class="vazio">Nenhum item ainda. Toque no botão abaixo e escolha o que ele compra.</p>')+
+    '<button class="btn wide" data-act="clipick">+ Adicionar o que ele compra</button>'},
   fixos:it=>fT('Nome','nome',it.nome,'Ex.: Luz, Arrendamento, Contador')+fN('Valor','valor',it.valor,'R$')+fS('Paga:','freq',it.freq,[['mensal','Todo mês'],['anual','Uma vez por ano']])};
 const HINT={
   maoObra:x=>x.modo==='mensal'&&x.valor?'<span>Cada dia de trabalho sai por</span><b>'+brl(valMO(x))+'</b><small class="hint">É esse valor que vai para o canteiro.</small>':(x.familia==='sim'?'<small>Entra na ficha como “Diária própria”. Se você nunca lançar, o lucro mostra o que sobrou para pagar o seu trabalho.</small>':''),
-  maquinas:x=>{if(x.posse==='alugada')return '';const b=baseMQ(x),d=desgMQ(x);if(!b&&!d)return '';return '<span>A hora da máquina sai por</span><b>'+brl(b+d)+'</b><small class="hint">'+(x.modo==='calcular'?nf(x.consumo)+' litros × '+brl(x.litro)+' + '+brl(x.manut)+' de manutenção':'Valor da hora '+brl(b))+(d?' + '+brl(d)+' de desgaste':'')+'</small>'},
+  maquinas:x=>{if(x.posse==='alugada')return '';const b=baseMQ(x),d=desgMQ(x),h=+x.horasAno||0;
+    const av=h>0&&h<200?'<p class="aviso">Atenção: <b>'+nf(h,0)+' horas por ano</b> é muito pouco, por isso o desgaste ficou alto. Se ela trabalha 8 horas por dia, são umas <b>1.500 horas por ano</b>. Confira esse número.</p>':'';
+    if(!b&&!d)return av;return '<span>A hora da máquina sai por</span><b>'+brl(b+d)+'</b><small class="hint">'+(x.modo==='calcular'?nf(x.consumo)+' litros × '+brl(x.litro)+' + '+brl(x.manut)+' de manutenção':'Valor da hora '+brl(b))+(d?' + '+brl(d)+' de desgaste':'')+'</small>'+av},
   fixos:x=>'<small>Cada canteiro recebe uma parte, de acordo com o tamanho dele e o tempo que ficou plantado.</small>'};
 function pgEditar(arg){const i=arg.lastIndexOf('-'),sec=arg.slice(0,i),ix=arg.slice(i+1);if(!NEW[sec]){location.replace('#cadastros');return null}
   if(!ED||ED.key!==arg){const it=ix==='novo'?NEW[sec](S.config):S.config[sec][+ix];if(!it){location.replace('#cadastros-'+sec);return null}ED={key:arg,sec,ix,it:JSON.parse(JSON.stringify(it)),ret:/^(guia|inicio)-/.test(lastH)?'#'+lastH:'#cadastros-'+sec}}
@@ -790,17 +1020,19 @@ function pgEditar(arg){const i=arg.lastIndexOf('-'),sec=arg.slice(0,i),ix=arg.sl
 /* ---------- lançar (uma pergunta por tela) ---------- */
 const GT=[['trabalho','Mão de obra','Diária, hora, salário ou diária própria','person'],['insumo','Insumo','Adubo, defensivo, semente ou muda','sack'],['maquina','Máquina','Trator, microtrator, colhedora…','tractor'],['outro','Outro gasto','Conserto, combustível, ferramenta…','receipt']];
 const KT={gasto:['Lançar gasto','gasto','sack'],colheita:['Lançar colheita','colheita','basket'],venda:['Lançar venda','venda','cash'],plantar:['Plantar','colheita','sprout'],fechar:['Fechar o canteiro','colheita','lock']};
-function startFlow(tipo,pre){FL=Object.assign({tipo,sub:'',item:'',ap:'',at:'',cant:'',cult:'',novo:false,qtd:'',perda:'0',pessoas:'1',cli:'',preco:'',desc:'',valor:'',tdesp:'',desp:'',receb:'',sobraDest:'',data:today(),dataModo:'hoje',fixo:{}},pre||{});
+function startFlow(tipo,pre){FL=Object.assign({tipo,sub:'',item:'',ap:'',aps:pre&&pre.ap?[pre.ap]:[],at:'',cant:'',cult:'',novo:false,qtd:'',perda:'0',pessoas:'1',cli:'',preco:'',desc:'',valor:'',tdesp:'',desp:'',receb:'',sobraDest:'',data:today(),dataModo:'hoje',fixo:{}},pre||{});
   if(pre&&(pre.ap||pre.cant))FL.fixo.onde=true;location.hash='#anotar-1'}
 /* "Corrigir" (edit) e "Lançar igual" (repetir): preenche as respostas e vai direto para a conferência */
 function flowFromLanc(l,edit){const p=l.ap?plant(l.ap):null,aberto=!l.ap||(p&&!p.fim),cost=!!COST[l.tipo];
   const d=edit?l.data:today(),dd=diff(d,today()),h=location.hash||'#lancar',ret=/^#(feito|anotar)/.test(h)?((FL&&FL.saved&&FL.saved.ret)||'#lancar'):h;
-  FL={tipo:cost?'gasto':l.tipo,sub:cost?l.tipo:'',item:l.item||'',ap:aberto?l.ap:'',at:l.at||'',cant:aberto&&p?p.cant:'',cult:'',novo:false,
+  const aps=(l.aps||[]).filter(id=>{const x=plant(id);return x&&!x.fim});
+  FL={tipo:cost?'gasto':l.tipo,sub:cost?l.tipo:'',item:l.item||'',ap:aberto&&l.ap?l.ap:(aps.length===1?aps[0]:''),aps:l.ap?(aberto?[l.ap]:[]):aps,at:l.at||'',cant:aberto&&p?p.cant:'',cult:'',novo:false,
     qtd:l.qtd?fmtIn(l.qtd):'',perda:edit&&l.perda?fmtIn(l.perda):'0',pessoas:String(l.pessoas||1),cli:l.cli||'',preco:l.preco?fmtIn(l.preco):'',
     desc:l.tipo==='outro'?l.nome:'',valor:l.tipo==='outro'?fmtIn(l.valor):'',tdesp:l.tipo==='venda'?(l.desp?'sim':'nao'):'',desp:l.desp?fmtIn(l.desp):'',
     receb:l.tipo==='venda'?(l.recebido===false?'nao':'sim'):'',sobraDest:'',data:d,dataModo:dd===0?'hoje':dd===1?'ontem':'outro',fixo:{},
     rep:true,edit:edit?l.id:'',ret};
-  const st=steps(),n=(!FL.ap&&!FL.at)?st.indexOf('onde')+1:st.length;location.hash='#anotar-'+Math.max(1,n)}
+  if(FL.ap&&!FL.cant){const x=plant(FL.ap);if(x)FL.cant=x.cant}
+  const st=steps(),n=(!FL.ap&&!FL.at&&FL.aps.length<2)?st.indexOf('onde')+1:st.length;location.hash='#anotar-'+Math.max(1,n)}
 const sobraQ=()=>{const p=plant(FL.ap);if(!p)return 0;const m=calcP(Object.assign({},p,{sobra:null}));return Math.max(0,m.col-m.vend)};
 function steps(){const f=FL,s=[];
   if(f.tipo==='gasto'){s.push('oque');s.push(f.sub==='outro'?'desc':'qual');if(!f.fixo.onde)s.push('onde');if(f.novo)s.push('cult');s.push(f.sub==='outro'?'valor':'quanto')}
@@ -812,9 +1044,10 @@ function steps(){const f=FL,s=[];
 const curN=()=>+(location.hash.split('-')[1]||1);
 const curKey=()=>steps()[curN()-1];
 const next=()=>{location.hash='#anotar-'+(curN()+1)};
-function flowOpts(){return{tipo:FL.tipo==='gasto'?FL.sub:FL.tipo,data:FL.data,ap:FL.novo?'tmp':FL.ap,at:FL.at,item:FL.item,qtd:toNum(FL.qtd),perda:toNum(FL.perda),pessoas:toNum(FL.pessoas)||1,cli:FL.cli,preco:FL.preco===''?'':toNum(FL.preco),desc:FL.desc,valor:toNum(FL.valor),desp:FL.tdesp==='sim'?toNum(FL.desp):0,recebido:FL.receb!=='nao'}}
+function flowOpts(){return{tipo:FL.tipo==='gasto'?FL.sub:FL.tipo,data:FL.data,ap:FL.novo?'tmp':FL.ap,aps:(FL.tipo==='gasto'&&!FL.novo&&!FL.at&&!FL.ap&&FL.aps.length>1)?FL.aps:[],at:FL.at,item:FL.item,qtd:toNum(FL.qtd),perda:toNum(FL.perda),pessoas:toNum(FL.pessoas)||1,cli:FL.cli,preco:FL.preco===''?'':toNum(FL.preco),desc:FL.desc,valor:toNum(FL.valor),desp:FL.tdesp==='sim'?toNum(FL.desp):0,recebido:FL.receb!=='nao'}}
 function flowLanc(){let st=S;if(FL.novo)st={config:S.config,plantios:S.plantios.concat({id:'tmp',cant:FL.cant,cult:FL.cult,inicio:FL.data,fim:null}),lanc:S.lanc};return makeLanc(flowOpts(),st)}
 function ondeFlow(){if(FL.at){const t=S.config.talhoes.find(x=>x.id===FL.at);return (t?t.nome:'Talhão')+', talhão todo'}
+  if(!FL.ap&&!FL.novo&&FL.aps.length>1)return nomesCant(FL.aps)+' (dividido entre os '+FL.aps.length+')';
   const p=plant(FL.ap),fc=findCant(S.config,FL.cant||(p?p.cant:'')),cu=cult(FL.novo?FL.cult:(p?p.cult:''));
   return (fc?fc.c.nome:'?')+(cu?' · '+cu.nome:'')+(FL.novo?', plantio novo':'')}
 const OPT=(k,v,title,sub,lead,sel,cls)=>'<button class="opt'+(sel?' sel':'')+(cls?' '+cls:'')+'" data-act="pick" data-k="'+k+'" data-v="'+esc(v)+'">'+(lead||'')+'<span class="ot"><b>'+esc(title)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="chev" aria-hidden="true">›</span></button>';
@@ -830,14 +1063,18 @@ const ST={
     if(!list.length)return '<h1>'+t+'</h1><div class="card"><p class="lg">Você ainda não cadastrou nenhum.</p><div class="bottom-act"><a class="btn pri wide" href="#editar-'+key+'-novo">Cadastrar agora</a></div></div>';
     return '<h1>'+t+'</h1><div class="opts">'+list.map(x=>OPT('item',x.id,x.nome,itemSub(key,x),null,FL.item===x.id)).join('')+'</div>'},
   desc:()=>'<h1>O que foi?</h1><label class="f"><span class="lab">Escreva do seu jeito</span><input data-f="desc" value="'+esc(FL.desc)+'" placeholder="Ex.: Conserto da bomba" autocomplete="off"></label><p class="hint">Ou toque numa ideia:</p><div class="chips">'+['Conserto','Combustível','Ferramenta','Água','Análise de solo'].map(v=>'<button class="chip" data-act="descv" data-v="'+v+'">'+v+'</button>').join('')+'</div>'+seguir(),
-  onde:()=>{const g=FL.tipo==='gasto';let o='<h1>Em qual canteiro?</h1>',any=false;
+  onde:()=>{const g=FL.tipo==='gasto',nSel=g&&!FL.at&&!FL.novo?FL.aps.length:0;let o=g?'<h1>Em quais canteiros?</h1><p class="multi">'+ic('check')+'Pode marcar mais de um. O valor é dividido entre eles.</p>':'<h1>Em qual canteiro?</h1>',any=false;
+    const box='<span class="box" aria-hidden="true">'+ic('check')+'</span>',chev='<span class="chev" aria-hidden="true">›</span>';
     for(const t of S.config.talhoes){const at=t.canteiros.map(c=>[c,ativoDe(c.id)]),np=at.filter(x=>x[1]).length;
-      const ops=at.filter(([c,p])=>p).map(([c,p])=>{const cu=cult(p.cult)||{nome:'?',cor:'#999'};return OPT('onde','p:'+p.id,c.nome,cu.nome,'<span class="sw" style="background:'+esc(cu.cor)+'"></span>',FL.ap===p.id)});
+      const ops=at.filter(([c,p])=>p).map(([c,p])=>{const cu=cult(p.cult)||{nome:'?',cor:'#999'};
+        if(!g)return OPT('onde','p:'+p.id,c.nome,cu.nome,'<span class="sw" style="background:'+esc(cu.cor)+'"></span>',FL.ap===p.id);
+        const on=nSel>0&&FL.aps.includes(p.id);return OPT('onde','p:'+p.id,c.nome,cu.nome,'<span class="sw" style="background:'+esc(cu.cor)+'"></span>',on).replace(chev,box).replace('<button ','<button aria-pressed="'+on+'" ')});
       const vz=g?at.filter(([c,p])=>!p).map(([c])=>OPT('onde','c:'+c.id,c.nome,'Vazio','<span class="sw" style="background:#E6E1D3"></span>',FL.novo&&FL.cant===c.id)):[];
       if(!ops.length&&!vz.length)continue;any=true;
       o+='<h2>'+esc(t.nome)+'</h2>'+(ops.length?'<div class="opts two">'+ops.join('')+(g&&np>1?OPT('onde','t:'+t.id,'O talhão todo','Divide o gasto entre os '+np+' canteiros plantados','<span class="oi t-gasto">'+ic('map')+'</span>',FL.at===t.id,'full'):'')+'</div>':'')+
       (vz.length?'<p class="hint" style="margin:14px 0 8px">Vazios: escolha um se o gasto é para plantar agora</p><div class="opts two">'+vz.join('')+'</div>':'')}
     if(!any)o+='<div class="card"><p class="lg">Não tem nada plantado agora.</p><p class="hint">Vá em Canteiros e toque em “Plantar aqui” primeiro.</p><div class="bottom-act"><a class="btn pri wide" href="#canteiros">Ir para Canteiros</a></div></div>';
+    else if(g&&S.plantios.some(p=>!p.fim))o+='<p class="err" id="err" role="alert"></p><div class="bottom-act"><button class="btn pri wide xl" data-act="seguir">'+(nSel>1?'Continuar com '+nSel+' canteiros ›':nSel===1?'Continuar com 1 canteiro ›':'Continuar ›')+'</button></div>';
     return o},
   cult:()=>{const fc=findCant(S.config,FL.cant);if(!S.config.culturas.length)return '<h1>Qual cultura vai plantar?</h1><div class="card"><p class="lg">Você ainda não cadastrou as culturas.</p><div class="bottom-act"><a class="btn pri wide" href="#editar-culturas-novo">Cadastrar agora</a></div></div>';
     return '<h1>Qual cultura vai plantar?</h1><p class="lg">'+esc(fc?fc.c.nome+' · '+fc.t.nome:'')+'</p>'+(FL.tipo==='gasto'?'<p class="hint">Esse canteiro estava vazio. O gasto já entra na ficha nova.</p>':'')+'<div class="opts two mt">'+S.config.culturas.map(cu=>OPT('cult',cu.id,cu.nome,'Colhe em uns '+cu.ciclo+' dias','<span class="sw" style="background:'+esc(cu.cor)+'"></span>',FL.cult===cu.id)).join('')+'</div>'},
@@ -875,7 +1112,7 @@ const ST={
     return '<h1>'+(old?'Confira a correção':FL.rep?'Confira: é igual ao anterior?':'Confira e salve')+'</h1>'+(old?'<p class="hint" style="margin-bottom:10px">Antes estava: '+esc(lancText(old))+(old.tipo!=='colheita'?' · '+brl(old.valor):'')+' · '+dl(old.data)+'</p>':FL.rep?'<p class="hint" style="margin-bottom:10px">Se algo mudou (quantidade, preço, dia), toque em “Voltar e corrigir”.</p>':'')+'<div class="card confere"><div class="ch"><span class="oi t-'+KIND[l.tipo]+'">'+ic(TI[l.tipo])+'</span><p class="lg"><b>'+esc(lancText(l))+'</b></p></div><p class="mt">Onde: <b>'+esc(ondeFlow())+'</b></p>'+
     (l.tipo!=='colheita'?'<p class="val '+(l.tipo==='venda'?'pos':'gs')+'">'+brl(l.valor)+'</p><p class="hint">'+esc(l.det)+'</p>':'')+
     (l.tipo==='venda'?(l.desp?'<p class="mt">Despesa da venda: <b class="gs">'+brl(l.desp)+'</b> (entra no custo do canteiro)</p>':'')+'<p'+(l.desp?'':' class="mt"')+'>'+(l.recebido?'Já recebeu.':'<b>Ainda vai receber</b> (fica em “A receber”).')+'</p>':'')+
-    (FL.at&&l.rateio.length?'<p class="hint mt">Vai ser dividido assim: '+l.rateio.map(([id,v])=>esc(pLabel(plant(id)))+' '+brl(v)).join(' · ')+'</p>':'')+'</div>'+quando+btns(old?'Salvar a correção':'')}};
+    ((FL.at||l.aps)&&l.rateio.length?'<p class="hint mt">Vai ser dividido assim'+(S.config.rateio==='igual'?' (partes iguais)':' (pelo tamanho de cada canteiro)')+': '+l.rateio.map(([id,v])=>esc(pLabel(plant(id)))+' '+brl(v)).join(' · ')+'</p>':'')+'</div>'+quando+btns(old?'Salvar a correção':'')}};
 function pgFlow(n){if(!FL||FL.done){location.replace('#lancar');return null}
   const st=steps();if(!(n>=1&&n<=st.length)){location.replace('#lancar');return null}
   const k=KT[FL.tipo];
@@ -899,7 +1136,9 @@ function route(){
     case 'canteiros':html=pgCanteiros();break;
     case 'canteiro':html=pgCanteiro(arg);break;
     case 'ficha':html=pgFicha(arg);break;
+    case 'plantio':html=pgPlantio(arg);break;
     case 'resultados':html=pgResultados();break;
+    case 'painel':html=pgPainel();break;
     case 'cadastros':html=arg?pgSec(arg):pgCadastros();break;
     case 'guia':html=pgGuia(arg);break;
     case 'inicio':html=pgInicio(arg);break;
@@ -913,7 +1152,7 @@ function route(){
   document.body.dataset.pg=pg||'lancar';
   $('#view').innerHTML=html;
   $('#brandName').textContent=S.config.nome||'Meu sítio';
-  let nav={lancar:'lancar',lancamentos:'lancar',canteiros:'canteiros',canteiro:'canteiros',ficha:'canteiros',resultados:'resultados',cadastros:'cadastros',guia:'cadastros',inicio:'cadastros',editar:'cadastros',ajuda:'cadastros'}[pg]||'lancar';
+  let nav={lancar:'lancar',lancamentos:'lancar',canteiros:'canteiros',canteiro:'canteiros',ficha:'canteiros',plantio:'canteiros',resultados:'resultados',painel:'painel',cadastros:'cadastros',guia:'cadastros',inicio:'cadastros',editar:'cadastros',ajuda:'cadastros'}[pg]||'lancar';
   if(pg==='ficha'){const p=plant(arg);if(p&&p.fim)nav='resultados'}
   document.querySelectorAll('[data-nav]').forEach(a=>{const on=a.dataset.nav===nav;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(h!==lastH)window.scrollTo(0,0);lastH=h;
@@ -923,6 +1162,7 @@ function route(){
 function toast(msg,undo){const t=$('#toast');clearTimeout(TT);TU=undo||null;t.innerHTML='<span>'+esc(msg)+'</span>'+(undo?'<button data-act="undo">Desfazer</button>':'');t.hidden=false;TT=setTimeout(()=>{t.hidden=true;TU=null},7000)}
 function modal(title,text,yes,cb,danger){MCB=cb;const m=$('#modal');m.querySelector('.mbox').innerHTML='<h2>'+esc(title)+'</h2><p class="lg">'+esc(text)+'</p><div class="bottom-act"><button class="btn '+(danger?'danger':'pri')+' wide" data-act="sim">'+esc(yes)+'</button><button class="btn wide" data-act="fechar">Não, voltar</button></div>';m.hidden=false;m.querySelector('[data-act=sim]').focus()}
 const closeModal=()=>{$('#modal').hidden=true;MCB=null};
+const snapP=()=>{const s=JSON.stringify({plantios:S.plantios,lanc:S.lanc});return ()=>{const o=JSON.parse(s);S.plantios=o.plantios;S.lanc=o.lanc;save();route()}};
 const showErr=m=>{const e=$('#err');if(e)e.textContent=m};
 const ACT={
   anotar:el=>{const pre={};if(el.dataset.ap){const p=plant(el.dataset.ap);pre.ap=p.id;pre.cant=p.cant}if(el.dataset.ob){pre.ret=el.dataset.ob;pre.ob=1}startFlow(el.dataset.t,pre)},
@@ -945,10 +1185,18 @@ const ACT={
   recebiTudo:el=>{const id=el.dataset.c,ls=S.lanc.filter(l=>l.tipo==='venda'&&l.recebido===false&&l.cli===id);if(!ls.length)return;const v=ls.reduce((s,l)=>s+l.valor,0);
     modal('Recebeu tudo de '+ls[0].nome+'?',ls.length+' '+pl(ls.length,'venda')+', somando '+brl(v)+'. Elas saem de “A receber”.','Sim, recebi tudo',()=>{ls.forEach(l=>l.recebido=true);save();route();toast('Marcado como recebido.',()=>{ls.forEach(l=>l.recebido=false);save();route()})})},
   csv:()=>baixarCSV(),
+  pf:el=>{PF=el.dataset.v;route()},
+  pfcal:()=>{CAL={m:(PR?PR.b:today()).slice(0,7),a:PR?PR.a:null,b:PR?PR.b:null};MCB=null;calShow()},
+  calmes:el=>{const d=pd(CAL.m+'-01');d.setMonth(d.getMonth()+(+el.dataset.d));const m=ymd(d).slice(0,7);if(m>today().slice(0,7))return;CAL.m=m;calShow()},
+  calday:el=>{const s=el.dataset.d;if(s>today())return;if(!CAL.a||CAL.b||s<CAL.a){CAL.a=s;CAL.b=null}else CAL.b=s;calShow()},
+  calq:el=>{const hj=today(),v=el.dataset.v;if(v==='mp'){const d=pd(hj.slice(0,7)+'-01');d.setDate(0);CAL.b=ymd(d);CAL.a=ymd(d).slice(0,8)+'01'}else{CAL.b=hj;CAL.a=addD(hj,-(+v-1))}CAL.m=CAL.b.slice(0,7);calShow()},
+  calok:()=>{if(!CAL||!CAL.a){showErr('Toque no primeiro dia do período.');return}PR={a:CAL.a,b:CAL.b||CAL.a};PF='per';CAL=null;closeModal();route()},
   imprimir:()=>{try{window.print()}catch(e){toast('Não deu para imprimir por aqui.')}},
   cancelar:()=>{if(FL&&FL.ret){const r=FL.ret;FL=null;location.hash=r;return}const b=FL&&FL.tipo==='fechar'?'#ficha-'+FL.ap:(FL&&FL.fixo&&FL.fixo.onde&&FL.ap?'#ficha-'+FL.ap:'#lancar');FL=null;location.hash=b},
   pick:el=>{const k=el.dataset.k,v=el.dataset.v;
-    if(k==='onde'){FL.ap=FL.at='';FL.novo=false;const id=v.slice(2);if(v[0]==='p'){FL.ap=id;FL.cant=plant(id).cant;FL.cult=''}else if(v[0]==='t'){FL.at=id;FL.cant=''}else{FL.cant=id;FL.novo=true;FL.cult=''}}
+    if(k==='onde'&&FL.tipo==='gasto'&&v[0]==='p'){const id=v.slice(2);if(FL.at||FL.novo)FL.aps=[];FL.at='';FL.novo=false;FL.ap='';FL.cult='';
+      FL.aps=FL.aps.includes(id)?FL.aps.filter(x=>x!==id):FL.aps.concat(id);route();return}
+    if(k==='onde'){FL.ap=FL.at='';FL.aps=[];FL.novo=false;const id=v.slice(2);if(v[0]==='p'){FL.aps=[id];FL.ap=id;FL.cant=plant(id).cant;FL.cult=''}else if(v[0]==='t'){FL.at=id;FL.cant=''}else{FL.cant=id;FL.novo=true;FL.cult=''}}
     else if(k==='sub'){if(FL.sub!==v){FL.item='';FL.qtd='';FL.pessoas='1'}FL.sub=v}
     else if(k==='item'){if(FL.item!==v)FL.qtd='';FL.item=v}
     else if(k==='cli'){if(FL.cli!==v)FL.preco='';FL.cli=v}
@@ -965,6 +1213,9 @@ const ACT={
     if(k==='valor'&&!(toNum(FL.valor)>0))m='Coloque quanto custou.';
     if(k==='desp'&&!(toNum(FL.desp)>0))m='Coloque o valor da despesa, ou toque em “Não teve”.';
     if(k==='desc'&&!String(FL.desc).trim())m='Escreva o que foi ou toque numa ideia.';
+    if(k==='onde'&&!FL.at&&!FL.novo){FL.aps=FL.aps.filter(id=>{const p=plant(id);return p&&!p.fim});
+      if(!FL.aps.length)m='Marque pelo menos um canteiro.';
+      else{FL.ap=FL.aps.length===1?FL.aps[0]:'';FL.cant=FL.ap?plant(FL.ap).cant:'';FL.cult=''}}
     if(m){showErr(m);return}next()},
   quando:el=>{const v=el.dataset.v;FL.dataModo=v;if(v==='hoje')FL.data=today();else if(v==='ontem')FL.data=addD(today(),-1);route()},
   salvar:()=>{
@@ -994,6 +1245,27 @@ const ACT={
   gnext:()=>{if(!secOk('sitio')){showErr('Coloque pelo menos um canteiro e o tamanho dele.');return}location.hash='#guia-2'},
   sim:()=>{const cb=MCB;closeModal();if(cb)cb()},
   fechar:()=>closeModal(),
+  /* corrigir o plantio */
+  pcult:el=>{const p=plant(el.dataset.id),cu=cult(el.dataset.c);if(!p||!cu)return;const u=snapP();p.cult=cu.id;
+    for(const l of S.lanc)if(l.ap===p.id&&(l.tipo==='colheita'||l.tipo==='venda')){l.un=cu.un;l.det=nf(l.qtd)+' '+pl(l.qtd,cu.un)+(l.tipo==='venda'?' × '+brl(l.preco):'')}
+    save();location.replace('#ficha-'+p.id);toast('Corrigido: agora é '+cu.nome+'.',u)},
+  pdq:el=>{$('#pdata').value=el.dataset.v},
+  pdata:el=>{const p=plant(el.dataset.id),v=$('#pdata').value;if(!p)return;let m='';
+    const ds=lancsDe(p).map(l=>l.data).sort(),ant=S.plantios.find(x=>x.cant===p.cant&&x.id!==p.id&&x.fim&&x.fim>v);
+    if(!v)m='Escolha a data.';else if(v>today())m='A data não pode ser depois de hoje.';
+    else if(ds.length&&v>ds[0])m='Você já lançou coisas desta ficha no dia '+fdy(ds[0])+'. A data do plantio tem que ser nesse dia ou antes.';
+    else if(ant)m='Nessa data o canteiro ainda tinha '+((cult(ant.cult)||{}).nome||'outra plantação')+' (a ficha fechou em '+fdy(ant.fim)+').';
+    if(m){showErr(m);return}
+    const u=snapP();p.inicio=v;save();location.replace('#ficha-'+p.id);toast('Data corrigida: '+fdy(v)+'.',u)},
+  pcant:el=>{const p=plant(el.dataset.id),c=el.dataset.c;if(!p)return;
+    if(ativoDe(c)){toast('Esse canteiro já está plantado.');return}if(divTal(p).length){route();return}
+    const ant=S.plantios.find(x=>x.cant===c&&x.fim&&x.fim>p.inicio);if(ant){toast('Esse canteiro ainda tinha '+((cult(ant.cult)||{}).nome||'outra plantação')+' até '+fdy(ant.fim)+'.');return}
+    const u=snapP();p.cant=c;save();location.replace('#ficha-'+p.id);toast('Mudou para o '+cLabel(c)+'.',u)},
+  papagar:el=>{const p=plant(el.dataset.id);if(!p)return;const cu=cult(p.cult)||{nome:'?'},d=divTal(p);
+    if(d.length){modal('Ainda não dá para apagar','Esta ficha tem gasto dividido com outros canteiros ou com o talhão todo ('+d.map(l=>l.nome).join(', ')+'). Apague esse gasto primeiro em “Tudo o que foi lançado”.','Ver os lançamentos',()=>{location.hash='#lancamentos'});return}
+    const n=lancsDe(p).length;
+    modal('Apagar a ficha de '+cu.nome+'?','A ficha do '+cLabel(p.cant)+' sai do app'+(n?', junto com '+(n===1?'o lançamento':'os '+n+' lançamentos')+' dela':'')+'. O canteiro fica vazio.','Sim, apagar',()=>{const u=snapP();
+      S.lanc=S.lanc.filter(l=>!(l.ap===p.id||(l.rateio||[]).some(x=>x[0]===p.id)));S.plantios=S.plantios.filter(x=>x.id!==p.id);save();location.replace('#canteiro-'+p.cant);toast('Ficha apagada.',u)},true)},
   undo:()=>{const u=TU;$('#toast').hidden=true;TU=null;if(u)u()},
   zerar:()=>modal('Apagar tudo e começar do zero?','Tudo o que está no app vai sumir e aparece a tela de boas-vindas, como no primeiro acesso.','Sim, apagar tudo',()=>{S={config:blankCfg(),plantios:[],lanc:[],onb:{n:0}};save();location.hash='#inicio-0'},true),
   exemplo:()=>modal('Voltar para o exemplo?','O que você lançou neste teste será trocado pelos números de exemplo.','Sim, voltar ao exemplo',()=>{S=seed();save();location.hash='#lancar';route()}),
@@ -1009,6 +1281,15 @@ const ACT={
   eset:el=>{setP(ED.it,el.dataset.k,el.dataset.v);route()},
   cliadd:()=>{(ED.it.extra=ED.it.extra||[]).push({nome:'',un:'pé',preco:''});route();const n=document.querySelectorAll('[data-e^="extra."][data-e$=".nome"]');const l=n[n.length-1];if(l){l.scrollIntoView({block:'center'});l.focus()}},
   clirem:el=>{ED.it.extra.splice(+el.dataset.i,1);route()},
+  clipick:()=>{const pr=ED.it.precos||{},fora=S.config.culturas.filter(cu=>!(cu.id in pr));MCB=null;const m=$('#modal');
+    m.querySelector('.mbox').innerHTML='<h2>O que ele compra de você?</h2><p class="hint">Toque em um item. Depois você coloca o preço.</p><div class="opts">'+
+      fora.map(cu=>'<button class="opt" data-act="clipickc" data-id="'+esc(cu.id)+'"><span class="sw" style="background:'+esc(cu.cor||'#999')+'"></span><span class="ot"><b>'+esc(cu.nome)+'</b><small>vende por '+esc(cu.un)+'</small></span></button>').join('')+
+      '<button class="opt" data-act="clinova"><span class="ot"><b>Outra coisa, que não está na lista</b><small>Ex.: cheiro-verde, milho verde</small></span></button></div>'+
+      '<div class="bottom-act"><button class="btn wide" data-act="fechar">Voltar</button></div>';
+    m.hidden=false;const f=m.querySelector('.opt');if(f)f.focus()},
+  clipickc:el=>{const id=el.dataset.id;(ED.it.precos=ED.it.precos||{})[id]='';closeModal();route();const i=document.querySelector('[data-e="precos.'+id+'"]');if(i){i.scrollIntoView({block:'center'});i.focus()}},
+  clinova:()=>{closeModal();ACT.cliadd()},
+  cliprem:el=>{delete ED.it.precos[el.dataset.id];route()},
   edvoltar:()=>{const r=ED.ret;ED=null;location.replace(r)},
   edsalvar:()=>{const sec=ED.sec,x=numify(sec,ED.it);let m='';
     if(!String(x.nome||'').trim())m='Falta o nome.';
@@ -1017,7 +1298,8 @@ const ACT={
     else if(sec==='insumos'&&(!String(x.un).trim()||!(x.preco>0)))m='Falta como você mede ou o preço.';
     else if(sec==='culturas'&&(!String(x.un).trim()||!(x.ciclo>0)))m='Falta como você vende ou os dias até colher.';
     else if(sec==='fixos'&&!(x.valor>0))m='Falta o valor.';
-    else if(sec==='clientes'&&(x.extra||[]).some(e=>!String(e.nome||'').trim()))m='Falta o nome da outra coisa que ele compra (ou toque em Tirar).';
+    else if(sec==='clientes'&&(x.extra||[]).some(e=>!String(e.nome||'').trim()))m='Falta o nome da coisa nova que ele compra (ou toque em Tirar).';
+    else if(sec==='clientes'){const sp=Object.keys(ED.it.precos||{}).filter(id=>cult(id)&&!(toNum(ED.it.precos[id])>0));if(sp.length)m='Falta o preço de '+cult(sp[0]).nome+' (ou toque em Tirar).'}
     if(m){showErr(m);return}
     if(sec==='clientes'){for(const e of (x.extra||[])){const nm=String(e.nome).trim();let cu=S.config.culturas.find(c=>c.nome.trim().toLowerCase()===nm.toLowerCase());
         if(!cu){cu=Object.assign(NEW.culturas(S.config),{nome:nm,un:String(e.un||'').trim()||'unidade'});S.config.culturas.push(cu)}
